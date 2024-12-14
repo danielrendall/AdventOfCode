@@ -64,23 +64,30 @@ object Day14 {
       // 103x - 101y = -74
       // 103x = 101y - 74
       // x = (101y - 74) / 103
-      def findX(y: Int): (Int, Int) =
-        val thing = (101 * y - 74)
-        if (thing % 103 == 0) {
-          val x = thing / 103
-          (x, y)
-        } else findX(y+1)
+//      def findX(y: Int): (Int, Int) =
+//        val thing = (101 * y - 74)
+//        if (thing % 103 == 0) {
+//          val x = thing / 103
+//          (x, y)
+//        } else findX(y+1)
+//
+//      val (x, y) = findX(0)
+//      val tx = 76 + 103 * x
+//      val ty = 2 + 101 * y
+//      assert(tx == ty)
+//
+//      val grid = ArrayUtils.buildEmptyArray(width, height, _ => ' ', ' ')
+//      val newRobots = robots.map(_.after(tx, width, height))
+//      newRobots.foreach(r => grid.set(r.pos, '#'))
+//      println(grid.toString(""))
+      val numberOfRobots = robots.size
+      def findAnswerWithUniquePositions(current: Seq[Robot], time: Int): Int =
+        if ((current.map(_.pos).distinct).size == numberOfRobots) time
+        else findAnswerWithUniquePositions(current.map(_.after(1, width, height)), time + 1)
 
-      val (x, y) = findX(0)
-      val tx = 76 + 103 * x
-      val ty = 2 + 101 * y
-      assert(tx == ty)
+      findAnswerWithUniquePositions(robots, 0)
 
-      val grid = ArrayUtils.buildEmptyArray(width, height, _ => ' ', ' ')
-      val newRobots = robots.map(_.after(tx, width, height))
-      newRobots.foreach(r => grid.set(r.pos, '#'))
-      println(grid.toString(""))
-
+    println("Test: " + solve(testData, 11, 7))
     println("Actual: " + solve(numbers, 101, 103))
   }
 
