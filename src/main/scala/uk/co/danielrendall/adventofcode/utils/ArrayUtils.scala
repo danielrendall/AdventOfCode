@@ -26,7 +26,7 @@ object ArrayUtils {
     val middle: Array[Array[T]] =
       (0 until height)
         .map(y => (0 until width)
-          .map(x => initialValue(Loc(x, y))).toArray).map(a => (borderValue +: a :+ borderValue)).toArray
+          .map(x => initialValue(Loc(x + 1, y + 1))).toArray).map(a => (borderValue +: a :+ borderValue)).toArray
     val array = firstAndLast +: middle :+ firstAndLast
     Array2D(array, width, height)
 
