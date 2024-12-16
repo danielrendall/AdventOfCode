@@ -299,6 +299,11 @@ object ArrayUtils {
     def get[T](array2D: Array2D[T]): T = array2D.array(y)(x)
   }
 
+  object Loc {
+
+    implicit val ordering: Ordering[Loc] = Ordering.by[Loc, (Int, Int)](l => (l.y, l.x))
+  }
+
   sealed abstract class LinearDirection(val op: Loc => Loc, _right: => LinearDirection) {
     final lazy val right: LinearDirection = _right
     final lazy val back: LinearDirection = right.right
@@ -325,6 +330,13 @@ object ArrayUtils {
     case object Left extends LinearDirection(_.left, Up)
 
     lazy val all: Seq[LinearDirection] = Seq(Up, Right, Down, Left)
+  }
+
+  case class LocDir(loc: Loc, dir: LinearDirection) {
+    def next: LocDir = copy(loc = dir(loc))
+    def left: LocDir = copy(dir = dir.left)
+    def right: LocDir = copy(dir = dir.right)
+    def back: LocDir = copy(dir = dir.back)
   }
 
   sealed abstract class CompassDirection(val op: Loc => Loc, _forwardRight: => CompassDirection) {
