@@ -297,6 +297,19 @@ object ArrayUtils {
     def allAdjacent: Seq[Loc] = Seq(up, upRight, right, downRight, down, downLeft, left, upLeft)
 
     def get[T](array2D: Array2D[T]): T = array2D.array(y)(x)
+
+    def uptoManhattanDistance(d: Int): Seq[Loc] = (for {
+      dx <- 0 to d
+      dy <- 0 to d
+      if (dx + dy <= d)
+    } yield Seq(right(dx).up(dy), left(dx).up(dy), right(dx).down(dy), left(dx).down(dy))).flatten.distinct
+
+    def atManhattanDistance(d: Int): Seq[Loc] = (for {
+      dx <- 0 to d
+      dy = d - dx
+    } yield Seq(right(dx).up(dy), left(dx).up(dy), right(dx).down(dy), left(dx).down(dy))).flatten.distinct
+
+    def manhattanDistance(other: Loc): Int = Math.abs(other.x - x) + Math.abs(other.y - y)
   }
 
   object Loc {
