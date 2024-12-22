@@ -317,7 +317,9 @@ object ArrayUtils {
     implicit val ordering: Ordering[Loc] = Ordering.by[Loc, (Int, Int)](l => (l.y, l.x))
   }
 
-  sealed abstract class LinearDirection(val op: Loc => Loc, _right: => LinearDirection) {
+  sealed abstract class LinearDirection(val op: Loc => Loc,
+                                        val sym: Char,
+                                        _right: => LinearDirection) {
     final lazy val right: LinearDirection = _right
     final lazy val back: LinearDirection = right.right
     final lazy val left: LinearDirection = back.right
@@ -334,15 +336,20 @@ object ArrayUtils {
   }
 
   object LinearDirection {
-    case object Up extends LinearDirection(_.up, Right)
 
-    case object Right extends LinearDirection(_.right, Down)
+    def apply(sym: Char): LinearDirection = map(sym)
 
-    case object Down extends LinearDirection(_.down, Left)
+    case object Up extends LinearDirection(_.up, '^',  Right)
 
-    case object Left extends LinearDirection(_.left, Up)
+    case object Right extends LinearDirection(_.right, '>', Down)
+
+    case object Down extends LinearDirection(_.down, 'v', Left)
+
+    case object Left extends LinearDirection(_.left, '<', Up)
 
     lazy val all: Seq[LinearDirection] = Seq(Up, Right, Down, Left)
+
+    lazy val map: Map[Char, LinearDirection] = all.map(d => d.sym -> d).toMap
   }
 
   case class LocDir(loc: Loc, dir: LinearDirection) {
