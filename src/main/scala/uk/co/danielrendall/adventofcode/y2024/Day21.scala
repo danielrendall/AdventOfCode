@@ -90,7 +90,7 @@ object Day21 {
                         List(path1a)
                       case _ =>
                         // This is possible e.g. for the 1 -> 0 path
-//                        throw new IllegalStateException(s"No viable path matching $sym1+$sym2+$sym1 from ${array.get(from)} to ${array.get(to)} in ${allPaths.mkString(", ")}")
+                        // throw new IllegalStateException(s"No viable path matching $sym1+$sym2+$sym1 from ${array.get(from)} to ${array.get(to)} in ${allPaths.mkString(", ")}")
                         List.empty
                     }
                 }
@@ -113,15 +113,41 @@ object Day21 {
     }).toMap
   }
 
+  def solveWithConnections(string: String,
+                           availableMoves: Map[(Char, Char), List[MoveSeq]]): String = {
+
+    @tailrec
+    def solve(remaining: List[Char], currentChar: Char, moves: List[MoveSeq]): String =
+      remaining match
+        case head :: rest =>
+          if (currentChar != head) {
+            val possibleMoves = availableMoves((currentChar, head))
+            solve(rest, head, possibleMoves.minBy(_.changes) :: moves)
+          } else {
+            solve(rest, head, MoveSeq.empty :: moves)
+          }
+        case _ =>
+          moves.reverse.mkString("", "A", "A")
+
+    solve(string.toList, 'A', List.empty)
+  }
+
   @main def d21p1(): Unit = {
     def solve(list: LazyList[String]) =
       val data = list.toList
       val level1Connections = buildConnections(ArrayUtils.buildBorderedArray(numericKeypadData, identity, '-'))
       val levelNConnections = buildConnections(ArrayUtils.buildBorderedArray(arrowKeypadData, identity, '-'))
-      levelNConnections
+      //      data.take(1).map(s => solveWithConnections(s, level1Connections))
+      data.map { s =>
+        val number = s.dropWhile(_ == '0').takeWhile(_.isDigit).mkString.toInt
+        val seq = solveWithConnections(solveWithConnections(solveWithConnections(s, level1Connections), levelNConnections), levelNConnections)
+//        println("Number = " + number)
+//        println("Seq length = " + seq.length)
+        number * seq.length
+      }.sum
 
     println("Test: " + solve(testData))
-    //    println("Actual: " + solve(numbers))
+    println("Actual: " + solve(numbers))
   }
 
   @main def d21p2(): Unit = {
@@ -131,8 +157,25 @@ object Day21 {
     println("Actual: " + solve(numbers))
   }
 
-  case class MoveSeq(moves: Seq[LinearDirection]) {
+  case class MoveSeq(moves: List[LinearDirection]) {
+    lazy val changes: Int = {
+      @tailrec
+      def compute(remaining: List[LinearDirection], last: LinearDirection, count: Int): Int =
+        remaining match
+          case head :: rest =>
+            if (head == last) compute(rest, last, count) else compute(rest, head, count + 1)
+          case _ => count
+
+      moves.headOption match
+        case Some(value) => compute(moves.tail, value, 0)
+        case None => 0
+    }
+
     override def toString: String = moves.map(_.sym).mkString
+  }
+
+  object MoveSeq {
+    val empty: MoveSeq = MoveSeq(List.empty)
   }
 }
 
