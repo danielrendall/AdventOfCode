@@ -19,7 +19,7 @@ object Day7 {
 
   @main def d7p1(): Unit = {
     def solve(list: LazyList[String]) = {
-      parse(list).sorted(Hand.orderingPart1).zipWithIndex.map { case (card, idx) => card.score * (idx + 1)}.sum
+      parse(list).sorted(using Hand.orderingPart1).zipWithIndex.map { case (card, idx) => card.score * (idx + 1)}.sum
     }
 
     println("Test: " + solve(testData))
@@ -29,7 +29,7 @@ object Day7 {
   @main def d7p2(): Unit = {
 
     def solve(list: LazyList[String]) = {
-      parse(list).sorted(Hand.orderingPart2).zipWithIndex.map { case (card, idx) => card.score * (idx + 1)}.sum
+      parse(list).sorted(using Hand.orderingPart2).zipWithIndex.map { case (card, idx) => card.score * (idx + 1)}.sum
     }
 
     println("Test: " + solve(testData))

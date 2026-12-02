@@ -33,7 +33,7 @@ object Day3 {
 
   @main def d3p2(): Unit = {
     def solve(list: LazyList[String]) = {
-      val allInstructions = list.head.toList.grouped(2).toList.unzip(c => (c(0), c(1)))
+      val allInstructions = list.head.toList.grouped(2).toList.unzip(using c => (c(0), c(1)))
 
       val firstLocs = calculateLocs(allInstructions(0), List(Loc(0, 0)))
       val secondLocs = calculateLocs(allInstructions(1), List(Loc(0, 0)))

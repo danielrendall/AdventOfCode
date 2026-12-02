@@ -33,7 +33,7 @@ object Day16 {
   @main def d16p1() =
     def solve(string: String): Unit =
       implicit val binary: ListWrapper = ListWrapper(hexToBinary(string))
-      val packet = readPacket(binary)
+      val packet = readPacket(using binary)
       println(packet)
       println(packet.versionSum)
 
@@ -47,7 +47,7 @@ object Day16 {
   @main def d16p2() =
     def solve(string: String): Unit =
       implicit val binary: ListWrapper = ListWrapper(hexToBinary(string))
-      val packet = readPacket(binary)
+      val packet = readPacket(using binary)
       println(packet)
       println(packet.finalValue)
 

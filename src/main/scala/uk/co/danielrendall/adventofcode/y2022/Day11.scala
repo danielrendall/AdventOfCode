@@ -51,7 +51,7 @@ object Day11 {
       (1 to 20).foreach { _ =>
         allMonkeys.foreach(_.processQueue(allMonkeys, modulo))
       }
-      allMonkeys.map(_.handled).sorted(Ordering.Long.reverse).take(2).product
+      allMonkeys.map(_.handled).sorted(using Ordering.Long.reverse).take(2).product
 
 
     println("Test: " + solve(testData))
@@ -64,7 +64,7 @@ object Day11 {
       (1 to 10000).foreach { r =>
         allMonkeys.foreach(_.processQueue(allMonkeys, modulo))
       }
-      allMonkeys.map(_.handled).sorted(Ordering.Long.reverse).take(2).product
+      allMonkeys.map(_.handled).sorted(using Ordering.Long.reverse).take(2).product
 
     println("Test: " + solve(testData))
     println("Actual: " + solve(realData))

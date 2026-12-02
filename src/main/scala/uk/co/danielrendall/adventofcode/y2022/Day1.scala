@@ -43,7 +43,7 @@ object Day1 {
 
   @main def d1p2(): Unit =
     def solve(list: LazyList[String]) =
-      list.groupSeparatedBy("").map(_.map(_.toInt).sum).sorted(Ordering.Int.reverse).take(3).sum
+      list.groupSeparatedBy("").map(_.map(_.toInt).sum).sorted(using Ordering.Int.reverse).take(3).sum
 
     println("Test: " + solve(testData))
     println("Actual: " + solve(numbers))

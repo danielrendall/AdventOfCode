@@ -157,7 +157,7 @@ object Day19 {
   @main def d19p1() =
     def solve(seq: Seq[String]): Unit =
       val resolvedResults = getBeaconLocations(seq)
-      val beacons = resolvedResults.flatten(_.allOffsetBeacons)
+      val beacons = resolvedResults.flatten(using _.allOffsetBeacons)
       println("Got " + beacons.size + " beacons including duplicates")
       val uniqueBeacons = beacons.groupBy(_.relPos).keys
 
@@ -174,7 +174,7 @@ object Day19 {
         (b2, i2) <- zipped
         if (i1 < i2)
       } yield (b1, b2)
-      val all = allVectorPairs.map { case (v1, v2) => (v1, v2, (v2 - v1).manhattanLength)}.toList.sortBy(_._3)(Ordering.Int.reverse)
+      val all = allVectorPairs.map { case (v1, v2) => (v1, v2, (v2 - v1).manhattanLength)}.toList.sortBy(_._3)(using Ordering.Int.reverse)
       println(all.head)
     solve(testData)
     solve(data)
@@ -313,7 +313,7 @@ object Day19 {
     } yield (b1.relPos - b2.relPos).norm -> (b1, b2)).groupBy(_._1).view.mapValues(_.map(_._2).toSet).toMap
 
     // All norms in reverse order...
-    lazy val sortedNorms: Seq[Int] = normMap.keySet.toSeq.sorted(Ordering.Int.reverse)
+    lazy val sortedNorms: Seq[Int] = normMap.keySet.toSeq.sorted(using Ordering.Int.reverse)
 
     def transformed(matrix: Matrix): ScannerResult =
       copy(beacons = beacons.map(b => b.copy(relPos = matrix * b.relPos)))

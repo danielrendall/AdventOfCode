@@ -67,7 +67,7 @@ object Day13 {
 
 
     solve(testData)
-    println
+    println()
     solve(data)
 
 

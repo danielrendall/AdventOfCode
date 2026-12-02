@@ -56,7 +56,7 @@ object Day7 {
 
     val orderedByOut: Map[String, Operation] = operations.map(op => op.out -> op).toMap
 
-    def evaluate(out: String): Int = evaluateWithCache(out)(new mutable.HashMap[String, Int])
+    def evaluate(out: String): Int = evaluateWithCache(out)(using new mutable.HashMap[String, Int])
 
 
     private def evaluateWithCache(out: String)

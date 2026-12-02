@@ -72,7 +72,7 @@ object Day9 {
       val basins = findBasins(lowPoints.toList, List.empty)
       println("Total basins found: " + basins.size)
 
-      val result = basins.map(_.size).sorted(Ordering[Int].reverse).take(3).product
+      val result = basins.map(_.size).sorted(using Ordering[Int].reverse).take(3).product
       println(result)
 
     solve(testData)

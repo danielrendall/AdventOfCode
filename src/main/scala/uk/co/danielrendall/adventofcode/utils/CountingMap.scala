@@ -14,7 +14,7 @@ package uk.co.danielrendall.adventofcode.utils
 case class CountingMap[T, N](map: Map[T, N])
                             (using num: Numeric[N]) {
 
-  def sortedSizeFirst: Seq[(T, N)] = map.toSeq.sortBy(_._2)(Ordering[N].reverse)
+  def sortedSizeFirst: Seq[(T, N)] = map.toSeq.sortBy(_._2)(using Ordering[N].reverse)
 
   /**
    * Add a single T to the map, returning a new map.

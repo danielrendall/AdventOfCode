@@ -36,9 +36,9 @@ object Day11 {
       val finalBoard = trajectory.drop(99).head
 
       println(finalBoard.board)
-      println
+      println()
       println(finalBoard.flashes)
-      println
+      println()
 
     solve(testData)
     solve(data)

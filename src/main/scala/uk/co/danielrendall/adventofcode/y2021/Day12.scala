@@ -55,7 +55,7 @@ object Day12 {
   @main def d12p1(): Unit =
     def solve(seq: LazyList[String]): Unit =
       val caveStore = buildCaveStore(seq)
-      val routes = countRoutes(caveStore)
+      val routes = countRoutes(using caveStore)
 
       println(routes)
 
@@ -67,7 +67,7 @@ object Day12 {
   @main def d12p2(): Unit =
     def solve(seq: LazyList[String]): Unit =
       val caveStore = buildCaveStore(seq)
-      val routes = countRoutesWithBonusCave(caveStore)
+      val routes = countRoutesWithBonusCave(using caveStore)
 
       println(routes)
 
