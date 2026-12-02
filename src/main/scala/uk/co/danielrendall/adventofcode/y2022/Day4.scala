@@ -8,7 +8,7 @@ import scala.util.matching.Regex
 
 object Day4 {
 
-  val RangePair: Regex = "([0-9]+)-([0-9]+),([0-9]+)-([0-9]+)".r("g1", "g2", "g3", "g4")
+  val RangePair: Regex = "(?<g1>[0-9]+)-(?<g2>[0-9]+),(?<g3>[0-9]+)-(?<g4>[0-9]+)".r
 
   val testData: LazyList[Pair[Range]] =
     """2-4,6-8

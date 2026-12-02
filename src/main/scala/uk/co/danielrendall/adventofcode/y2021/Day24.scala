@@ -493,8 +493,8 @@ object Day24 {
     override def run(a: BigInt, b: BigInt): BigInt = if (a == b) 1 else 0
   }
 
-  val InputRegex: Regex = "inp ([wxzy])".r("reg")
-  val OperatorRegex: Regex = "(add|mul|div|mod|eql) ([wxzy]) (-?[0-9]+|[wxzy])".r("op", "first", "second")
+  val InputRegex: Regex = "inp (?<reg>[wxzy])".r
+  val OperatorRegex: Regex = "(?<op>add|mul|div|mod|eql) (?<first>[wxzy]) (?<second>-?[0-9]+|[wxzy])".r
 
   def parse(seq: Seq[String]): Seq[Instruction] = seq.map {
     case InputRegex(reg) =>

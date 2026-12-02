@@ -24,7 +24,7 @@ object Day5 {
 
   val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day5.txt").lines.filterNot(_.isEmpty)
 
-  val VentRegex: Regex = "([0-9]+),([0-9]+) -> ([0-9]+),([0-9]+)".r("x1", "y1", "x2", "y2")
+  val VentRegex: Regex = "(?<x1>[0-9]+),(?<y1>[0-9]+) -> (?<x2>[0-9]+),(?<y2>[0-9]+)".r
 
   @main def d5p1(): Unit =
     def solve(seq: LazyList[String]): Unit =

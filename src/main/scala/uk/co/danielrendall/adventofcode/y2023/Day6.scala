@@ -43,7 +43,7 @@ object Day6 {
   case class Race(time: Long, distance: Long) {
 
     def roots: (Double, Double) = {
-      val disc = Math.sqrt(time * time - 4 * distance)
+      val disc = Math.sqrt(time.toDouble * time.toDouble - 4 * distance.toDouble)
       ((time - disc) / 2.0, (time + disc) / 2.0)
     }
 

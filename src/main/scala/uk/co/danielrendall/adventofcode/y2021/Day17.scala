@@ -135,7 +135,7 @@ object Day17 {
 
   object Target {
 
-    private val TargetRegex = "target area: x=(-?[0-9]+)\\.\\.(-?[0-9]+), y=(-?[0-9]+)\\.\\.(-?[0-9]+)".r("x1", "x2", "y1", "y2")
+    private val TargetRegex = "target area: x=(?<x1>-?[0-9]+)\\.\\.(?<x2>-?[0-9]+), y=(?<y1>-?[0-9]+)\\.\\.(?<y2>-?[0-9]+)".r
 
     def apply(desc: String): Target =
       desc match {

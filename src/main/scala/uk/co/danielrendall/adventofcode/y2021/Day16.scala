@@ -66,7 +66,7 @@ object Day16 {
     val version: Read[BigInt] = listWrapper.read(3).map(_.parseBinary)
     val packetType: Read[BigInt] = listWrapper.read(3).map(_.parseBinary)
     packetType.value match {
-      case 4 =>
+      case n if n.toInt == 4 =>
         readLiteral(version, packetType)
       case n =>
         readOperator(version, packetType)

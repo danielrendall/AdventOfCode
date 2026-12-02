@@ -325,8 +325,8 @@ object Day19 {
     def allOffsetBeacons: Seq[Beacon] = scannerResult.beacons.map(b => b.copy(relPos = b.relPos + offset))
   }
 
-  val scannerRegex: Regex = "--- scanner ([0-9]+) ---".r("num")
-  val beaconRegex: Regex = "(-?[0-9]+),(-?[0-9]+),(-?[0-9]+)".r("num")
+  val scannerRegex: Regex = "--- scanner (?<num>[0-9]+) ---".r
+  val beaconRegex: Regex = "(?<x>-?[0-9]+),(?<y>-?[0-9]+),(?<z>-?[0-9]+)".r
 
   def parseData(seq: Seq[String]): List[ScannerResult] =
 

@@ -2,9 +2,9 @@ package uk.co.danielrendall.adventofcode.y2023
 
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-
 import scala.annotation.tailrec
 import scala.collection.SortedSet
+import scala.collection.immutable.ArraySeq
 
 object Day5 {
 
@@ -67,7 +67,7 @@ object Day5 {
     }
 
     val maps = readMap(lines.drop(2), Map.empty)
-    Data(seeds, maps)
+    Data(ArraySeq.unsafeWrapArray(seeds), maps)
   }
 
   @tailrec

@@ -210,7 +210,7 @@ object Day22 {
   object ParsedInstruction {
 
     val LineRegex: Regex =
-      "(on|off) x=(-?[0-9]+)..(-?[0-9]+),y=(-?[0-9]+)..(-?[0-9]+),z=(-?[0-9]+)..(-?[0-9]+)".r("typ", "xMin", "xMax", "yMin", "yMax", "zMin", "zMax")
+      "(?<typ>on|off) x=(?<xMin>-?[0-9]+)..(?<xMax>-?[0-9]+),y=(?<yMin>-?[0-9]+)..(?<yMax>-?[0-9]+),z=(?<zMin>-?[0-9]+)..(?<zMax>-?[0-9]+)".r
 
     def apply(s: String): ParsedInstruction = s match {
       case LineRegex(t, xMin, xMax, yMin, yMax, zMin, zMax) =>
