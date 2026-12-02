@@ -1,14 +1,13 @@
 package uk.co.danielrendall.adventofcode.y2021
 
+import scala.annotation.tailrec
+import scala.collection.mutable
 import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
 import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 import uk.co.danielrendall.adventofcode.y2021.Day22.*
 import uk.co.danielrendall.adventofcode.y2021.Day23.GameState.{energyPerMove, expectedDestinations}
-
-import scala.annotation.tailrec
-import scala.collection.mutable
 
 object Day23 {
 

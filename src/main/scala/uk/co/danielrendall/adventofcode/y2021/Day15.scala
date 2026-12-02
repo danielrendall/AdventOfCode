@@ -1,5 +1,7 @@
 package uk.co.danielrendall.adventofcode.y2021
 
+import scala.annotation.tailrec
+import scala.collection.immutable.Queue
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils.*
 import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
@@ -7,9 +9,6 @@ import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 import uk.co.danielrendall.adventofcode.y2021.Day15.increment
-
-import scala.annotation.tailrec
-import scala.collection.immutable.Queue
 object Day15 {
 
   val testData: LazyList[String] =

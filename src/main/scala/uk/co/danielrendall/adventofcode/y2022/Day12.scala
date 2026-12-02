@@ -1,12 +1,11 @@
 
+import scala.annotation.tailrec
+import scala.collection.immutable.{AbstractSeq, LinearSeq}
+import scala.collection.mutable
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils.{Array2D, Loc}
 import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-
-import scala.annotation.tailrec
-import scala.collection.immutable.{AbstractSeq, LinearSeq}
-import scala.collection.mutable
 
 object Day12 {
 

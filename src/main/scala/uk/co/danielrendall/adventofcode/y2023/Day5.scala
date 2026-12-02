@@ -1,10 +1,10 @@
 package uk.co.danielrendall.adventofcode.y2023
 
-import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
-import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 import scala.annotation.tailrec
 import scala.collection.SortedSet
 import scala.collection.immutable.ArraySeq
+import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
+import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day5 {
 

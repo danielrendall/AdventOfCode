@@ -1,9 +1,7 @@
 package uk.co.danielrendall.adventofcode.y2021
 
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
 import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
-import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day17 {
 

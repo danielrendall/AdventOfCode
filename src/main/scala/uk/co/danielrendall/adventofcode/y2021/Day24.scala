@@ -1,13 +1,9 @@
 package uk.co.danielrendall.adventofcode.y2021
 
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
-import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
-import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-
 import scala.annotation.tailrec
 import scala.util.Random
 import scala.util.matching.Regex
+import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 
 object Day24 {
 

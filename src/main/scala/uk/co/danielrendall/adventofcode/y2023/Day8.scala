@@ -1,10 +1,9 @@
 package uk.co.danielrendall.adventofcode.y2023
 
+import scala.annotation.tailrec
 import uk.co.danielrendall.adventofcode.utils.NumberUtils.PrimeFactorSet
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-
-import scala.annotation.tailrec
 
 object Day8 {
 

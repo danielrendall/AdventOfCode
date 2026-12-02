@@ -1,10 +1,9 @@
 package uk.co.danielrendall.adventofcode.y2015
 
-import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
-import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-
 import scala.collection.mutable
 import scala.util.matching.Regex
+import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
+import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day7 {
 

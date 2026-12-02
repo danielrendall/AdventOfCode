@@ -1,12 +1,11 @@
 package uk.co.danielrendall.adventofcode.y2023
 
+import scala.annotation.tailrec
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils.Loc
 import uk.co.danielrendall.adventofcode.utils.Move.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 import uk.co.danielrendall.adventofcode.utils.{ArrayUtils, Move}
-
-import scala.annotation.tailrec
 
 object Day10 {
 

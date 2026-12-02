@@ -1,14 +1,13 @@
 package uk.co.danielrendall.adventofcode.y2024
 
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.{Array2D, LinearDirection, Loc}
-import uk.co.danielrendall.adventofcode.utils.{ArrayUtils, Move}
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.LinearDirection.*
-import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
-import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-import uk.co.danielrendall.adventofcode.y2024.Day15.Box.getMoveability
-
 import scala.annotation.targetName
 import scala.collection.SortedSet
+import uk.co.danielrendall.adventofcode.utils.ArrayUtils.LinearDirection.*
+import uk.co.danielrendall.adventofcode.utils.ArrayUtils.{Array2D, LinearDirection, Loc}
+import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
+import uk.co.danielrendall.adventofcode.utils.StringUtils.*
+import uk.co.danielrendall.adventofcode.utils.{ArrayUtils, Move}
+import uk.co.danielrendall.adventofcode.y2024.Day15.Box.getMoveability
 
 object Day15 {
 

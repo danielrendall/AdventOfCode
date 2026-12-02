@@ -1,10 +1,8 @@
 package uk.co.danielrendall.adventofcode.y2022
 
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
+import scala.util.matching.Regex
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-
-import scala.util.matching.Regex
 
 object Day4 {
 

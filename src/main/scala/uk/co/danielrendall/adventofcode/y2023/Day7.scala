@@ -1,10 +1,9 @@
 package uk.co.danielrendall.adventofcode.y2023
 
+import scala.collection.mutable
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 import uk.co.danielrendall.adventofcode.y2023.Day7.Hand.{FIVE_OF_A_KIND, FOUR_OF_A_KIND, FULL_HOUSE, HIGH_CARD, ONE_PAIR, THREE_OF_A_KIND, TWO_PAIRS}
-
-import scala.collection.mutable
 
 object Day7 {
 

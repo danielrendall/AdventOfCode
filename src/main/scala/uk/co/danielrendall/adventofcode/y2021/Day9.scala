@@ -1,13 +1,12 @@
 package uk.co.danielrendall.adventofcode.y2021
 
+import scala.annotation.tailrec
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils.*
 import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
 import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-
-import scala.annotation.tailrec
 
 object Day9 {
 

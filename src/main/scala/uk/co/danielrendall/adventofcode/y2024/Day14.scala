@@ -1,13 +1,12 @@
 package uk.co.danielrendall.adventofcode.y2024
 
+import java.io.File
+import java.nio.charset.StandardCharsets
+import java.nio.file.{Files, StandardOpenOption}
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils.Loc
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-
-import java.io.File
-import java.nio.charset.StandardCharsets
-import java.nio.file.{Files, StandardOpenOption}
 
 object Day14 {
 

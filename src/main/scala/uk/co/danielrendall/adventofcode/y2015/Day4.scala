@@ -1,10 +1,9 @@
 package uk.co.danielrendall.adventofcode.y2015
 
-import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
-import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
+import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
+import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day4 {
 

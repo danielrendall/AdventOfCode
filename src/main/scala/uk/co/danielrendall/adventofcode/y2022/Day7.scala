@@ -1,11 +1,10 @@
 package uk.co.danielrendall.adventofcode.y2022
 
+import scala.collection.immutable.{AbstractSeq, LinearSeq}
+import scala.collection.mutable
 import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-
-import scala.collection.immutable.{AbstractSeq, LinearSeq}
-import scala.collection.mutable
 
 object Day7 {
 

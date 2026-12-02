@@ -1,12 +1,11 @@
-import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
-import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-
 import scala.annotation.tailrec
 import scala.collection.immutable.{AbstractSeq, LinearSeq}
 import scala.collection.mutable
+import scala.math.Ordered.orderingToOrdered
 import scala.util.{Failure, Success, Try}
-import math.Ordered.orderingToOrdered
+import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
+import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
+import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day13 {
 

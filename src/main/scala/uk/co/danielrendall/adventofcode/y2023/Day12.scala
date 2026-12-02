@@ -1,11 +1,10 @@
 package uk.co.danielrendall.adventofcode.y2023
 
+import scala.annotation.tailrec
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 import uk.co.danielrendall.adventofcode.y2023.Day12.CharString.{DotString, HashString, QuestionString}
 import uk.co.danielrendall.adventofcode.y2023.Day12.TemplateRegion.{Certain, Forbidden, Uncertain}
-
-import scala.annotation.tailrec
 
 object Day12 {
 
