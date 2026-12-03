@@ -202,6 +202,10 @@ object ArrayUtils {
     // Returned true if loc is in the non-bordered part of this array
     def contains(loc: Loc): Boolean = loc.x >= 1 && loc.x <= width && loc.y >= 1 && loc.y <= height
 
+    def containsAll(locs: Loc*): Boolean = locs.forall(contains)
+    
+    def containsAll(locs: Iterable[Loc]): Boolean = locs.forall(contains)
+
     def findLocs(pred: T => Boolean): Seq[Loc] = locs.filter(l => pred(get(l)))
     
     def findLocsLazy(pred: T => Boolean): LazyList[Loc] = locsLazy.filter(l => pred(get(l)))
