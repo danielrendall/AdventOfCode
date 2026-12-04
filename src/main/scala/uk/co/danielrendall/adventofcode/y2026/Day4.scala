@@ -81,31 +81,17 @@ object Day4 {
             recurseAndTrim(rest, indexesToSkip, possibleRepeatLengths)
           } else {
             val thisChar = s.charAt(idx)
-
-            @tailrec
-            def testPossibleModulus(possibleMod: Int,
-                                    innerIndexesToSkip: SortedSet[Int],
-                                    innerPossibleRepeatLengths: SortedSet[Int]): (SortedSet[Int], SortedSet[Int]) = {
-              if (possibleMod < s.length) {
-                if (possibleRepeatLengths.contains(possibleMod)) {
-                  val allCongruentIndexes = congruences(idx, possibleMod)
-                    .takeWhile(_ < s.length)
-                  if (allCongruentIndexes.forall { i =>
-                    val testChar = s.charAt(i)
-                    testChar == thisChar || s.charAt(i) == '?'
-                  }) {
-                    val congruencesWhichMatchChar = allCongruentIndexes.filter(i => s.charAt(i) == thisChar).toSet
-                    testPossibleModulus(possibleMod + 1, innerIndexesToSkip.union(congruencesWhichMatchChar), innerPossibleRepeatLengths.union(SortedSet(possibleMod)))
-                  } else {
-                    testPossibleModulus(possibleMod + 1, innerIndexesToSkip, innerPossibleRepeatLengths)
-                  }
-                } else {
-                  testPossibleModulus(possibleMod + 1, innerIndexesToSkip, innerPossibleRepeatLengths)
-                }
+            val (newIndexesToSkip, newPossibleRepeatLengths) = possibleRepeatLengths.foldLeft((SortedSet.empty[Int], SortedSet.empty[Int])) { case ((innerIndexesToSkip, innerPossibleRepeatLengths), possibleMod) =>
+              val allCongruentIndexes = congruences(idx, possibleMod)
+                .takeWhile(_ < s.length)
+              if (allCongruentIndexes.forall { i =>
+                val testChar = s.charAt(i)
+                testChar == thisChar || s.charAt(i) == '?'
+              }) {
+                val congruencesWhichMatchChar = allCongruentIndexes.filter(i => s.charAt(i) == thisChar).toSet
+                (innerIndexesToSkip.union(congruencesWhichMatchChar), innerPossibleRepeatLengths.union(SortedSet(possibleMod)))
               } else (innerIndexesToSkip, innerPossibleRepeatLengths)
             }
-
-            val (newIndexesToSkip, newPossibleRepeatLengths) = testPossibleModulus(1, SortedSet.empty, SortedSet.empty)
 
             recurseAndTrim(rest, indexesToSkip union newIndexesToSkip, possibleRepeatLengths intersect newPossibleRepeatLengths)
           }
