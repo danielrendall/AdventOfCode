@@ -1,7 +1,7 @@
 package uk.co.danielrendall.adventofcode.y2022
 
 import scala.util.matching.Regex
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
+import uk.co.danielrendall.adventofcode.model.Span
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
@@ -53,10 +53,10 @@ object Day15 {
     println("Test: " + solve(testData, 0, 20, 0, 20))
     println("Actual: " + solve(games, 0, 4000000, 0, 4000000))
 
-  private def merge(spans: Seq[Span]): Seq[Span] = {
+  private def merge(spans: Seq[Span[Long]]): Seq[Span[Long]] = {
 
     // accum always has a head
-    def mergeSorted(toProcess: List[Span], accum: List[Span]): List[Span] = {
+    def mergeSorted(toProcess: List[Span[Long]], accum: List[Span[Long]]): List[Span[Long]] = {
       toProcess match
         case head :: rest =>
           head.merge(accum.head) match
@@ -77,7 +77,7 @@ object Day15 {
 
     def distanceToBeacon = Math.abs(sx - bx) + math.abs(sy - by)
 
-    def spanAtY(y: Int): Option[Span] = {
+    def spanAtY(y: Int): Option[Span[Long]] = {
       val offset = Math.abs(y - sy)
       val extent = distanceToBeacon - offset
       if (extent >= 0) Some(Span(sx - extent, sx + extent)) else None
@@ -93,29 +93,4 @@ object Day15 {
     case LineRegex(sx, sy, bx, by) => SensorAndBeacon(sx.toInt, sy.toInt, bx.toInt, by.toInt)
     case _ => throw new IllegalArgumentException("Bad line: " + line)
 
-  // inclusive
-  private case class Span(start: Int, end: Int) {
-
-    def otherStartsInsideOrJustAfter(other: Span): Boolean = other.start >= start && other.start <= end + 1
-
-    def otherEndsInsideOrJustBefore(other: Span): Boolean = other.end >= start - 1 && other.end <= end
-
-    def otherIsCompletelyIncluded(other: Span): Boolean = other.start >= start && other.end <= end
-
-    def length = end - start + 1
-
-    def merge(other: Span): Option[Span] = {
-      if (otherStartsInsideOrJustAfter(other)) {
-        Some(Span(start, Math.max(end, other.end)))
-      } else if (otherEndsInsideOrJustBefore(other)) {
-        Some(Span(other.start, Math.max(other.end, end)))
-      } else if (otherIsCompletelyIncluded(other)) {
-        Some(this)
-      } else if (other.otherIsCompletelyIncluded(this)) {
-        Some(other)
-      } else None
-
-    }
-
-  }
 }
