@@ -76,12 +76,13 @@ object NumberUtils {
             if (head._2 == 1) {
               mult(rest, newAccum)
             } else {
-              mult((head._1 -> (head._2 - 1) :: rest) , newAccum)
+              mult((head._1 -> (head._2 - 1) :: rest), newAccum)
             }
 
           case Nil =>
             accum
       }
+
       mult(counts.toList, BigInt(1))
     }
 
@@ -100,6 +101,11 @@ object NumberUtils {
       PrimeFactorSet(primeFactors(int).groupBy(identity).view.mapValues(_.size).to(SortedMap))
     }
 
+  }
+
+  def congruences(number: Int, mod: Int): LazyList[Int] = {
+    assert(mod > 0)
+    LazyList.unfold(number % mod)(last => Some((last, last + mod)))
   }
 
 }
