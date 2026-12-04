@@ -1,7 +1,6 @@
 package uk.co.danielrendall.adventofcode.utils
 
 import scala.annotation.tailrec
-import scala.collection.immutable.SortedMap
 
 /**
  * Written for work, but I figure that since I wrote them I can use them...
