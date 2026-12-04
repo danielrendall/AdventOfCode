@@ -7,7 +7,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day3 {
 
-  val testData1: Seq[TestData] = Seq(
+  private val testData1: Seq[TestData] = Seq(
     TestData(
       """#...#
         |.....
@@ -91,7 +91,7 @@ object Day3 {
     )
   )
 
-  val testData2: Seq[TestData] = Seq(
+  private val testData2: Seq[TestData] = Seq(
     TestData(
       """#...#
         |.....
@@ -166,7 +166,7 @@ object Day3 {
     )
   )
 
-  val data: Array2D[Char] = ArrayUtils.buildBorderedArray(
+  private val data: Array2D[Char] = ArrayUtils.buildBorderedArray(
     this.getClass.getResourceAsStream("/2026/day3.txt").lines.toList,
     identity,
     '.')
@@ -232,16 +232,16 @@ object Day3 {
 
     testData2.foreach { data =>
       println(solve(data.grid) == data.expected)
-//      val count = solve(data.grid)
-//      println(s"Expected ${data.expected} got $count")
+      //      val count = solve(data.grid)
+      //      println(s"Expected ${data.expected} got $count")
     }
     println("Actual: " + solve(data))
   }
 
-  case class TestData(grid: Array2D[Char],
-                      expected: Int)
+  private case class TestData(grid: Array2D[Char],
+                              expected: Int)
 
-  object TestData {
+  private object TestData {
 
     def apply(string: String, expected: Int): TestData = TestData(
       ArrayUtils.buildBorderedArray(string.splitAndTrimToList, identity, '.'),

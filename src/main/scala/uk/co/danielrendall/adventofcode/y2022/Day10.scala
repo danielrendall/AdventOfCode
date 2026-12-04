@@ -6,7 +6,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day10 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """addx 15
       |addx -11
       |addx 6
@@ -154,7 +154,7 @@ object Day10 {
       |noop
       |noop""".stripMargin.splitAndTrimToList
 
-  val realData: LazyList[String] = this.getClass.getResourceAsStream("/2022/day10.txt").lines.filterNot(_.isEmpty)
+  private val realData: LazyList[String] = this.getClass.getResourceAsStream("/2022/day10.txt").lines.filterNot(_.isEmpty)
 
   @main def d10p1(): Unit =
     def solve(list: LazyList[String]) =
@@ -181,25 +181,25 @@ object Day10 {
     println("Test: " + solve(testData))
     println("Actual: " + solve(realData))
 
-  def getXAndCycleNumber(list: LazyList[String]): LazyList[(Int, Int)] =
+  private def getXAndCycleNumber(list: LazyList[String]): LazyList[(Int, Int)] =
     LazyList.unfold((list.flatMap(parse), 1)) { case (ops, x) =>
-      ops.headOption.map {
-        case Noop => ((x, (ops.tail, x)))
-        case Add(v) => ((x, (ops.tail, x + v)))
-      }
-      // zipWithIndex gives indexes starting at 0; we want indexes starting at 1
-    }.zipWithIndex
+        ops.headOption.map {
+          case Noop => ((x, (ops.tail, x)))
+          case Add(v) => ((x, (ops.tail, x + v)))
+        }
+        // zipWithIndex gives indexes starting at 0; we want indexes starting at 1
+      }.zipWithIndex
       .map((x, c) => (x, c + 1))
 
 
-  def parse(s: String): Seq[Op] =
+  private def parse(s: String): Seq[Op] =
     if (s == "noop") Seq(Noop)
     else if (s.startsWith("addx")) Seq(Noop, Add(s.substring(5).toInt))
     else throw new IllegalArgumentException("Bad instruction: " + s)
 
-  sealed trait Op
+  private sealed trait Op
 
-  case object Noop extends Op
+  private case object Noop extends Op
 
-  case class Add(v: Int) extends Op
+  private case class Add(v: Int) extends Op
 }

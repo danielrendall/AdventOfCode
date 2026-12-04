@@ -9,7 +9,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day4 {
 
-  val testData1: LazyList[String] =
+  private val testData1: LazyList[String] =
     """rgbrgbrgbr
       |?rv
       |o??v???y
@@ -17,7 +17,7 @@ object Day4 {
       |??b?????
       |???""".stripMargin.splitAndTrimToList
 
-  val testData2: LazyList[String] =
+  private val testData2: LazyList[String] =
     """rro??
       |?g
       |?g???
@@ -33,7 +33,7 @@ object Day4 {
       |?????
       |?r??v?r""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2026/day4.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2026/day4.txt").lines
 
   @main def d4p1(): Unit = {
     def solve(list: LazyList[String]) =
@@ -55,7 +55,7 @@ object Day4 {
     println("Actual: " + solve(numbers))
   }
 
-  def getPossibleRepeatLengths1(s: String): SortedSet[Int] = {
+  private def getPossibleRepeatLengths1(s: String): SortedSet[Int] = {
     val indexesWithChars = s.indexesWhere(_ != '?')
     indexesWithChars.map { idx =>
       val thisChar = s.charAt(idx)
@@ -70,7 +70,7 @@ object Day4 {
     }.fold((1 to s.length).to(SortedSet))(_ intersect _)
   }
 
-  def getPossibleRepeatLengths2(s: String): SortedSet[Int] = {
+  private def getPossibleRepeatLengths2(s: String): SortedSet[Int] = {
     @tailrec
     def recurseAndTrim(remainingIndexes: List[Int],
                        indexesToSkip: SortedSet[Int],
@@ -97,6 +97,7 @@ object Day4 {
           }
         case _ => possibleRepeatLengths
       }
+
     recurseAndTrim(s.indexesWhere(_ != '?').toList, SortedSet.empty, (1 until s.length).to(SortedSet))
   }
 }

@@ -5,13 +5,13 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day1 {
 
-  val testData1: LazyList[String] =
+  private val testData1: LazyList[String] =
     """1abc2
       |pqr3stu8vwx
       |a1b2c3d4e5f
       |treb7uchet""".stripMargin.splitAndTrimToList
 
-  val testData2: LazyList[String] =
+  private val testData2: LazyList[String] =
     """two1nine
       |eightwothree
       |abcone2threexyz
@@ -20,7 +20,7 @@ object Day1 {
       |zoneight234
       |7pqrstsixteen""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day1.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day1.txt").lines
 
   @main def d1p1(): Unit = {
     def solve(list: LazyList[String]) =
@@ -33,7 +33,7 @@ object Day1 {
     println("Actual: " + solve(numbers))
   }
 
-  val nums: List[String] = List("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+  private val nums: List[String] = List("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 
   @main def d1p2(): Unit = {
 

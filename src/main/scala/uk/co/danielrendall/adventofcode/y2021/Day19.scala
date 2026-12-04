@@ -10,7 +10,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 object Day19 {
 
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """--- scanner 0 ---
       |404,-588,-901
       |528,-643,409
@@ -158,6 +158,7 @@ object Day19 {
       val uniqueBeacons = beacons.groupBy(_.relPos).keys
 
       println("Got " + uniqueBeacons.size + " beacon groups")
+
     solve(testData)
     solve(data)
 
@@ -170,24 +171,25 @@ object Day19 {
         (b2, i2) <- zipped
         if (i1 < i2)
       } yield (b1, b2)
-      val all = allVectorPairs.map { case (v1, v2) => (v1, v2, (v2 - v1).manhattanLength)}.toList.sortBy(_._3)(using Ordering.Int.reverse)
+      val all = allVectorPairs.map { case (v1, v2) => (v1, v2, (v2 - v1).manhattanLength) }.toList.sortBy(_._3)(using Ordering.Int.reverse)
       println(all.head)
+
     solve(testData)
     solve(data)
 
   // All relative to the same (arbitrary) origin
-  def getBeaconLocations(seq: Seq[String]): Iterable[ResolvedResult] =
+  private def getBeaconLocations(seq: Seq[String]): Iterable[ResolvedResult] =
     val scannerResults = parseData(seq)
-      println("Got " + scannerResults.size + " results")
-      scannerResults match {
-        case reference :: rest =>
-          gatherScanners(List(ResolvedResult(Vector.zero, reference)), rest)
-        case _ => throw new Exception("No scanners!")
-      }
+    println("Got " + scannerResults.size + " results")
+    scannerResults match {
+      case reference :: rest =>
+        gatherScanners(List(ResolvedResult(Vector.zero, reference)), rest)
+      case _ => throw new Exception("No scanners!")
+    }
 
 
   @tailrec
-  def gatherScanners(resolvedResults: List[ResolvedResult], remaining: List[ScannerResult]): List[ResolvedResult] =
+  private def gatherScanners(resolvedResults: List[ResolvedResult], remaining: List[ScannerResult]): List[ResolvedResult] =
     remaining match {
       case next :: rest =>
         resolve(next, resolvedResults) match {
@@ -195,7 +197,7 @@ object Day19 {
             gatherScanners(newResolvedResult :: resolvedResults, rest)
           case _ =>
             // Didn't find, so put it to the back of the list and try the next one
-//            println(s"Didn't resolve ${next.number} with ${resolvedResults.size} already done")
+            //            println(s"Didn't resolve ${next.number} with ${resolvedResults.size} already done")
             gatherScanners(resolvedResults, rest :+ next)
         }
 
@@ -204,13 +206,13 @@ object Day19 {
 
   // Try to resolve against a new scanner result against one of the previous results (we don't care which, we assume it
   // will all turn out all right)
-  def resolve(newResult: ScannerResult, resolvedResults: List[ResolvedResult]): Option[ResolvedResult] =
+  private def resolve(newResult: ScannerResult, resolvedResults: List[ResolvedResult]): Option[ResolvedResult] =
     resolvedResults.to(LazyList).flatMap(rr => resolve(newResult, rr)).headOption
 
   // Try to resolve a new scanner result against a specific previous result i.e. find an offset and rotation that can
   // be applied to the scannerResult
-  def resolve(newResult: ScannerResult, resolvedResult: ResolvedResult): Option[ResolvedResult] =
-//    println("Resolving " + newResult.number + " compared to " + resolvedResult.scannerResult.number)
+  private def resolve(newResult: ScannerResult, resolvedResult: ResolvedResult): Option[ResolvedResult] =
+    //    println("Resolving " + newResult.number + " compared to " + resolvedResult.scannerResult.number)
     def find(remainingNorms: List[Int], alreadyTried: CountingMap[OffsetAndRotation, Int]): Option[ResolvedResult] =
       remainingNorms match {
         case current :: rest =>
@@ -229,7 +231,7 @@ object Day19 {
                 // We want to add the offset relative to the existing resolved result to whatever offset _that_ had
                 Some(ResolvedResult(resolvedResult.offset + offsetAndRotation.offset, newResult.transformed(offsetAndRotation.rotation)))
               } else {
-//                println("Not convinced: " + count + " votes for " + offsetAndRotation)
+                //                println("Not convinced: " + count + " votes for " + offsetAndRotation)
                 None
               }
             case _ => None
@@ -240,7 +242,7 @@ object Day19 {
     find(newResult.sortedNorms.intersect(resolvedResult.scannerResult.sortedNorms).toList, CountingMap())
 
 
-  def resolve(existingPair: (Beacon, Beacon), newPair: (Beacon, Beacon)): CountingMap[OffsetAndRotation, Int] = {
+  private def resolve(existingPair: (Beacon, Beacon), newPair: (Beacon, Beacon)): CountingMap[OffsetAndRotation, Int] = {
     // Can we apply a transformation to the new pair so that they can be aligned with the target vector (either way round)?
     // We need to apply the transformation to each beacon in pair and then check afterwards, because we'll want to know
     // where in space they end up for calculating the offset...
@@ -273,10 +275,10 @@ object Day19 {
   }
 
 
-  case class OffsetAndRotation(offset: Vector, rotation: Matrix)
+  private case class OffsetAndRotation(offset: Vector, rotation: Matrix)
 
 
-  case class Vector(x: Int, y: Int, z: Int) {
+  private case class Vector(x: Int, y: Int, z: Int) {
     lazy val norm: Int = x * x + y * y + z * z
 
     def +(o: Vector): Vector = Vector(x + o.x, y + o.y, z + o.z)
@@ -288,7 +290,7 @@ object Day19 {
     def manhattanLength: Int = Math.abs(x) + Math.abs(y) + Math.abs(z)
   }
 
-  object Vector {
+  private object Vector {
     val i: Vector = Vector(1, 0, 0)
     val j: Vector = Vector(0, 1, 0)
     val k: Vector = Vector(0, 0, 1)
@@ -297,10 +299,10 @@ object Day19 {
 
   // Represents a beacon, relative to some origin
   // ID uniquely identifies the beacon, even if we rotate all of the beacons for that origin
-  case class Beacon(id: UUID, relPos: Vector)
+  private case class Beacon(id: UUID, relPos: Vector)
 
   // A result from a scanner
-  case class ScannerResult(number: Int, beacons: List[Beacon]) {
+  private case class ScannerResult(number: Int, beacons: List[Beacon]) {
     val zipped: Seq[(Beacon, Int)] = beacons.zipWithIndex
     lazy val normMap: Map[Int, Set[(Beacon, Beacon)]] = (for {
       (b1, i1) <- zipped
@@ -317,14 +319,14 @@ object Day19 {
 
   // A scanner result (which needs to have had its orientation fixed) and its offset from the first result which we'll
   // take as being the origin.
-  case class ResolvedResult(offset: Vector, scannerResult: ScannerResult) {
+  private case class ResolvedResult(offset: Vector, scannerResult: ScannerResult) {
     def allOffsetBeacons: Seq[Beacon] = scannerResult.beacons.map(b => b.copy(relPos = b.relPos + offset))
   }
 
-  val scannerRegex: Regex = "--- scanner (?<num>[0-9]+) ---".r
-  val beaconRegex: Regex = "(?<x>-?[0-9]+),(?<y>-?[0-9]+),(?<z>-?[0-9]+)".r
+  private val scannerRegex: Regex = "--- scanner (?<num>[0-9]+) ---".r
+  private val beaconRegex: Regex = "(?<x>-?[0-9]+),(?<y>-?[0-9]+),(?<z>-?[0-9]+)".r
 
-  def parseData(seq: Seq[String]): List[ScannerResult] =
+  private def parseData(seq: Seq[String]): List[ScannerResult] =
 
     @tailrec
     def parse(remaining: List[String],
@@ -361,7 +363,7 @@ object Day19 {
 
     parse(seq.toList, None, List.empty, List.empty)
 
-  case class Matrix(c1: Vector, c2: Vector, c3: Vector) {
+  private case class Matrix(c1: Vector, c2: Vector, c3: Vector) {
 
     override def toString: String =
       """% 2d, % 2d, % 2d
@@ -379,11 +381,12 @@ object Day19 {
 
     lazy val det: Int =
       c1.x * (c2.y * c3.z - c2.z * c3.y) +
-      c2.x * (c3.y * c1.z - c3.z * c1.y) +
-      c3.x * (c1.y * c2.z - c1.z * c2.y)
+        c2.x * (c3.y * c1.z - c3.z * c1.y) +
+        c3.x * (c1.y * c2.z - c1.z * c2.y)
   }
 
-  object Matrix {
+  private object Matrix {
+
     import Vector.*
 
     // All 24 matrices in the octahedral group = take all possible combinations and choose the ones with determinant 1

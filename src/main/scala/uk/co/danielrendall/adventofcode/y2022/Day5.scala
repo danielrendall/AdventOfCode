@@ -8,7 +8,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day5 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """    [D]
       |[N] [C]
       |[Z] [M] [P]
@@ -19,9 +19,9 @@ object Day5 {
       |move 2 from 2 to 1
       |move 1 from 1 to 2""".stripMargin.splitToList
 
-  val input: LazyList[String] = this.getClass.getResourceAsStream("/2022/day5.txt").lines
+  private val input: LazyList[String] = this.getClass.getResourceAsStream("/2022/day5.txt").lines
 
-  val Move: Regex = "move (\\d+) from (\\d+) to (\\d+)".r
+  private val Move: Regex = "move (\\d+) from (\\d+) to (\\d+)".r
 
   @main def d5p1(): Unit =
     def solve(list: LazyList[String]) =
@@ -62,7 +62,7 @@ object Day5 {
     println("Test: " + solve(testData))
     println("Actual: " + solve(input))
 
-  def parseInitialPosition(lines: Seq[String]) =
+  private def parseInitialPosition(lines: Seq[String]) =
     // Total number of lines minus bottom row which we don't care about
     val reversed = lines.reverse.toList
     val numberOfStacks = reversed.head.grouped(4).size
@@ -80,7 +80,7 @@ object Day5 {
 
     state
 
-  class MutableStackState(arr: Array[Char]) {
+  private class MutableStackState(arr: Array[Char]) {
     private var ptr: Int = -1
 
     def push(c: Char): Unit = {
@@ -100,7 +100,7 @@ object Day5 {
   }
 
 
-  object MutableStackState {
+  private object MutableStackState {
     def apply(numberOfStacks: Int, maxStackSize: Int): Array[MutableStackState] =
       (0 until numberOfStacks).map(_ => new MutableStackState(new Array[Char](maxStackSize))).toArray
 

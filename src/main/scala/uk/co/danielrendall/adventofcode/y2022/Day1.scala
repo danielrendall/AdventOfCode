@@ -16,7 +16,7 @@ object Day1 {
    * Take the top three groups and sum them.
    */
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """1000
       |2000
       |3000
@@ -32,13 +32,13 @@ object Day1 {
       |
       |10000""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2022/day1.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2022/day1.txt").lines
 
   @main def d1p1(): Unit =
     def solve(list: LazyList[String]) =
       list.groupSeparatedBy("").map(_.map(_.toInt).sum).max
 
-    println("Test: " +  solve(testData))
+    println("Test: " + solve(testData))
     println("Actual: " + solve(numbers))
 
   @main def d1p2(): Unit =

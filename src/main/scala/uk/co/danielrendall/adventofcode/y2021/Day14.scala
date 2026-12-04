@@ -1,11 +1,8 @@
 package uk.co.danielrendall.adventofcode.y2021
 
 import uk.co.danielrendall.adventofcode.model.CountingMap
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-import uk.co.danielrendall.adventofcode.y2021.Day13.{data, parseData, performFold, testData}
 
 object Day14 {
 
@@ -20,7 +17,7 @@ object Day14 {
    * After 40 steps
    */
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """NNCB
       |
       |CH -> B
@@ -40,7 +37,7 @@ object Day14 {
       |CC -> N
       |CN -> C""".stripMargin.splitAndTrimToList
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day14.txt").lines
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day14.txt").lines
 
   @main def d14p1() =
 
@@ -81,7 +78,7 @@ object Day14 {
       val max = stats.maxBy(_._2)._2
       (max - min)
 
-    println("Test: " +  solve(testData))
+    println("Test: " + solve(testData))
     println("Actual: " + solve(data))
 
   @main def d14p2() =
@@ -102,7 +99,7 @@ object Day14 {
         val newCounts = current.map.foldLeft(CountingMap[String, BigInt]()) { case (map, (pair, count)) =>
           substitutionMap.get(pair) match {
             case Some(newPairs) =>
-              newPairs.foldLeft(map) { case (m, p) => m.add(p, count)}
+              newPairs.foldLeft(map) { case (m, p) => m.add(p, count) }
             case _ =>
               map.add(pair, count)
           }
@@ -118,7 +115,7 @@ object Day14 {
 
       // Initialise the map by feeding into it the starting set of strings
       val initialMap: CountingMap[String, BigInt] =
-        initialPairs.foldLeft(CountingMap[String, BigInt]()) { case (map, pair) => map.add(pair)}
+        initialPairs.foldLeft(CountingMap[String, BigInt]()) { case (map, pair) => map.add(pair) }
 
       // Run the transformation and take the 40th state
       val finalCounts = LazyList.unfold(initialMap)(substitute).drop(39).head
@@ -137,15 +134,16 @@ object Day14 {
       (max - min)
 
 
-    println("Test: " +  solve(testData))
+    println("Test: " + solve(testData))
     println("Actual: " + solve(data))
 
   /**
    * Parse the data to give the initial string and the sequence of substitutions.
+   *
    * @param value
    * @return
    */
-  def parseData(value: LazyList[String]): (String, Seq[Substitution]) =
+  private def parseData(value: LazyList[String]): (String, Seq[Substitution]) =
     val initial = value.head
 
     val substitutions = value.dropWhile(_.nonEmpty).drop(1).takeWhile(_.nonEmpty).map { s =>
@@ -156,11 +154,12 @@ object Day14 {
 
   /**
    * The substitution rule; when we encounter chars "f1" and "f2", we will want to insert char "to" between them
+   *
    * @param f1
    * @param f2
    * @param to
    */
-  case class Substitution(f1: Char, f2: Char, to: Char) {
+  private case class Substitution(f1: Char, f2: Char, to: Char) {
 
     // Map entry from (pair of adjacent characters) => char which should go between them
     def toTupleMapEntry: ((Char, Char), Char) = ((f1, f2) -> to)

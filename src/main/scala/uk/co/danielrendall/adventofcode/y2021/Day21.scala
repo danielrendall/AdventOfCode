@@ -2,18 +2,16 @@ package uk.co.danielrendall.adventofcode.y2021
 
 import scala.annotation.tailrec
 import scala.util.matching.Regex
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day21 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """Player 1 starting position: 4
       |Player 2 starting position: 8""".stripMargin.splitAndTrimToList
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day21.txt").lines
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day21.txt").lines
 
   @main def d21p1() =
     def solve(seq: Seq[String]): Unit =
@@ -81,14 +79,14 @@ object Day21 {
     c <- (1 to 3)
   } yield (a + b + c)).groupBy(identity).view.mapValues(_.size).toSeq.sortBy(_._1)
 
-  val LineRegex: Regex = "^Player ([0-9]+) starting position: ([0-9]+)$".r
+  private val LineRegex: Regex = "^Player ([0-9]+) starting position: ([0-9]+)$".r
 
-  def getInitialPositions(seq: Seq[String]): Seq[DeterministicPlayerState] =
+  private def getInitialPositions(seq: Seq[String]): Seq[DeterministicPlayerState] =
     seq.zipWithIndex.collect {
       case (LineRegex(pNum, pos), idx) => DeterministicPlayerState(idx + 1, PositionAndScore.initial(pos.toInt))
     }
 
-  case class DeterministicPlayerState(player: Int, positionAndScore: PositionAndScore) {
+  private case class DeterministicPlayerState(player: Int, positionAndScore: PositionAndScore) {
 
     def hasWon: Boolean = positionAndScore.isWin
 
@@ -96,10 +94,10 @@ object Day21 {
 
   }
 
-  case class QuantumGameState(nextToPlay: Int,
-                              possibilities: Seq[(PossiblePositionAndScore, BigInt)],
-                              p1Wins: BigInt,
-                              p2Wins: BigInt) {
+  private case class QuantumGameState(nextToPlay: Int,
+                                      possibilities: Seq[(PossiblePositionAndScore, BigInt)],
+                                      p1Wins: BigInt,
+                                      p2Wins: BigInt) {
 
     def shouldFinish: Boolean = possibilities.isEmpty
 
@@ -145,7 +143,7 @@ object Day21 {
 
   }
 
-  object QuantumGameState {
+  private object QuantumGameState {
     def initial(p1: DeterministicPlayerState, p2: DeterministicPlayerState): QuantumGameState = {
       val initialPossibility: Seq[(PossiblePositionAndScore, BigInt)] = Seq(((PossiblePositionAndScore(p1.positionAndScore, p2.positionAndScore)), BigInt(1)))
       QuantumGameState(1,
@@ -155,15 +153,16 @@ object Day21 {
     }
   }
 
-  case class PossiblePositionAndScore(p1: PositionAndScore, p2: PositionAndScore)
+  private case class PossiblePositionAndScore(p1: PositionAndScore, p2: PositionAndScore)
 
-  case class PositionAndScore(pos: Int, score: Int) {
+  private case class PositionAndScore(pos: Int, score: Int) {
 
     def move(spaces: Int): PositionAndScore = {
       @tailrec
       def reduce(n: Int): Int = {
         if (n <= 10) n else reduce(n - 10)
       }
+
       val newPos = reduce(pos + spaces)
       PositionAndScore(newPos, score + newPos)
     }
@@ -174,7 +173,7 @@ object Day21 {
 
   }
 
-  object PositionAndScore {
+  private object PositionAndScore {
     def initial(pos: Int): PositionAndScore = PositionAndScore(pos, 0)
   }
 

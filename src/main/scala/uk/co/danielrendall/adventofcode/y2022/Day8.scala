@@ -9,14 +9,14 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day8 {
 
-  val testData: Array2D[Int] =
+  private val testData: Array2D[Int] =
     """30373
       |25512
       |65332
       |33549
       |35390""".stripMargin.splitAndTrimToList.toBorderedArray(c => s"$c".toInt, 0)
 
-  val data: Array2D[Int] = this.getClass.getResourceAsStream("/2022/day8.txt")
+  private val data: Array2D[Int] = this.getClass.getResourceAsStream("/2022/day8.txt")
     .lines.filterNot(_.isEmpty).toBorderedArray(c => s"$c".toInt, 0)
 
   @main def d8p1(): Unit =

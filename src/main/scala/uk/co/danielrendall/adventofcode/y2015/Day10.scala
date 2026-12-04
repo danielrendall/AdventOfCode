@@ -6,12 +6,12 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day10 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """1""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day10.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day10.txt").lines
 
-  def lookSay(value: String): String =
+  private def lookSay(value: String): String =
     @tailrec
     def recurse(remaining: List[Char], lastChar: Char, count: Int, accum: List[String]): String =
       remaining match
@@ -27,12 +27,13 @@ object Day10 {
           }
         case _ =>
           (s"${count}${lastChar}" :: accum).reverse.mkString
+
     recurse(value.toList, ' ', 0, List.empty)
 
   @main def d10p1(): Unit = {
     def solve(list: LazyList[String], iterations: Int) =
       val value = list.head
-      (0 until iterations).foldLeft(value) { case (v, _) => lookSay(v)}.length
+      (0 until iterations).foldLeft(value) { case (v, _) => lookSay(v) }.length
 
     println("Test: " + solve(testData, 5))
     println("Actual: " + solve(numbers, 40))
@@ -41,7 +42,7 @@ object Day10 {
   @main def d10p2(): Unit = {
     def solve(list: LazyList[String], iterations: Int) =
       val value = list.head
-      (0 until iterations).foldLeft(value) { case (v, _) => lookSay(v)}.length
+      (0 until iterations).foldLeft(value) { case (v, _) => lookSay(v) }.length
 
     println("Test: " + solve(testData, 5))
     println("Actual: " + solve(numbers, 50))

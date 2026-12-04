@@ -8,7 +8,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day5 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """0,9 -> 5,9
       |8,0 -> 0,8
       |9,4 -> 3,4
@@ -20,14 +20,14 @@ object Day5 {
       |0,0 -> 8,8
       |5,5 -> 8,2""".stripMargin.splitAndTrimToList
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day5.txt").lines.filterNot(_.isEmpty)
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day5.txt").lines.filterNot(_.isEmpty)
 
-  val VentRegex: Regex = "(?<x1>[0-9]+),(?<y1>[0-9]+) -> (?<x2>[0-9]+),(?<y2>[0-9]+)".r
+  private val VentRegex: Regex = "(?<x1>[0-9]+),(?<y1>[0-9]+) -> (?<x2>[0-9]+),(?<y2>[0-9]+)".r
 
   @main def d5p1(): Unit =
     def solve(seq: LazyList[String]): Unit =
       val vents: LazyList[Vent] = parse(seq)
-      val counts = vents.filter(_.isGridAligned).flatMap(_.points).foldLeft(CountingMap[Point, Int]()) { case (map, point) => map.add(point)}
+      val counts = vents.filter(_.isGridAligned).flatMap(_.points).foldLeft(CountingMap[Point, Int]()) { case (map, point) => map.add(point) }
       val result = counts.map.filter(_._2 > 1).keys.size
       println(result)
 
@@ -37,24 +37,24 @@ object Day5 {
   @main def d5p2(): Unit =
     def solve(seq: LazyList[String]): Unit =
       val vents: LazyList[Vent] = parse(seq)
-      val counts = vents.flatMap(_.points).foldLeft(CountingMap[Point, Int]()) { case (map, point) => map.add(point)}
+      val counts = vents.flatMap(_.points).foldLeft(CountingMap[Point, Int]()) { case (map, point) => map.add(point) }
       val result = counts.map.filter(_._2 > 1).keys.size
       println(result)
 
     solve(testData)
     solve(data)
 
-  def parse(lines: LazyList[String]): LazyList[Vent] = lines.collect {
+  private def parse(lines: LazyList[String]): LazyList[Vent] = lines.collect {
     case VentRegex(x1, y1, x2, y2) => Vent(Point(x1.toInt, y1.toInt), Point(x2.toInt, y2.toInt))
   }
 
-  case class Point(x: Int, y: Int)
+  private case class Point(x: Int, y: Int)
 
-  object Point {
+  private object Point {
     implicit val leftToRight: Ordering[Point] = Ordering.by(_.x)
   }
 
-  case class Vent(start: Point, end: Point) {
+  private case class Vent(start: Point, end: Point) {
 
     def isHorizontal: Boolean = start.y == end.y
 

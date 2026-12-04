@@ -6,7 +6,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day4 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """Card 1: 41 48 83 86 17 | 83 86  6 31 17  9 48 53
       |Card 2: 13 32 20 16 61 | 61 30 68 82 17 32 24 19
       |Card 3:  1 21 53 59 44 | 69 82 63 72 16 21 14  1
@@ -14,9 +14,9 @@ object Day4 {
       |Card 5: 87 83 26 28 32 | 88 30 70 12 93 22 82 36
       |Card 6: 31 18 13 56 72 | 74 77 10 23 35 67 36 11""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day4.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day4.txt").lines
 
-  val scores: Array[Int] = Array(0, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024)
+  private val scores: Array[Int] = Array(0, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024)
 
   @main def d4p1(): Unit = {
     def solve(list: LazyList[String]) = list.map { s =>
@@ -54,7 +54,7 @@ object Day4 {
     println("Actual: " + solve(numbers))
   }
 
-  def getNumberOfWinningNumbers(card: String): Int = {
+  private def getNumberOfWinningNumbers(card: String): Int = {
     val b1 = card.split(':').map(_.trim)
     val b2 = b1(1).split('|').map(_.trim)
     val winning = b2(0).split(' ').map(_.trim).filterNot(_.isEmpty).map(_.toInt).toSet

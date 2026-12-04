@@ -1,10 +1,7 @@
 package uk.co.danielrendall.adventofcode.y2021
 
 import scala.annotation.tailrec
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
-import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day6 {
 
@@ -22,9 +19,9 @@ object Day6 {
    * How many lanternfish after 256 days?
    */
 
-  val testData: String = "3,4,3,1,2"
+  private val testData: String = "3,4,3,1,2"
 
-  val data: String = this.getClass.getResourceAsStream("/2021/day6.txt").lines.filterNot(_.isEmpty).head
+  private val data: String = this.getClass.getResourceAsStream("/2021/day6.txt").lines.filterNot(_.isEmpty).head
 
   @main def d6p1(): Unit =
     def solve(str: String): Int =
@@ -35,7 +32,7 @@ object Day6 {
 
       /**
        * @param daysRemaining Number of days left for simulation to run. If 0, simulation is over.
-       * @param currentState Map as described above
+       * @param currentState  Map as described above
        * @return
        */
       @tailrec
@@ -59,10 +56,11 @@ object Day6 {
           val nextState: Map[Int, Int] = nextStateSeq.groupBy(_._1).view.mapValues(v => v.map(_._2).sum).toMap
           update(daysRemaining - 1, nextState)
         }
+
       val finalState = update(80, counts)
       finalState.values.sum
 
-    println("Test: " +  solve(testData))
+    println("Test: " + solve(testData))
     println("Actual: " + solve(data))
 
   @main def d6p2(): Unit =
@@ -90,7 +88,7 @@ object Day6 {
 
       stream.drop(255).head
 
-    println("Test: " +  solve(testData))
+    println("Test: " + solve(testData))
     println("Actual: " + solve(data))
 
 }

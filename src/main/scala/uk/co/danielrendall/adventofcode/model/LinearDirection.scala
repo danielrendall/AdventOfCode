@@ -22,7 +22,7 @@ object LinearDirection {
 
   def apply(sym: Char): LinearDirection = map(sym)
 
-  case object Up extends LinearDirection(_.up, '^',  Right)
+  case object Up extends LinearDirection(_.up, '^', Right)
 
   case object Right extends LinearDirection(_.right, '>', Down)
 

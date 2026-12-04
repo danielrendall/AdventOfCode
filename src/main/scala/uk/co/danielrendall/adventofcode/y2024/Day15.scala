@@ -7,11 +7,10 @@ import uk.co.danielrendall.adventofcode.model.{Array2D, LinearDirection, Loc}
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-import uk.co.danielrendall.adventofcode.y2024.Day15.Box.getMoveability
 
 object Day15 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """##########
       |#..O..O.O#
       |#......O.#
@@ -34,11 +33,11 @@ object Day15 {
       |^^>vv<^v^v<vv>^<><v<^v>^^^>>>^^vvv^>vvv<>>>^<^>>>>>^<<^v>^vvv<>^<><<v>
       |v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day15.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day15.txt").lines
 
-  def findNextDotInLine(grid: Array2D[Char],
-                        cur: Loc,
-                        dir: LinearDirection): Option[Loc] = {
+  private def findNextDotInLine(grid: Array2D[Char],
+                                cur: Loc,
+                                dir: LinearDirection): Option[Loc] = {
     val next = dir(cur)
     grid.get(next) match
       case '#' => None
@@ -46,9 +45,9 @@ object Day15 {
       case 'O' | '[' | ']' => findNextDotInLine(grid, next, dir)
   }
 
-  def applyMovesPart1(remaining: List[LinearDirection],
-                      grid: Array2D[Char],
-                      pos: Loc): Array2D[Char] =
+  private def applyMovesPart1(remaining: List[LinearDirection],
+                              grid: Array2D[Char],
+                              pos: Loc): Array2D[Char] =
     remaining match
       case head :: rest =>
         val dest = head(pos)
@@ -70,9 +69,9 @@ object Day15 {
       case _ =>
         grid
 
-  def applyMovesPart2(remaining: List[LinearDirection],
-                      grid: Array2D[Char],
-                      pos: Loc): Array2D[Char] =
+  private def applyMovesPart2(remaining: List[LinearDirection],
+                              grid: Array2D[Char],
+                              pos: Loc): Array2D[Char] =
     remaining match
       case head :: rest =>
         val dest = head(pos)
@@ -120,18 +119,18 @@ object Day15 {
       case _ =>
         grid
 
-  def tryMove(grid: Array2D[Char], dest: Loc, dir: LinearDirection): Option[Array2D[Char]] =
+  private def tryMove(grid: Array2D[Char], dest: Loc, dir: LinearDirection): Option[Array2D[Char]] =
     val row = Seq(Box.at(grid, dest))
     tryMove(grid, row, dir)
 
 
-  def tryMove(grid: Array2D[Char], row: Seq[Box], dir: LinearDirection): Option[Array2D[Char]] =
+  private def tryMove(grid: Array2D[Char], row: Seq[Box], dir: LinearDirection): Option[Array2D[Char]] =
     row.map(_.moveability(grid, dir)).reduce(_ + _) match
       case CanMove =>
-        Some(row.foldLeft(grid) { case (g, box) => box.move(g, dir)})
+        Some(row.foldLeft(grid) { case (g, box) => box.move(g, dir) })
       case Contingent(boxes) =>
         tryMove(grid, boxes.toSeq, dir).map { newGrid =>
-          row.foldLeft(newGrid) { case (g, box) => box.move(g, dir)}
+          row.foldLeft(newGrid) { case (g, box) => box.move(g, dir) }
         }
       case Blocked =>
         None
@@ -179,18 +178,18 @@ object Day15 {
     println("Actual: " + solve(numbers))
   }
 
-  def move(char: Char): LinearDirection = char match
+  private def move(char: Char): LinearDirection = char match
     case '^' => Up
     case '>' => Right
     case 'v' => Down
     case '<' => Left
 
   // Loc is the left side of the box
-  case class Box(loc: Loc) {
+  private case class Box(loc: Loc) {
 
     def moveability(grid: Array2D[Char], dir: LinearDirection): Moveability =
       assert(dir == Up || dir == Down)
-      getMoveability(grid, dir(loc)) + getMoveability(grid, dir(loc.right))
+      Box.getMoveability(grid, dir(loc)) + Box.getMoveability(grid, dir(loc.right))
 
     def move(grid: Array2D[Char], dir: LinearDirection): Array2D[Char] =
       assert(dir == Up || dir == Down)
@@ -201,7 +200,7 @@ object Day15 {
       grid
   }
 
-  object Box {
+  private object Box {
 
     implicit val boxOrdering: Ordering[Box] = Ordering.by[Box, Int](_.loc.x)
 
@@ -220,17 +219,17 @@ object Day15 {
 
   }
 
-  sealed trait Moveability {
+  private sealed trait Moveability {
     @targetName("plus")
     def +(other: Moveability): Moveability
   }
 
-  case object CanMove extends Moveability {
+  private case object CanMove extends Moveability {
     @targetName("plus")
     override def +(other: Moveability): Moveability = other
   }
 
-  case class Contingent(boxes: SortedSet[Box]) extends Moveability {
+  private case class Contingent(boxes: SortedSet[Box]) extends Moveability {
     @targetName("plus")
     override def +(other: Moveability): Moveability = other match
       case CanMove => this
@@ -238,7 +237,7 @@ object Day15 {
       case Blocked => Blocked
   }
 
-  case object Blocked extends Moveability {
+  private case object Blocked extends Moveability {
     @targetName("plus")
     override def +(other: Moveability): Moveability = this
   }

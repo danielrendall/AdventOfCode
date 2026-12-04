@@ -10,11 +10,11 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day14 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """498,4 -> 498,6 -> 496,6
       |503,4 -> 502,4 -> 502,9 -> 494,9""".stripMargin.splitAndTrimToList
 
-  val games: LazyList[String] = this.getClass.getResourceAsStream("/2022/day14.txt").lines.filterNot(_.isEmpty)
+  private val games: LazyList[String] = this.getClass.getResourceAsStream("/2022/day14.txt").lines.filterNot(_.isEmpty)
 
   @main def d14p1(): Unit =
     def solve(list: LazyList[String]) =
@@ -27,7 +27,6 @@ object Day14 {
       val arr: Array2D[Char] = Array2D.fill(xMax + 1, yMax + 1)('.')
       runs.foreach(_.update(arr))
       simulateSand(arr)
-
 
 
     println("Test: " + solve(testData))
@@ -44,7 +43,7 @@ object Day14 {
       val arr: Array2D[Char] = Array2D.fill(1002, yMax + 2)('.')
       runs.foreach(_.update(arr))
       // Way too big, never mind...
-      (1 to 1002).foreach(x => arr.set(Loc(x, yMax + 2),'#'))
+      (1 to 1002).foreach(x => arr.set(Loc(x, yMax + 2), '#'))
       // Off-by-one error - misses final grain
       val ret = simulateSand(arr) + 1
       ret
@@ -52,7 +51,7 @@ object Day14 {
     println("Test: " + solve(testData))
     println("Actual: " + solve(games))
 
-  def simulateSand(arr: Array2D[Char]): Int = {
+  private def simulateSand(arr: Array2D[Char]): Int = {
 
     val startLoc = Loc(501, 1)
 
@@ -80,14 +79,19 @@ object Day14 {
     run(0)
   }
 
-  sealed trait Run {
+  private sealed trait Run {
     def xMin: Int
+
     def xMax: Int
+
     def yMin: Int
+
     def yMax: Int
+
     def update(arr: Array2D[Char]): Unit
   }
-  case class Horiz(left: Loc, right: Loc) extends Run {
+
+  private case class Horiz(left: Loc, right: Loc) extends Run {
     override def xMin: Int = left.x
 
     override def xMax: Int = right.x
@@ -98,7 +102,8 @@ object Day14 {
 
     override def update(arr: Array2D[Char]): Unit = (xMin to xMax).foreach(x => arr.set(Loc(x, left.y), '#'))
   }
-  case class Vert(top: Loc, bottom: Loc) extends Run {
+
+  private case class Vert(top: Loc, bottom: Loc) extends Run {
     override def xMin: Int = top.x
 
     override def xMax: Int = top.x
@@ -110,9 +115,9 @@ object Day14 {
     override def update(arr: Array2D[Char]): Unit = (yMin to yMax).foreach(y => arr.set(Loc(top.x, y), '#'))
   }
 
-  val RunRegex= "^(\\d+),(\\d+) -> (\\d+),(\\d+)(.*)".r
+  private val RunRegex = "^(\\d+),(\\d+) -> (\\d+),(\\d+)(.*)".r
 
-  def parseIntoRuns(line: String): Seq[Run] = {
+  private def parseIntoRuns(line: String): Seq[Run] = {
 
     @tailrec
     def parse(s: String, accum: List[Run]): List[Run] =

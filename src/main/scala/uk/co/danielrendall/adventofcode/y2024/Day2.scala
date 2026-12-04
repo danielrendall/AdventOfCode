@@ -5,7 +5,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day2 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """7 6 4 2 1
       |1 2 7 8 9
       |9 7 6 2 1
@@ -13,14 +13,14 @@ object Day2 {
       |8 6 4 4 1
       |1 3 6 7 9""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day2.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day2.txt").lines
 
 
-  def isSafe(list: Seq[Int]): Boolean =
+  private def isSafe(list: Seq[Int]): Boolean =
     val seq = list.zip(list.tail).map { case (a, b) => b - a }
     seq.forall(x => x >= 1 && x <= 3) || seq.forall(x => x >= -3 && x <= -1)
 
-  def excise[T](seq: Seq[T], idx: Int): Seq[T] =
+  private def excise[T](seq: Seq[T], idx: Int): Seq[T] =
     if (idx == 0) seq.tail else {
       val (start, end) = seq.splitAt(idx)
       start.reverse.tail.reverse ++ end

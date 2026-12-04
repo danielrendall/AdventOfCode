@@ -3,16 +3,13 @@ package uk.co.danielrendall.adventofcode.y2021
 import scala.annotation.tailrec
 import uk.co.danielrendall.adventofcode.model.Array2D
 import uk.co.danielrendall.adventofcode.utils.AnyUtils.*
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils.*
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day11 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """5483143223
       |2745854711
       |5264556173
@@ -24,7 +21,7 @@ object Day11 {
       |4846848554
       |5283751526""".stripMargin.splitAndTrimToList
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day11.txt").lines.filterNot(_.isEmpty)
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day11.txt").lines.filterNot(_.isEmpty)
 
   @main def d11p1() =
     def solve(seq: LazyList[String]): Unit =
@@ -58,9 +55,7 @@ object Day11 {
     solve(data)
 
 
-
-
-  case class State(board: Array2D[Int], flashes: Int) {
+  private case class State(board: Array2D[Int], flashes: Int) {
     def advance: State =
       @tailrec
       def redistributeUntilNoChange(currentState: State): State =
@@ -89,7 +84,7 @@ object Day11 {
           case 0 =>
             // 0s are unchanged
             0
-          case i if i<10 =>
+          case i if i < 10 =>
             i + (loc.allAdjacent.map(_.get(board)).count(_ > 9))
           case _ =>
             // Flash!

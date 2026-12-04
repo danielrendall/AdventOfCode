@@ -8,7 +8,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day22 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """on x=-20..26,y=-36..17,z=-47..7
       |on x=-20..33,y=-21..23,z=-26..28
       |on x=-22..28,y=-29..23,z=-38..16
@@ -32,7 +32,7 @@ object Day22 {
       |on x=-54112..-39298,y=-85059..-49293,z=-27449..7877
       |on x=967..23432,y=45373..81175,z=27513..53682""".stripMargin.splitAndTrimToList
 
-  val testData2: LazyList[String] =
+  private val testData2: LazyList[String] =
     """on x=-5..47,y=-31..22,z=-19..33
       |on x=-44..5,y=-27..21,z=-14..35
       |on x=-49..-1,y=-11..42,z=-10..38
@@ -94,7 +94,7 @@ object Day22 {
       |on x=-53470..21291,y=-120233..-33476,z=-44150..38147
       |off x=-93533..-4276,y=-16170..68771,z=-104985..-24507""".stripMargin.splitAndTrimToList
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day22.txt").lines
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day22.txt").lines
 
   @main def d22p1() =
     def solve(seq: Seq[String]): Unit =
@@ -149,17 +149,17 @@ object Day22 {
     solve(data)
 
 
-  def parse(seq: Seq[String]): Seq[ParsedInstruction] = seq.map(ParsedInstruction.apply)
+  private def parse(seq: Seq[String]): Seq[ParsedInstruction] = seq.map(ParsedInstruction.apply)
 
-  sealed trait InstructionType
+  private sealed trait InstructionType
 
-  case object On extends InstructionType
+  private case object On extends InstructionType
 
-  case object Off extends InstructionType
+  private case object Off extends InstructionType
 
 
   // Min is inclusive, max is exclusive
-  case class Cuboid(xInt: Interval, yInt: Interval, zInt: Interval) {
+  private case class Cuboid(xInt: Interval, yInt: Interval, zInt: Interval) {
 
     def points: LazyList[Point] = for {
       x <- xInt.values
@@ -186,24 +186,24 @@ object Day22 {
 
   }
 
-  sealed trait InstructionOverlap {
+  private sealed trait InstructionOverlap {
     def other: Instruction
   }
 
-  case class NoInstructionOverlap(other: Instruction) extends InstructionOverlap
+  private case class NoInstructionOverlap(other: Instruction) extends InstructionOverlap
 
-  case class InstructionCompletelyContained(other: Instruction) extends InstructionOverlap
+  private case class InstructionCompletelyContained(other: Instruction) extends InstructionOverlap
 
-  case class PartialInstructionOverlap(other: Instruction, cuboidsInThisOrBoth: Set[Cuboid], cuboidsInOtherOnly: Set[Cuboid]) extends InstructionOverlap
+  private case class PartialInstructionOverlap(other: Instruction, cuboidsInThisOrBoth: Set[Cuboid], cuboidsInOtherOnly: Set[Cuboid]) extends InstructionOverlap
 
 
-  case class ParsedInstruction(xMin: Int, xMax: Int, yMin: Int, yMax: Int, zMin: Int, zMax: Int, t: InstructionType) {
+  private case class ParsedInstruction(xMin: Int, xMax: Int, yMin: Int, yMax: Int, zMin: Int, zMax: Int, t: InstructionType) {
     assert(xMax >= xMin)
     assert(yMax >= yMin)
     assert(zMax >= zMin)
   }
 
-  object ParsedInstruction {
+  private object ParsedInstruction {
 
     val LineRegex: Regex =
       "(?<typ>on|off) x=(?<xMin>-?[0-9]+)..(?<xMax>-?[0-9]+),y=(?<yMin>-?[0-9]+)..(?<yMax>-?[0-9]+),z=(?<zMin>-?[0-9]+)..(?<zMax>-?[0-9]+)".r
@@ -216,7 +216,7 @@ object Day22 {
     }
   }
 
-  case class Instruction(cuboid: Cuboid, t: InstructionType, priority: Int) {
+  private case class Instruction(cuboid: Cuboid, t: InstructionType, priority: Int) {
 
     def overlaps(other: Instruction): InstructionOverlap =
 
@@ -259,14 +259,14 @@ object Day22 {
 
   }
 
-  object Instruction {
+  private object Instruction {
 
     def apply(p: ParsedInstruction, idx: Int): Instruction =
       Instruction(Cuboid(Interval(p.xMin, p.xMax + 1), Interval(p.yMin, p.yMax + 1), Interval(p.zMin, p.zMax + 1)), p.t, idx)
   }
 
   // min is inclusive, max is exclusive
-  case class Interval(min: Int, max: Int) {
+  private case class Interval(min: Int, max: Int) {
     assert(min <= max)
 
     // Compare with the given region and compute the intervals if there's an overlap. Note that if there's no overlap,
@@ -321,7 +321,7 @@ object Day22 {
     override def toString = s"$min->$max"
   }
 
-  case class Point(x: Int, y: Int, z: Int)
+  private case class Point(x: Int, y: Int, z: Int)
 
 
 }

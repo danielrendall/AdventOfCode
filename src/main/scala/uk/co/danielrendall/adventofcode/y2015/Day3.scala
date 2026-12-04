@@ -6,12 +6,12 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day3 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """^v^v^v^v^v""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day3.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day3.txt").lines
 
-  def calculateLocs(directions: List[Char], visited: List[Loc]): List[Loc] =
+  private def calculateLocs(directions: List[Char], visited: List[Loc]): List[Loc] =
     directions match
       case head :: rest =>
         head match

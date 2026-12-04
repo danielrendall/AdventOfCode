@@ -6,19 +6,19 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day8 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """""
       |"abc"
       |"aaa\"aaa"
       |"\x27"""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day8.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day8.txt").lines
 
   @tailrec
-  def computeCharsInMemory(string: List[Char],
-                           accum: Int,
-                           lastCharWasBackslash: Boolean,
-                           escapedCharsToSkip: Int): Int =
+  private def computeCharsInMemory(string: List[Char],
+                                   accum: Int,
+                                   lastCharWasBackslash: Boolean,
+                                   escapedCharsToSkip: Int): Int =
     string match
       case head :: rest =>
         if (escapedCharsToSkip > 0) {

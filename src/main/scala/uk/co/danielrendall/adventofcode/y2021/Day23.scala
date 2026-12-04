@@ -2,23 +2,20 @@ package uk.co.danielrendall.adventofcode.y2021
 
 import scala.annotation.tailrec
 import scala.collection.mutable
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-import uk.co.danielrendall.adventofcode.y2021.Day22.*
-import uk.co.danielrendall.adventofcode.y2021.Day23.GameState.{energyPerMove, expectedDestinations}
+import uk.co.danielrendall.adventofcode.y2021.Day23.GameState.energyPerMove
 
 object Day23 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """#############
       |#...........#
       |###B#C#B#D###
       |  #A#D#C#A#
       |  #########""".stripMargin.splitToList
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day23.txt").lines
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day23.txt").lines
 
   @main def d23p1() =
     def solve(seq: Seq[String]): Unit =
@@ -43,21 +40,20 @@ object Day23 {
     solve(data)
 
 
-
-
-  def solveFromInitialState(initialState: GameState): Int =
+  private def solveFromInitialState(initialState: GameState): Int =
     val testedAlready = new mutable.HashMap[String, Int]()
+
     @tailrec
     def search(statesToSearch: List[GameState],
                winningEnergy: Int): Int =
       statesToSearch match {
         case head :: rest =>
-//          print("'" + head.toString + "' = " + head.energySpent + " Remaining: " + rest.size + " tested already " + testedAlready.size + " winning energy: " + winningEnergy + " - ")
+          //          print("'" + head.toString + "' = " + head.energySpent + " Remaining: " + rest.size + " tested already " + testedAlready.size + " winning energy: " + winningEnergy + " - ")
           if (testedAlready.get(head.toString).exists(_ <= head.energySpent)) {
-//            println("done better before")
+            //            println("done better before")
             search(rest, winningEnergy)
-          } else  if (head.energySpent >= winningEnergy) {
-//            println("gone over budget")
+          } else if (head.energySpent >= winningEnergy) {
+            //            println("gone over budget")
             search(rest, winningEnergy)
           } else if (head.isWin) {
             println("found a win = " + head.energySpent)
@@ -69,7 +65,7 @@ object Day23 {
             } ++ rest
             // Don't bother searching situations that are identical to ones we've queued reached with a lower
             // energy cost
-//            println("adding more moves")
+            //            println("adding more moves")
             testedAlready.put(head.toString, head.energySpent)
             search(movesToSearch, winningEnergy)
           }
@@ -99,20 +95,20 @@ object Day23 {
   //
   //
 
-  case class Dest(idx: Int, moves: Int, requireClear: Set[Int]) {
+  private case class Dest(idx: Int, moves: Int, requireClear: Set[Int]) {
 
     @inline def isInHallway: Boolean = Dest.isInHallway(idx)
 
   }
 
-  object Dest {
+  private object Dest {
     @inline def isInHallway(idx: Int): Boolean = (0 <= idx) && (idx <= 6)
   }
 
-  case class GameState(override val toString: String,
-                       energySpent: Int,
-                       pos1HasBeenOccupied: Boolean,
-                       pos5HasBeenOccupied: Boolean) {
+  private[y2021] case class GameState(override val toString: String,
+                                      energySpent: Int,
+                                      pos1HasBeenOccupied: Boolean,
+                                      pos5HasBeenOccupied: Boolean) {
     assert(toString.count(_ == 'A') == 4, s"$toString didn't have 4 As")
     assert(toString.count(_ == 'B') == 4, s"$toString didn't have 4 Bs")
     assert(toString.count(_ == 'C') == 4, s"$toString didn't have 4 Cs")
@@ -185,7 +181,7 @@ object Day23 {
     def lettersInBlockingPositions: Seq[Char] = Seq(toString(2), toString(3), toString(4)).filterNot(_ == ' ')
   }
 
-  object GameState {
+  private[y2021] object GameState {
     def parse(data: Seq[String]): GameState =
       println("DATA = " + data.mkString("\n"))
       val array = "                       ".toCharArray
@@ -213,7 +209,7 @@ object Day23 {
   }
 
 
-  val locations: Map[Int, Seq[Dest]] = Seq(
+  private val locations: Map[Int, Seq[Dest]] = Seq(
     // Hallway
     Seq(
       7 ~ 3 `xx` "1",
@@ -492,9 +488,9 @@ object Day23 {
   ).zipWithIndex.map { case (destinations, index) => index -> destinations }.toMap
 
   extension (int: Int)
-    def ~(other: Int) = Dest(int, other, Set.empty)
+    private def ~(other: Int) = Dest(int, other, Set.empty)
 
   extension (dest: Dest)
-    def xx(blocks: String) = Dest(dest.idx, dest.moves, dest.requireClear ++ blocks.split(",").filterNot(_.isEmpty).map(_.toInt))
+    private def xx(blocks: String) = Dest(dest.idx, dest.moves, dest.requireClear ++ blocks.split(",").filterNot(_.isEmpty).map(_.toInt))
 
 }

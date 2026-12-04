@@ -15,7 +15,7 @@ object Day24 {
    * Only the value of z is carried forward.
    */
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day24.txt").lines
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day24.txt").lines
 
   @main def d24p1() =
     def solve(seq: Seq[String]): Unit =
@@ -143,7 +143,7 @@ object Day24 {
     solve(data)
 
 
-  def investigate(operation: Operation, requiredZ: BigInt): List[InputAndRequiredZ] = {
+  private def investigate(operation: Operation, requiredZ: BigInt): List[InputAndRequiredZ] = {
     (1 to 9).flatMap { input =>
       (-1000000 to 1000000).flatMap { z =>
         operation.run(State(0, 0, 0, z, List(input))) match {
@@ -159,7 +159,7 @@ object Day24 {
 
   }
 
-  def runOnInput(state: State): State = {
+  private def runOnInput(state: State): State = {
 
     val input = state.waitingInput
     val z0 = state.z
@@ -265,10 +265,10 @@ object Day24 {
 
   }
 
-  case class InputAndRequiredZ(input: Int, z: BigInt)
+  private case class InputAndRequiredZ(input: Int, z: BigInt)
 
 
-  sealed trait CalculationStep {
+  private sealed trait CalculationStep {
     // Run attempts to consume an item from the state's input list and returns None if
     // there's nothing left
     def run(state: State): Option[State]
@@ -281,7 +281,7 @@ object Day24 {
    * @param v2
    * @param v3
    */
-  case class Operation(v1: BigInt, v2: BigInt, v3: BigInt) extends CalculationStep {
+  private case class Operation(v1: BigInt, v2: BigInt, v3: BigInt) extends CalculationStep {
 
     def run(state: State): Option[State] = {
       state.waitingInput match {
@@ -317,7 +317,7 @@ object Day24 {
     }
   }
 
-  case class InstructionGroup(instructions: List[Instruction]) extends CalculationStep {
+  private case class InstructionGroup(instructions: List[Instruction]) extends CalculationStep {
 
     def run(initial: State): Option[State] =
       initial.waitingInput match {
@@ -345,7 +345,7 @@ object Day24 {
   }
 
 
-  sealed abstract class Reg(name: String) {
+  private sealed abstract class Reg(name: String) {
     override def toString: String = name
 
     def update(state: State, value: BigInt): State
@@ -353,19 +353,19 @@ object Day24 {
     def get(state: State): BigInt
   }
 
-  case class State(w: BigInt, x: BigInt, y: BigInt, z: BigInt, waitingInput: List[BigInt]) {
+  private case class State(w: BigInt, x: BigInt, y: BigInt, z: BigInt, waitingInput: List[BigInt]) {
     override def toString: String = "W=%3d X=%3d Y=%3d Z=%3d Input=%s".format(w, x, y, z, waitingInput.map(_.toString).mkString)
 
     def cleaned: State = copy(w = 0, x = 0, y = 0)
   }
 
-  object State {
+  private object State {
 
     def apply(inputs: List[BigInt]): State = State(0, 0, 0, 0, inputs)
 
   }
 
-  object Reg {
+  private object Reg {
     def apply(s: String): Option[Reg] = s match {
       case "w" => Some(W)
       case "x" => Some(X)
@@ -375,7 +375,7 @@ object Day24 {
     }
   }
 
-  case object W extends Reg("w") {
+  private case object W extends Reg("w") {
     override def update(state: State, value: BigInt): State =
       state.copy(w = value)
 
@@ -383,7 +383,7 @@ object Day24 {
       state.w
   }
 
-  case object X extends Reg("x") {
+  private case object X extends Reg("x") {
     override def update(state: State, value: BigInt): State =
       state.copy(x = value)
 
@@ -391,7 +391,7 @@ object Day24 {
       state.x
   }
 
-  case object Y extends Reg("y") {
+  private case object Y extends Reg("y") {
     override def update(state: State, value: BigInt): State =
       state.copy(y = value)
 
@@ -399,7 +399,7 @@ object Day24 {
       state.y
   }
 
-  case object Z extends Reg("z") {
+  private case object Z extends Reg("z") {
     override def update(state: State, value: BigInt): State =
       state.copy(z = value)
 
@@ -407,19 +407,19 @@ object Day24 {
       state.z
   }
 
-  case class Lit(num: BigInt) {
+  private case class Lit(num: BigInt) {
     override def toString: String = s"$num"
   }
 
-  type RegOrLit = Reg | Lit
+  private type RegOrLit = Reg | Lit
 
-  object RegOrLit {
+  private object RegOrLit {
     def apply(s: String): RegOrLit = Reg(s).getOrElse(Lit(s.toInt))
   }
 
-  sealed trait Instruction extends (State => State)
+  private sealed trait Instruction extends (State => State)
 
-  object Instruction {
+  private object Instruction {
     def apply(op: String): (Reg, RegOrLit) => Instruction = op match {
       case "add" => Add.apply
       case "mul" => Mul.apply
@@ -430,7 +430,7 @@ object Day24 {
     }
   }
 
-  case class Inp(reg: Reg) extends Instruction {
+  private case class Inp(reg: Reg) extends Instruction {
     override def toString: String = s"inp $reg"
 
     def apply(state: State): State = state.waitingInput match {
@@ -441,7 +441,7 @@ object Day24 {
     }
   }
 
-  sealed trait BinaryInstruction {
+  private sealed trait BinaryInstruction {
     self: Instruction =>
     def op1: Reg
 
@@ -459,40 +459,40 @@ object Day24 {
     def run(a: BigInt, b: BigInt): BigInt
   }
 
-  case class Add(op1: Reg, op2: RegOrLit) extends Instruction with BinaryInstruction {
+  private case class Add(op1: Reg, op2: RegOrLit) extends Instruction with BinaryInstruction {
     override def toString: String = s"add $op1 $op2"
 
     override def run(a: BigInt, b: BigInt): BigInt = a + b
   }
 
-  case class Mul(op1: Reg, op2: RegOrLit) extends Instruction with BinaryInstruction {
+  private case class Mul(op1: Reg, op2: RegOrLit) extends Instruction with BinaryInstruction {
     override def toString: String = s"mul $op1 $op2"
 
     override def run(a: BigInt, b: BigInt): BigInt = a * b
   }
 
-  case class Div(op1: Reg, op2: RegOrLit) extends Instruction with BinaryInstruction {
+  private case class Div(op1: Reg, op2: RegOrLit) extends Instruction with BinaryInstruction {
     override def toString: String = s"div $op1 $op2"
 
     override def run(a: BigInt, b: BigInt): BigInt = a / b
   }
 
-  case class Mod(op1: Reg, op2: RegOrLit) extends Instruction with BinaryInstruction {
+  private case class Mod(op1: Reg, op2: RegOrLit) extends Instruction with BinaryInstruction {
     override def toString: String = s"mod $op1 $op2"
 
     override def run(a: BigInt, b: BigInt): BigInt = a % b
   }
 
-  case class Eql(op1: Reg, op2: RegOrLit) extends Instruction with BinaryInstruction {
+  private case class Eql(op1: Reg, op2: RegOrLit) extends Instruction with BinaryInstruction {
     override def toString: String = s"eql $op1 $op2"
 
     override def run(a: BigInt, b: BigInt): BigInt = if (a == b) 1 else 0
   }
 
-  val InputRegex: Regex = "inp (?<reg>[wxzy])".r
-  val OperatorRegex: Regex = "(?<op>add|mul|div|mod|eql) (?<first>[wxzy]) (?<second>-?[0-9]+|[wxzy])".r
+  private val InputRegex: Regex = "inp (?<reg>[wxzy])".r
+  private val OperatorRegex: Regex = "(?<op>add|mul|div|mod|eql) (?<first>[wxzy]) (?<second>-?[0-9]+|[wxzy])".r
 
-  def parse(seq: Seq[String]): Seq[Instruction] = seq.map {
+  private def parse(seq: Seq[String]): Seq[Instruction] = seq.map {
     case InputRegex(reg) =>
       Inp(Reg(reg).getOrElse(throw new Exception("Bad reg: " + reg)))
     case OperatorRegex(op, first, second) =>

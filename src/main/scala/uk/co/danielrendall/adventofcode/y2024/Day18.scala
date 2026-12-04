@@ -8,7 +8,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day18 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """5,4
       |4,2
       |4,5
@@ -35,13 +35,13 @@ object Day18 {
       |1,6
       |2,0""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day18.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day18.txt").lines
 
   @tailrec
-  def findShortestPath(grid: Array2D[Char],
-                       locs: List[List[Loc]],
-                       metSoFar: Set[Loc],
-                       target: Loc): Int = {
+  private def findShortestPath(grid: Array2D[Char],
+                               locs: List[List[Loc]],
+                               metSoFar: Set[Loc],
+                               target: Loc): Int = {
     locs match
       case nextPath :: rest =>
         val head = nextPath.head
@@ -59,29 +59,29 @@ object Day18 {
         -1
   }
 
-  def hasSolution(grid: Array2D[Char],
-                  start: Loc,
-                  end: Loc): Boolean =
+  private def hasSolution(grid: Array2D[Char],
+                          start: Loc,
+                          end: Loc): Boolean =
     findShortestPath(grid, List(List(start)), Set.empty, end) != -1
 
-  def binarySearch(pairs: Seq[Pair],
-                   width: Int,
-                   height: Int,
-                   minBound: Int,
-                   maxBound: Int): Int = {
-      val middle = (minBound + maxBound) / 2
-      if (middle == minBound) middle else {
-        val grid = ArrayUtils.buildEmptyArray(width, height, _ => ' ', '#')
-        pairs.take(middle).foreach(p => grid.set(p.loc, '#'))
-        val start = Loc(1, 1)
-        val end = Loc(width, height)
-        if (hasSolution(grid, start, end)) {
-          binarySearch(pairs, width, height, middle, maxBound)
-        } else {
-          binarySearch(pairs, width, height, minBound, middle)
-        }
+  private def binarySearch(pairs: Seq[Pair],
+                           width: Int,
+                           height: Int,
+                           minBound: Int,
+                           maxBound: Int): Int = {
+    val middle = (minBound + maxBound) / 2
+    if (middle == minBound) middle else {
+      val grid = ArrayUtils.buildEmptyArray(width, height, _ => ' ', '#')
+      pairs.take(middle).foreach(p => grid.set(p.loc, '#'))
+      val start = Loc(1, 1)
+      val end = Loc(width, height)
+      if (hasSolution(grid, start, end)) {
+        binarySearch(pairs, width, height, middle, maxBound)
+      } else {
+        binarySearch(pairs, width, height, minBound, middle)
       }
     }
+  }
 
   @main def d18p1(): Unit = {
     def solve(list: LazyList[String], width: Int, height: Int, take: Int) =
@@ -107,13 +107,13 @@ object Day18 {
     println("Actual: " + solve(numbers, 71, 71))
   }
 
-  case class Pair(x: Int, y: Int) {
+  private case class Pair(x: Int, y: Int) {
     def loc: Loc = Loc(x + 1, y + 1)
   }
 
   private val regex = "^([0-9]+),([0-9]+)$".r
 
-  object Pair {
+  private object Pair {
 
     def apply(s: String): Pair = s match
       case regex(x, y) => Pair(x.toInt, y.toInt)

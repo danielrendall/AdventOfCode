@@ -2,23 +2,20 @@ package uk.co.danielrendall.adventofcode.y2021
 
 import scala.annotation.tailrec
 import uk.co.danielrendall.adventofcode.model.{Array2D, Loc}
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils.*
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day9 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """2199943210
       |3987894921
       |9856789892
       |8767896789
       |9899965678""".stripMargin.splitAndTrimToList
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day9.txt").lines.filterNot(_.isEmpty)
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day9.txt").lines.filterNot(_.isEmpty)
 
   @main def d9p1() =
     def solve(seq: LazyList[String]): Unit =
@@ -31,6 +28,7 @@ object Day9 {
       val score = lowPoints.map(_.v + 1).sum
 
       println(score)
+
     solve(testData)
     solve(data)
 
@@ -89,5 +87,5 @@ object Day9 {
       if ((value < up) && (value < down) && (value < left) && (value < right)) Some(Height(loc, value)) else None
     }
 
-  case class Height(loc: Loc, v: Int)
+  private case class Height(loc: Loc, v: Int)
 }

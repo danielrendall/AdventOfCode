@@ -7,7 +7,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day15 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """Sensor at x=2, y=18: closest beacon is at x=-2, y=15
       |Sensor at x=9, y=16: closest beacon is at x=10, y=16
       |Sensor at x=13, y=2: closest beacon is at x=15, y=3
@@ -24,7 +24,7 @@ object Day15 {
       |Sensor at x=20, y=1: closest beacon is at x=15, y=3
       |""".stripMargin.splitAndTrimToList
 
-  val games: LazyList[String] = this.getClass.getResourceAsStream("/2022/day15.txt").lines.filterNot(_.isEmpty)
+  private val games: LazyList[String] = this.getClass.getResourceAsStream("/2022/day15.txt").lines.filterNot(_.isEmpty)
 
   @main def d15p1(): Unit =
     def solve(list: LazyList[String], y: Int) =
@@ -53,7 +53,7 @@ object Day15 {
     println("Test: " + solve(testData, 0, 20, 0, 20))
     println("Actual: " + solve(games, 0, 4000000, 0, 4000000))
 
-  def merge(spans: Seq[Span]): Seq[Span] = {
+  private def merge(spans: Seq[Span]): Seq[Span] = {
 
     // accum always has a head
     def mergeSorted(toProcess: List[Span], accum: List[Span]): List[Span] = {
@@ -73,7 +73,7 @@ object Day15 {
 
   }
 
-  case class SensorAndBeacon(sx: Int, sy: Int, bx: Int, by: Int) {
+  private case class SensorAndBeacon(sx: Int, sy: Int, bx: Int, by: Int) {
 
     def distanceToBeacon = Math.abs(sx - bx) + math.abs(sy - by)
 
@@ -94,9 +94,9 @@ object Day15 {
     case _ => throw new IllegalArgumentException("Bad line: " + line)
 
   // inclusive
-  case class Span(start: Int, end: Int) {
+  private case class Span(start: Int, end: Int) {
 
-    def otherStartsInsideOrJustAfter(other: Span): Boolean = other.start >= start && other.start <= end+1
+    def otherStartsInsideOrJustAfter(other: Span): Boolean = other.start >= start && other.start <= end + 1
 
     def otherEndsInsideOrJustBefore(other: Span): Boolean = other.end >= start - 1 && other.end <= end
 

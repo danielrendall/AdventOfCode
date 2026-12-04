@@ -6,13 +6,13 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day11 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """abcdefgh
       |ghijklmn""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day11.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day11.txt").lines
 
-  def isValid(password: String): Boolean = {
+  private def isValid(password: String): Boolean = {
     lazy val hasForbidden = password.exists(c => c == 'i' || c == 'l' || c == 'o')
     lazy val zippedOnce = password.zip(password.tail)
     lazy val zippedTwice = zippedOnce.zip(zippedOnce.tail)
@@ -24,13 +24,14 @@ object Day11 {
   }
 
   @tailrec
-  def findNextValid(current: String): String =
+  private def findNextValid(current: String): String =
     if (isValid(current)) current else {
       findNextValid(increment(current))
     }
 
-  def increment(current: String): String =
+  private def increment(current: String): String =
     val chars = current.toCharArray
+
     def inc(at: Int): Unit =
       val c = chars(at)
       if (c < 'z') {
@@ -39,6 +40,7 @@ object Day11 {
         chars(at) = 'a'
         inc(at - 1)
       }
+
     inc(current.length - 1)
     val forbidden = chars.indexWhere(c => c == 'i' || c == 'o' || c == 'l')
     if (forbidden > -1) {

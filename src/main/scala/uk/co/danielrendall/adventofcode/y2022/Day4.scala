@@ -6,9 +6,9 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day4 {
 
-  val RangePair: Regex = "(?<g1>[0-9]+)-(?<g2>[0-9]+),(?<g3>[0-9]+)-(?<g4>[0-9]+)".r
+  private val RangePair: Regex = "(?<g1>[0-9]+)-(?<g2>[0-9]+),(?<g3>[0-9]+)-(?<g4>[0-9]+)".r
 
-  val testData: LazyList[Pair[Range]] =
+  private val testData: LazyList[Pair[Range]] =
     """2-4,6-8
       |2-3,4-5
       |5-7,7-9
@@ -18,7 +18,7 @@ object Day4 {
       case RangePair(g1, g2, g3, g4) => Pair(Range(g1, g2), Range(g3, g4))
     }
 
-  val games: LazyList[Pair[Range]] = this.getClass.getResourceAsStream("/2022/day4.txt").lines.filterNot(_.isEmpty).map {
+  private val games: LazyList[Pair[Range]] = this.getClass.getResourceAsStream("/2022/day4.txt").lines.filterNot(_.isEmpty).map {
     case RangePair(g1, g2, g3, g4) => Pair(Range(g1, g2), Range(g3, g4))
   }
 
@@ -36,16 +36,16 @@ object Day4 {
     println("Test: " + solve(testData))
     println("Actual: " + solve(games))
 
-  case class Range(start: Int, end: Int) {
+  private case class Range(start: Int, end: Int) {
     // Inclusive
-    assert (start <= end)
+    assert(start <= end)
 
     def fullyContains(other: Range): Boolean = start <= other.start && end >= other.end
   }
 
-  object Range {
+  private object Range {
     def apply(s1: String, s2: String): Range = Range(s1.toInt, s2.toInt)
   }
 
-  case class Pair[T](first: T, second: T)
+  private case class Pair[T](first: T, second: T)
 }

@@ -1,12 +1,11 @@
 package uk.co.danielrendall.adventofcode.y2021
 
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day3 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """00100
       |11110
       |10110
@@ -20,7 +19,7 @@ object Day3 {
       |00010
       |01010""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2021/day3.txt").lines.filterNot(_.isEmpty)
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2021/day3.txt").lines.filterNot(_.isEmpty)
 
   @main def d3p1(): Unit =
     numbers.headOption match {

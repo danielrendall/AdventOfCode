@@ -1,13 +1,11 @@
 package uk.co.danielrendall.adventofcode.y2021
 
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day13 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """6,10
       |0,14
       |9,10
@@ -30,9 +28,9 @@ object Day13 {
       |fold along y=7
       |fold along x=5""".stripMargin.splitAndTrimToList
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day13.txt").lines
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day13.txt").lines
 
-  @main def day13p1()=
+  @main def day13p1() =
     def solve(seq: LazyList[String]): Unit =
       val (points, folds) = parseData(seq)
       val newPoints = performFold(folds.head, points)
@@ -43,10 +41,10 @@ object Day13 {
     solve(testData)
     solve(data)
 
-  @main def day13p2()=
+  @main def day13p2() =
     def solve(seq: LazyList[String]): Unit =
       val (points, folds) = parseData(seq)
-      val finalPoints: Set[Point] = folds.foldLeft(points) { case (points, fold) => performFold(fold, points)}
+      val finalPoints: Set[Point] = folds.foldLeft(points) { case (points, fold) => performFold(fold, points) }
       val xs = finalPoints.map(_.x)
       val ys = finalPoints.map(_.y)
       val xMax = xs.max
@@ -60,10 +58,9 @@ object Day13 {
         y <- yRange
       } arr(y) = Array.fill(xMax + 1)(' ')
 
-      finalPoints.foreach { p => arr(p.y)(p.x) = '#'}
+      finalPoints.foreach { p => arr(p.y)(p.x) = '#' }
 
       yRange.foreach(y => println(arr(y).mkString("")))
-
 
 
     solve(testData)
@@ -71,8 +68,8 @@ object Day13 {
     solve(data)
 
 
-  def parseData(value: LazyList[String]): (Set[Point], Seq[Fold]) =
-    val pointData = value.takeWhile(_.nonEmpty).map {s =>
+  private def parseData(value: LazyList[String]): (Set[Point], Seq[Fold]) =
+    val pointData = value.takeWhile(_.nonEmpty).map { s =>
       val bits = s.split(',')
       Point(bits(0).toInt, bits(1).toInt)
     }.toSet
@@ -86,7 +83,7 @@ object Day13 {
     }.toList
     (pointData, foldData)
 
-  def performFold(fold: Fold, points: Set[Point]) = fold match {
+  private def performFold(fold: Fold, points: Set[Point]) = fold match {
     case Horizontal(at) =>
       points.map { p =>
         if (p.y < at) p
@@ -101,13 +98,14 @@ object Day13 {
   }
 
 
-  case class Point(x: Int, y: Int)
+  private case class Point(x: Int, y: Int)
 
-  sealed trait Fold {
+  private sealed trait Fold {
     def at: Int
   }
 
-  case class Horizontal(at: Int) extends Fold
-  case class Vertical(at: Int) extends Fold
+  private case class Horizontal(at: Int) extends Fold
+
+  private case class Vertical(at: Int) extends Fold
 
 }

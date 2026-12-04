@@ -8,7 +8,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day3 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """467..114..
       |...*......
       |..35..633.
@@ -20,9 +20,9 @@ object Day3 {
       |...$.*....
       |.664.598..""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day3.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day3.txt").lines
 
-  def getNumbersAndSymbols(list: LazyList[String]): LazyList[NumberAndLoc] = {
+  private def getNumbersAndSymbols(list: LazyList[String]): LazyList[NumberAndLoc] = {
     val array = ArrayUtils.buildBorderedArray[Char](list, identity, '.')
 
     def buildNumberAndLoc(numStart: Loc, curNum: String) = {
@@ -98,8 +98,8 @@ object Day3 {
     def solve(list: LazyList[String]) = {
       getNumbersAndSymbols(list).filter(_.sym.exists(_.symbol == '*'))
         .groupBy(_.sym.get.loc)
-        .filter { case (loc, group) => group.size == 2}
-        .map { case (loc, group) => group.map(_.number).product}
+        .filter { case (loc, group) => group.size == 2 }
+        .map { case (loc, group) => group.map(_.number).product }
         .sum
     }
 
@@ -107,8 +107,8 @@ object Day3 {
     println("Actual: " + solve(numbers))
   }
 
-  case class SymbolAndLoc(symbol: Char, loc: Loc)
+  private case class SymbolAndLoc(symbol: Char, loc: Loc)
 
-  case class NumberAndLoc(number: Int, numStartLoc: Loc, sym: Option[SymbolAndLoc])
+  private case class NumberAndLoc(number: Int, numStartLoc: Loc, sym: Option[SymbolAndLoc])
 }
 

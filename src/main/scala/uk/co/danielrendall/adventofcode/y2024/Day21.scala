@@ -9,26 +9,26 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day21 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """029A
       |980A
       |179A
       |456A
       |379A""".stripMargin.splitAndTrimToList
 
-  val numericKeypadData: LazyList[String] =
+  private val numericKeypadData: LazyList[String] =
     """789
       |456
       |123
       |-0A""".stripMargin.splitAndTrimToList
 
-  val arrowKeypadData: LazyList[String] =
+  private val arrowKeypadData: LazyList[String] =
     """-^A
       |<v>""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day21.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day21.txt").lines
 
-  def buildConnections(array: Array2D[Char]): Map[(Char, Char), MoveSeq] = {
+  private def buildConnections(array: Array2D[Char]): Map[(Char, Char), MoveSeq] = {
     val possibleChars: List[Loc] = array.locs.filterNot(l => array.get(l) == '-').toList
 
     def findPaths(from: Loc,
@@ -114,8 +114,8 @@ object Day21 {
     }).toMap
   }
 
-  def solveWithConnections(string: String,
-                           availableMoves: Map[(Char, Char), MoveSeq]): String = {
+  private def solveWithConnections(string: String,
+                                   availableMoves: Map[(Char, Char), MoveSeq]): String = {
     @tailrec
     def solve(remaining: List[Char], currentChar: Char, moves: List[MoveSeq]): String =
       remaining match
@@ -132,14 +132,14 @@ object Day21 {
     solve(string.toList, 'A', List.empty)
   }
 
-  def stringify(map: Map[(Char, Char), BigInt]) = map.toList.sortBy(_._1).mkString(", ")
+  private def stringify(map: Map[(Char, Char), BigInt]) = map.toList.sortBy(_._1).mkString(", ")
 
-  def getPairCounts(string: String): Map[(Char, Char), BigInt] =
+  private def getPairCounts(string: String): Map[(Char, Char), BigInt] =
     ("A" + string).zip(string).groupBy(identity).map { case ((c1, c2), occs) => (c1, c2) -> BigInt(occs.size) }
 
-  def iterate(string: String,
-              connections: Map[(Char, Char), MoveSeq],
-              iterationCount: Int): Map[(Char, Char), BigInt] = {
+  private def iterate(string: String,
+                      connections: Map[(Char, Char), MoveSeq],
+                      iterationCount: Int): Map[(Char, Char), BigInt] = {
 
     @tailrec
     def process(connMap: Map[(Char, Char), BigInt],
@@ -166,10 +166,10 @@ object Day21 {
   }
 
   @tailrec
-  def processSequence(arrowGrid: Array2D[Char],
-                      moves: List[Char],
-                      cur: Loc,
-                      output: List[Char]): String =
+  private def processSequence(arrowGrid: Array2D[Char],
+                              moves: List[Char],
+                              cur: Loc,
+                              output: List[Char]): String =
     moves match
       case head :: rest =>
         head match
@@ -186,9 +186,9 @@ object Day21 {
 
       case _ => output.reverse.mkString
 
-  def seqWithReverse(s: String, asWritten: Boolean): MoveSeq = MoveSeq(if (asWritten) s else s.reverse)
+  private def seqWithReverse(s: String, asWritten: Boolean): MoveSeq = MoveSeq(if (asWritten) s else s.reverse)
 
-  def getAllPossibleNumericMappings: Seq[Map[(Char, Char), MoveSeq]] = {
+  private def getAllPossibleNumericMappings: Seq[Map[(Char, Char), MoveSeq]] = {
     val fixedMap: Map[(Char, Char), MoveSeq] = Map(
       ('7', '8') -> ">",
       ('7', '9') -> ">>",
@@ -350,7 +350,7 @@ object Day21 {
         .updated(('A', '2'), ul)
   }
 
-  def getAllPossibleArrowMappings: Seq[Map[(Char, Char), MoveSeq]] = {
+  private def getAllPossibleArrowMappings: Seq[Map[(Char, Char), MoveSeq]] = {
     val fixedMap: Map[(Char, Char), MoveSeq] = Map(
       ('A', '^') -> "<",
       ('A', '>') -> "v",
@@ -435,7 +435,7 @@ object Day21 {
           val iterated = iterate(initialSequence, arrowMapping, iterateCount)
           val sumOfBits = iterated.values.sum
           assert(sumOfBits == seq.length)
-//          (numMapping, arrowMapping) -> seq.length
+          //          (numMapping, arrowMapping) -> seq.length
           number * seq.length
         }.sum
       }
@@ -449,7 +449,7 @@ object Day21 {
     //        println("Actual: " + solve(numbers, 24))
   }
 
-  case class MoveSeq(moves: List[LinearDirection]) {
+  private case class MoveSeq(moves: List[LinearDirection]) {
     lazy val changes: Int = {
       @tailrec
       def compute(remaining: List[LinearDirection], last: LinearDirection, count: Int): Int =
@@ -466,7 +466,7 @@ object Day21 {
     override def toString: String = moves.map(_.sym).mkString
   }
 
-  object MoveSeq {
+  private object MoveSeq {
 
     def apply(s: String): MoveSeq = MoveSeq(s.map(LinearDirection.apply).toList)
 

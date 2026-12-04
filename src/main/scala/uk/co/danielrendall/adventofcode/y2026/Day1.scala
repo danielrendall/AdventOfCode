@@ -5,7 +5,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day1 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """57
       |57
       |55
@@ -28,7 +28,7 @@ object Day1 {
       |43
       |76""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2026/day1.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2026/day1.txt").lines
 
   @main def d1p1(): Unit = {
     def solve(list: LazyList[String]) = list.toList.map(_.toInt).groupBy(identity).toList.sortBy(_._2.length)(using Ordering.Int.reverse).take(3).map(_._1).product

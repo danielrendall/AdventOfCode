@@ -1,12 +1,11 @@
 package uk.co.danielrendall.adventofcode.y2021
 
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day4 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """7,4,9,5,11,17,23,2,0,14,21,24,10,16,13,6,15,25,12,22,18,20,8,19,3,26,1
       |
       |22 13 17 11  0
@@ -27,12 +26,12 @@ object Day4 {
       |22 11 13  6  5
       | 2  0 12  3  7""".stripMargin.splitAndTrimToList
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day4.txt").lines
-  val boardRows = 5
-  val boardCols = 5
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day4.txt").lines
+  private val boardRows = 5
+  private val boardCols = 5
 
-  val rowNums: Range = (0 until boardRows)
-  val colNums: Range = (0 until boardCols)
+  private val rowNums: Range = (0 until boardRows)
+  private val colNums: Range = (0 until boardCols)
 
   @main def d4p1(): Unit =
     data.headOption match {
@@ -54,7 +53,7 @@ object Day4 {
         }
 
       case None =>
-        // Fail
+      // Fail
     }
 
   @main def d4p2(): Unit =
@@ -77,10 +76,10 @@ object Day4 {
         }
 
       case None =>
-        // Fail
+      // Fail
     }
 
-  case class State(boards: Seq[Board], lastCalled: Int, winnerOpt: Option[Board]) {
+  private case class State(boards: Seq[Board], lastCalled: Int, winnerOpt: Option[Board]) {
 
     def update(num: Int): State = winnerOpt match {
       case Some(winner) => this
@@ -92,13 +91,13 @@ object Day4 {
 
   }
 
-  object State {
+  private object State {
     def apply(boards: Seq[Board]): State = State(boards, -1, None)
   }
 
-  case class StateMisere(boardsRemaining: Seq[Board], boardsWon: List[Board], lastCalled: Int, lastWinnerOpt: Option[Board]) {
+  private case class StateMisere(boardsRemaining: Seq[Board], boardsWon: List[Board], lastCalled: Int, lastWinnerOpt: Option[Board]) {
 
-    def update(num: Int): StateMisere  = lastWinnerOpt match {
+    def update(num: Int): StateMisere = lastWinnerOpt match {
       case Some(winner) => this
       case None => {
         val updatedBoards: Seq[Board] = boardsRemaining.map(_.update(num))
@@ -114,19 +113,19 @@ object Day4 {
 
   }
 
-  object StateMisere {
+  private object StateMisere {
     def apply(boards: Seq[Board]): StateMisere = StateMisere(boards, List.empty, -1, None)
   }
 
-  case class Board(nums: List[Number]) {
+  private case class Board(nums: List[Number]) {
 
     def update(chosenNum: Int): Board = {
       def recurse(remaining: List[Number], accum: List[Number]): List[Number] = {
         remaining match {
-          case h::l =>
+          case h :: l =>
             if (h.n == chosenNum) {
               if (!h.m) {
-                  recurse(l, h.copy(m = true) :: accum)
+                recurse(l, h.copy(m = true) :: accum)
               } else throw new IllegalStateException(s"Number $chosenNum already used")
 
             } else {
@@ -135,6 +134,7 @@ object Day4 {
           case _ => accum.reverse
         }
       }
+
       Board(recurse(nums, List.empty))
 
     }
@@ -151,5 +151,5 @@ object Day4 {
 
   }
 
-  case class Number(n: Int, m: Boolean)
+  private case class Number(n: Int, m: Boolean)
 }

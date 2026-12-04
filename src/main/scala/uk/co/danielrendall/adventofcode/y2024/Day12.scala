@@ -9,7 +9,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day12 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """RRRRIICCFF
       |RRRRIICCCF
       |VVRRRCCFFF
@@ -21,15 +21,15 @@ object Day12 {
       |MIIISIJEEE
       |MMMISSJEEE""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day12.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day12.txt").lines
 
-  def findRegions(array: Array2D[Char],
-                  toSearch: Vector[Loc],
-                  currentRegion: Region,
-                  currentSearched: Set[Loc],
-                  currentPerimeter: Int,
-                  currentEdgeMap: Map[LinearDirection, Set[Loc]],
-                  regions: List[Region]): List[Region] = {
+  private def findRegions(array: Array2D[Char],
+                          toSearch: Vector[Loc],
+                          currentRegion: Region,
+                          currentSearched: Set[Loc],
+                          currentPerimeter: Int,
+                          currentEdgeMap: Map[LinearDirection, Set[Loc]],
+                          regions: List[Region]): List[Region] = {
     lazy val marker = currentRegion.letter.toLower
     toSearch.headOption match
       case Some(nextLocInRegion) =>
@@ -38,7 +38,6 @@ object Day12 {
           adjacentToSearch: List[Loc],
           newEdgeMap: Map[LinearDirection, Set[Loc]]) =
             LinearDirection.all.foldLeft((0, List.empty[Loc], currentEdgeMap)) { case ((p, locs, map), dir) =>
-              val x = 0
               val nextLoc = dir(nextLocInRegion)
               val c = array.get(nextLoc)
               if (c == currentRegion.letter) {
@@ -82,24 +81,24 @@ object Day12 {
             (finishedRegion :: regions).reverse.tail
   }
 
-  def emptyEdgeLocMap(): Map[LinearDirection, Set[Loc]] = Map(
+  private def emptyEdgeLocMap(): Map[LinearDirection, Set[Loc]] = Map(
     Left -> Set.empty[Loc],
     Up -> Set.empty[Loc],
     Right -> Set.empty[Loc],
     Down -> Set.empty[Loc]
   )
 
-  def computeEdgeCount(edgeLocMap: Map[LinearDirection, Set[Loc]]): Int =
+  private def computeEdgeCount(edgeLocMap: Map[LinearDirection, Set[Loc]]): Int =
     countEdges(edgeLocMap(Left), _.x, _.y) +
-    countEdges(edgeLocMap(Up), _.y, _.x) +
-    countEdges(edgeLocMap(Right), _.x, _.y) +
-    countEdges(edgeLocMap(Down), _.y, _.x)
+      countEdges(edgeLocMap(Up), _.y, _.x) +
+      countEdges(edgeLocMap(Right), _.x, _.y) +
+      countEdges(edgeLocMap(Down), _.y, _.x)
 
-  def countEdges(locs: Set[Loc], groupByFn: Loc => Int, sortByFn: Loc => Int): Int = {
-    locs.groupBy(groupByFn).map { case (_, values) => values.toSeq.sortBy(sortByFn)}.map(seq => countContiguous(seq, sortByFn)).sum
+  private def countEdges(locs: Set[Loc], groupByFn: Loc => Int, sortByFn: Loc => Int): Int = {
+    locs.groupBy(groupByFn).map { case (_, values) => values.toSeq.sortBy(sortByFn) }.map(seq => countContiguous(seq, sortByFn)).sum
   }
 
-  def countContiguous(locs: Seq[Loc], posFn: Loc => Int): Int = {
+  private def countContiguous(locs: Seq[Loc], posFn: Loc => Int): Int = {
     @tailrec
     def count(remaining: List[Loc], last: Int, edgeCount: Int): Int =
       remaining match
@@ -136,11 +135,11 @@ object Day12 {
     println("Actual: " + solve(numbers))
   }
 
-  case class Region(number: Int,
-                    letter: Char,
-                    contains: Set[Loc],
-                    perimeter: Int,
-                    edgeCount: Int) {
+  private case class Region(number: Int,
+                            letter: Char,
+                            contains: Set[Loc],
+                            perimeter: Int,
+                            edgeCount: Int) {
     def size: Int = contains.size
 
     def pricePart1 = perimeter * size
@@ -148,7 +147,7 @@ object Day12 {
     def pricePart2 = edgeCount * size
   }
 
-  object Region {
+  private object Region {
     val empty: Region = Region(-1, ' ', Set.empty, 0, 0)
   }
 }

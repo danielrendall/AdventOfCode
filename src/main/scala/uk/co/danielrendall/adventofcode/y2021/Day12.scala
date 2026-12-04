@@ -1,14 +1,12 @@
 package uk.co.danielrendall.adventofcode.y2021
 
 import scala.annotation.tailrec
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day12 {
 
-  val testData1: LazyList[String] =
+  private val testData1: LazyList[String] =
     """start-A
       |start-b
       |A-c
@@ -17,7 +15,7 @@ object Day12 {
       |A-end
       |b-end""".stripMargin.splitAndTrimToList
 
-  val testData2: LazyList[String] =
+  private val testData2: LazyList[String] =
     """dc-end
       |HN-start
       |start-kj
@@ -29,7 +27,7 @@ object Day12 {
       |kj-HN
       |kj-dc""".stripMargin.splitAndTrimToList
 
-  val testData3: LazyList[String] =
+  private val testData3: LazyList[String] =
     """fs-end
       |he-DX
       |fs-he
@@ -59,8 +57,8 @@ object Day12 {
       println(routes)
 
     solve(testData1)
-//    solve(testData2)
-//    solve(testData3)
+    //    solve(testData2)
+    //    solve(testData3)
     solve(data)
 
   @main def d12p2(): Unit =
@@ -71,16 +69,17 @@ object Day12 {
       println(routes)
 
     solve(testData1)
-//    solve(testData2)
-//    solve(testData3)
+    //    solve(testData2)
+    //    solve(testData3)
     solve(data)
 
 
-  def buildCaveStore(connections: LazyList[String]): CaveStore =
+  private def buildCaveStore(connections: LazyList[String]): CaveStore =
     def add(cur: Map[String, Set[String]], key: String, value: String) = cur.updatedWith(key) {
       case Some(existingSet) => Some(existingSet + value)
       case None => Some(Set(value))
     }
+
     @tailrec
     def buildMap(remaining: List[String], accum: Map[String, Set[String]]): Map[String, Set[String]] =
       remaining match {
@@ -93,6 +92,7 @@ object Day12 {
           buildMap(tail, addedC2ToC1)
         case _ => accum
       }
+
     val caves = buildMap(connections.toList, Map.empty).map { case (name, connected) =>
       // Note - no point storing the link back to start, we should never use it.
       name match {
@@ -106,7 +106,7 @@ object Day12 {
     CaveStore(caves.toSeq)
 
 
-  def countRoutes(implicit store: CaveStore): Int =
+  private def countRoutes(implicit store: CaveStore): Int =
     def count(current: Cave, visited: List[Cave], outOfBounds: Set[Cave]): Int =
       val newVisited = current :: visited
       val remainingToVisit: Seq[Cave] = current.connections.filterNot(outOfBounds.contains)
@@ -123,9 +123,9 @@ object Day12 {
 
     count(store.get("start"), List.empty, Set.empty)
 
-  val emptyCaveSet = Set.empty[List[Cave]]
+  private val emptyCaveSet = Set.empty[List[Cave]]
 
-  def countRoutesWithBonusCave(implicit store: CaveStore): Int =
+  private def countRoutesWithBonusCave(implicit store: CaveStore): Int =
     def getRoutes(current: Cave, visited: List[Cave], bonusCave: Option[Small], outOfBounds: Set[Cave]): Set[List[Cave]] =
       val newVisited = current :: visited
       val remainingToVisit: Seq[Cave] = current.connections.filterNot(outOfBounds.contains)
@@ -145,40 +145,44 @@ object Day12 {
 
       }
 
-    val smallCaves = store.caves.collect { case s: Small => s}
+    val smallCaves = store.caves.collect { case s: Small => s }
     val uniqueRoutes: Set[List[Cave]] =
       smallCaves.map(bonus => getRoutes(store.get("start"), List.empty, Some(bonus), Set.empty)).fold(emptyCaveSet)(_ ++ _)
     uniqueRoutes.size
 
 
-
-  case class CaveStore(caves: Seq[Cave]) {
+  private case class CaveStore(caves: Seq[Cave]) {
 
     private val caveMap: Map[String, Cave] = caves.map(c => c.name -> c).toMap
+
     def get(name: String): Cave = caveMap(name)
 
     override def toString: String =
-      caveMap.toSeq.sortBy(_._1).map { case (name, cave) => s"$name => " + cave.connectsTo.sorted.mkString("(",", ",")")}.mkString("\n")
+      caveMap.toSeq.sortBy(_._1).map { case (name, cave) => s"$name => " + cave.connectsTo.sorted.mkString("(", ", ", ")") }.mkString("\n")
   }
 
-  sealed trait Cave {
+  private sealed trait Cave {
     def name: String
+
     def connectsTo: Seq[String]
+
     def connections(implicit caveStore: CaveStore): Seq[Cave] = connectsTo.map(caveStore.get)
   }
-  case class Start(connectsTo: Seq[String]) extends Cave {
+
+  private case class Start(connectsTo: Seq[String]) extends Cave {
     override val name: String = "start"
   }
 
-  case object End extends Cave {
+  private case object End extends Cave {
     override val name: String = "end"
     override val connectsTo: Seq[String] = Seq.empty
   }
-  case class Big(name: String, connectsTo: Seq[String]) extends Cave {
+
+  private case class Big(name: String, connectsTo: Seq[String]) extends Cave {
     assert(name.toUpperCase == name)
   }
 
-  case class Small(name: String, connectsTo: Seq[String]) extends Cave {
+  private case class Small(name: String, connectsTo: Seq[String]) extends Cave {
     assert(name.toLowerCase == name)
   }
 

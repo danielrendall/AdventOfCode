@@ -7,7 +7,7 @@ import uk.co.danielrendall.adventofcode.model.Array2D
 
 object LazyListUtils {
 
-  extension[A] (list: Seq[A])
+  extension [A](list: Seq[A])
 
     /**
      * Group the terms in the list into sequences of the given size, the sequences starting on consecutive members of the
@@ -83,7 +83,7 @@ object LazyListUtils {
 
     def toBorderedArray[T](fn: Char => T, borderValue: T)
                           (implicit ct: ClassTag[T],
-                          ev: A =:= String): Array2D[T] =
+                           ev: A =:= String): Array2D[T] =
       ArrayUtils.buildBorderedArray(list.asInstanceOf[Seq[String]], fn, borderValue)
 
     def parse[T](fn: A => Try[T]): Try[ParseResult[A, T]] =
@@ -96,5 +96,6 @@ object LazyListUtils {
   case class ParseResult[A, T](result: T, rest: Seq[A]):
 
     def apply() = result
+
     def parse[U](fn: A => Try[U]): Try[ParseResult[A, U]] = rest.parse(fn)
 }

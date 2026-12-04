@@ -8,7 +8,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day20 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """###############
       |#...#...#.....#
       |#.#.#.#.#.###.#
@@ -25,14 +25,14 @@ object Day20 {
       |#...#...#...###
       |###############""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day20.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day20.txt").lines
 
   @tailrec
-  def findPath(cur: Loc,
-               lastLoc: Option[Loc],
-               end: Loc,
-               accum: List[Loc])
-              (implicit grid: Array2D[Char]): List[Loc] =
+  private def findPath(cur: Loc,
+                       lastLoc: Option[Loc],
+                       end: Loc,
+                       accum: List[Loc])
+                      (implicit grid: Array2D[Char]): List[Loc] =
     if (cur == end) (end :: accum).reverse.tail
     else {
       LinearDirection.all.map(_(cur)).find { next =>
@@ -46,10 +46,10 @@ object Day20 {
     }
 
 
-  def findCheats(start: Loc,
-                 end: Loc,
-                 maxPath: Int)
-                (implicit grid: Array2D[Char]): Set[LocAndDistanceAndValue] = {
+  private def findCheats(start: Loc,
+                         end: Loc,
+                         maxPath: Int)
+                        (implicit grid: Array2D[Char]): Set[LocAndDistanceAndValue] = {
     val path = findPath(start, None, end, List(start))
     val timeGrid = ArrayUtils.buildEmptyArray[Int](grid.width, grid.height, _ => -1, -2)
     path.zipWithIndex.foreach { case (loc, idx) => timeGrid.set(loc, idx) }
@@ -74,9 +74,9 @@ object Day20 {
       val start = grid.findLocs(_ == 'S').head
       val end = grid.findLocs(_ == 'E').head
       val savings = findCheats(start, end, 2)
-//      savings.groupBy(_.overallSaving).toList.sortBy(_._1).foreach { case (saving, paths) =>
-//        println("Found " + paths.size + " with saving " + saving)
-//      }
+      //      savings.groupBy(_.overallSaving).toList.sortBy(_._1).foreach { case (saving, paths) =>
+      //        println("Found " + paths.size + " with saving " + saving)
+      //      }
       savings.count(_.overallSaving >= minSaving)
 
     println("Test: " + solve(testData, 0))
@@ -90,17 +90,17 @@ object Day20 {
       val start = grid.findLocs(_ == 'S').head
       val end = grid.findLocs(_ == 'E').head
       val savings = findCheats(start, end, 20)
-//      savings.groupBy(_.overallSaving).toList.sortBy(_._1).foreach { case (saving, list) =>
-//        println("There are " + list.size + " cheats that save " + saving)
-//      }
+      //      savings.groupBy(_.overallSaving).toList.sortBy(_._1).foreach { case (saving, list) =>
+      //        println("There are " + list.size + " cheats that save " + saving)
+      //      }
       savings.count(_.overallSaving >= minSaving)
 
     println("Test: " + solve(testData, 50))
     println("Actual: " + solve(numbers, 100))
   }
 
-  case class Path(listFromStart: List[Loc])
-                 (implicit grid: Array2D[Char]) {
+  private case class Path(listFromStart: List[Loc])
+                         (implicit grid: Array2D[Char]) {
 
     def end: Loc =
       listFromStart.head
@@ -115,7 +115,7 @@ object Day20 {
     def length: Int = listFromStart.size
   }
 
-  case class LocAndDistanceAndValue(loc: Loc, distance: Int, saving: Int) {
+  private case class LocAndDistanceAndValue(loc: Loc, distance: Int, saving: Int) {
     def overallSaving: Int = saving - distance
   }
 

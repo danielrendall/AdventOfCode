@@ -6,7 +6,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day5 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """47|53
       |97|13
       |97|61
@@ -36,7 +36,7 @@ object Day5 {
       |61,13,29
       |97,13,75,29,47""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day5.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day5.txt").lines
 
   @main def d5p1(): Unit = {
     def solve(list: LazyList[String]) =
@@ -66,13 +66,13 @@ object Day5 {
     println("Actual: " + solve(numbers))
   }
 
-  val PairRegex: Regex = "([0-9]+)\\|([0-9]+)".r
+  private val PairRegex: Regex = "([0-9]+)\\|([0-9]+)".r
 
-  case class Pair(first: Int, second: Int)
+  private case class Pair(first: Int, second: Int)
 
-  case class PairOrdering(pairs: Seq[Pair]) extends Ordering[Int] {
+  private case class PairOrdering(pairs: Seq[Pair]) extends Ordering[Int] {
 
-    val map: Map[Int, Set[Int]] = pairs.groupBy(_.first).map { case (first, pairs) => first -> pairs.map(_.second).toSet}.toMap
+    val map: Map[Int, Set[Int]] = pairs.groupBy(_.first).map { case (first, pairs) => first -> pairs.map(_.second).toSet }.toMap
 
     override def compare(x: Int, y: Int): Int =
       if (x == y) {

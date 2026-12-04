@@ -5,11 +5,11 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day6 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """Time:      7  15   30
       |Distance:  9  40  200""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day6.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day6.txt").lines
 
   @main def d6p1(): Unit = {
 
@@ -40,7 +40,7 @@ object Day6 {
   }
 
 
-  case class Race(time: Long, distance: Long) {
+  private case class Race(time: Long, distance: Long) {
 
     def roots: (Double, Double) = {
       val disc = Math.sqrt(time.toDouble * time.toDouble - 4 * distance.toDouble)

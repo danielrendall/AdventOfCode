@@ -6,17 +6,17 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day2 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """A Y
       |B X
       |C Z""".stripMargin.splitAndTrimToList
 
-  val games: LazyList[String] = this.getClass.getResourceAsStream("/2022/day2.txt").lines.filterNot(_.isEmpty)
+  private val games: LazyList[String] = this.getClass.getResourceAsStream("/2022/day2.txt").lines.filterNot(_.isEmpty)
 
   @main def d2p1(): Unit =
     def solve(list: LazyList[String]) = list.flatMap(round1Scores.get).sum
 
-    println("Test: " +  solve(testData))
+    println("Test: " + solve(testData))
     println("Actual: " + solve(games))
 
   @main def d2p2(): Unit =
@@ -25,13 +25,13 @@ object Day2 {
     println("Test: " + solve(testData))
     println("Actual: " + solve(games))
 
-  sealed abstract class Play(val beats: Char, val draws: Char, val score: Int) {
+  private sealed abstract class Play(val beats: Char, val draws: Char, val score: Int) {
     def scoreFor(other: Char): Int =
       score + (if (other == beats) 6 else (if (other == draws) 3 else 0))
 
   }
 
-  object Play {
+  private object Play {
     def apply(c: Char): Play = c match
       case 'A' => Rock
       case 'B' => Paper
@@ -42,11 +42,13 @@ object Day2 {
       case _ => throw new IllegalArgumentException(s"$c")
   }
 
-  case object Rock extends Play('C', 'A', 1)
-  case object Paper extends Play( 'A', 'B',2)
-  case object Scissors extends Play( 'B', 'C', 3)
+  private case object Rock extends Play('C', 'A', 1)
 
-  val allPlays: Seq[Play] = Seq(Rock, Paper, Scissors)
+  private case object Paper extends Play('A', 'B', 2)
+
+  private case object Scissors extends Play('B', 'C', 3)
+
+  private val allPlays: Seq[Play] = Seq(Rock, Paper, Scissors)
 
   private val round1Scores: Map[String, Int] =
     (for {

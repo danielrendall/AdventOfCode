@@ -6,7 +6,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day1 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """L68
       |L30
       |R48
@@ -18,7 +18,7 @@ object Day1 {
       |R14
       |L82""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2025/day1.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2025/day1.txt").lines
 
   private val DialRegex: Regex = "^([RL])([0-9]+)$".r
 

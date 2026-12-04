@@ -2,14 +2,12 @@ package uk.co.danielrendall.adventofcode.y2021
 
 import uk.co.danielrendall.adventofcode.model.Array2D
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils.*
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day20 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """..#.#..#####.#.#.#.###.##.....###.##.#..###.####..#####..#....#..#..##..##
       |#..######.###...####..#..#####..##..#.#####...##.#.#..#.##..#.#......#.###
       |.######.###.####...#.##.##..#..#..#####.....#.#....###..#.##......#.....#.
@@ -24,7 +22,7 @@ object Day20 {
       |..#..
       |..###""".stripMargin.splitAndTrimToList
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day20.txt").lines
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day20.txt").lines
 
   @main def d20p1() =
     def solve(seq: Seq[String]): Unit =
@@ -40,7 +38,7 @@ object Day20 {
     solve(testData)
     solve(data)
 
-  def afterGridN(seq: Seq[String], n: Int): Unit =
+  private def afterGridN(seq: Seq[String], n: Int): Unit =
     val (line, grid) = parseSeq(seq)
     assert(line.length == 512)
     val lookup = buildLookup(line)
@@ -64,20 +62,18 @@ object Day20 {
     println(finalGrid.count(_ == '#'))
 
 
-
-  def buildLookup(str: String): Map[String, Char] = {
+  private def buildLookup(str: String): Map[String, Char] = {
     (0 to 511).map(i => Integer.toString(i, 2).reverse.padTo(9, '0').reverse.map {
       case '0' => '.'
       case '1' => '#'
     }).zipWithIndex.map { case (s, i) =>
-//      println(i + ": " + s + " -> " + str.charAt(i))
+      //      println(i + ": " + s + " -> " + str.charAt(i))
       s -> str.charAt(i)
     }.toMap
   }
 
 
-
-  def parseSeq(seq: Seq[String]): (String, Array2D[Char])  =
+  private def parseSeq(seq: Seq[String]): (String, Array2D[Char]) =
     def split(remaining: List[String], halfway: Boolean, firstBit: List[String], secondBit: List[String]): (String, Array2D[Char]) =
       remaining match {
         case head :: rest =>
@@ -91,6 +87,7 @@ object Day20 {
         case _ =>
           (firstBit.reverse.mkString, buildBorderedArray[Char](secondBit.reverse, identity, '.'))
       }
+
     split(seq.toList, false, List.empty, List.empty)
 
 

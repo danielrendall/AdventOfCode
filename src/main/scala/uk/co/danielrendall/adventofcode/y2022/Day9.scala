@@ -10,7 +10,7 @@ import uk.co.danielrendall.adventofcode.y2022.Day9.UpRight
 
 object Day9 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """R 4
       |U 4
       |L 3
@@ -20,7 +20,7 @@ object Day9 {
       |L 5
       |R 2""".stripMargin.splitAndTrimToList
 
-  val testData2: LazyList[String] =
+  private val testData2: LazyList[String] =
     """R 5
       |U 8
       |L 8
@@ -30,7 +30,7 @@ object Day9 {
       |L 25
       |U 20""".stripMargin.splitAndTrimToList
 
-  val realData: LazyList[String] = this.getClass.getResourceAsStream("/2022/day9.txt").lines.filterNot(_.isEmpty)
+  private val realData: LazyList[String] = this.getClass.getResourceAsStream("/2022/day9.txt").lines.filterNot(_.isEmpty)
 
   @main def d9p1(): Unit =
     def solve(list: LazyList[String]) =
@@ -47,7 +47,7 @@ object Day9 {
     println("Test2: " + solve(testData2))
     println("Actual: " + solve(realData))
 
-  def solveWithNestedLazyLists(knotNumber: Int, list: LazyList[String]): Int = {
+  private def solveWithNestedLazyLists(knotNumber: Int, list: LazyList[String]): Int = {
 
     @tailrec
     def buildNestedLazyLists(remaining: Int, lastList: LazyList[Instruction]): LazyList[Instruction] = {
@@ -57,16 +57,16 @@ object Day9 {
 
     val (allVisited, _) = buildNestedLazyLists(knotNumber, list.flatMap(toInstructionSequence))
       .foldLeft((Set[Loc](Loc(0, 0)), Loc(0, 0))) { case ((visited, current), move) =>
-      val nextLocation = Loc(current.x + move.dx, current.y + move.dy)
-      (visited + nextLocation, nextLocation)
-    }
+        val nextLocation = Loc(current.x + move.dx, current.y + move.dy)
+        (visited + nextLocation, nextLocation)
+      }
     allVisited.size
   }
 
   // Keep track of where the tail is relative to the head
-  case class TailState(remainingHeadMoves: LazyList[Instruction], relX: Int, relY: Int)
+  private case class TailState(remainingHeadMoves: LazyList[Instruction], relX: Int, relY: Int)
 
-  def nextState(ts: TailState): Option[(Option[Instruction], TailState)] = {
+  private def nextState(ts: TailState): Option[(Option[Instruction], TailState)] = {
     ts.remainingHeadMoves.headOption.map { headMove =>
 
       val makeTailState: (Int, Int) => TailState = TailState(ts.remainingHeadMoves.tail, _, _)
@@ -102,7 +102,7 @@ object Day9 {
     }
   }
 
-  def toInstructionSequence(s: String): Seq[Instruction] = s match
+  private def toInstructionSequence(s: String): Seq[Instruction] = s match
     case InstructionRegex(direction, distance) => {
       val fill = Seq.fill[Instruction](distance.toInt)
       direction match {
@@ -113,25 +113,25 @@ object Day9 {
       }
     }
 
-  val InstructionRegex: Regex = "([RLUD]) (\\d+)".r
+  private val InstructionRegex: Regex = "([RLUD]) (\\d+)".r
 
-  sealed abstract class Instruction(val dx: Int, val dy: Int)
+  private sealed abstract class Instruction(val dx: Int, val dy: Int)
 
-  case object Right extends Instruction(1, 0)
+  private case object Right extends Instruction(1, 0)
 
-  case object UpRight extends Instruction(1, 1)
+  private case object UpRight extends Instruction(1, 1)
 
-  case object Up extends Instruction(0, 1)
+  private case object Up extends Instruction(0, 1)
 
-  case object UpLeft extends Instruction(-1, 1)
+  private case object UpLeft extends Instruction(-1, 1)
 
-  case object Left extends Instruction(-1, 0)
+  private case object Left extends Instruction(-1, 0)
 
-  case object DownLeft extends Instruction(-1, -1)
+  private case object DownLeft extends Instruction(-1, -1)
 
-  case object Down extends Instruction(0, -1)
+  private case object Down extends Instruction(0, -1)
 
-  case object DownRight extends Instruction(1, -1)
+  private case object DownRight extends Instruction(1, -1)
 
 
 }

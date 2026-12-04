@@ -6,7 +6,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day3 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """vJrwpWtwJgWrhcsFMMfFFhFp
       |jqHRNqRjqzjGDLGLrsFMfFZSrLrFZsSL
       |PmmdzqPrVvPwwTWBwg
@@ -14,7 +14,7 @@ object Day3 {
       |ttgJtRGJQctTZtZT
       |CrZsJsPPZsGzwwsLwLmpwMDw""".stripMargin.splitAndTrimToList
 
-  val games: LazyList[String] = this.getClass.getResourceAsStream("/2022/day3.txt").lines.filterNot(_.isEmpty)
+  private val games: LazyList[String] = this.getClass.getResourceAsStream("/2022/day3.txt").lines.filterNot(_.isEmpty)
 
   @main def d3p1(): Unit =
     def solve(list: LazyList[String]) =
@@ -38,7 +38,7 @@ object Day3 {
     println("Test: " + solve(testData))
     println("Actual: " + solve(games))
 
-  def valueOf(c: Char): Int = c match
+  private def valueOf(c: Char): Int = c match
     case x if x.isLower => x.toInt - 96
     case x if x.isUpper => x.toInt - 38
     case _ => throw new IllegalArgumentException("Bad char " + c)

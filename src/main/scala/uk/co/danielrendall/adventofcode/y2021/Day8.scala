@@ -1,7 +1,5 @@
 package uk.co.danielrendall.adventofcode.y2021
 
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
@@ -19,7 +17,7 @@ object Day8 {
    * Work out all of the four-digit numbers and add them toether
    *
    */
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """be cfbegad cbdgef fgaecd cgeb fdcge agebfd fecdb fabcd edb | fdgacbe cefdb cefbgd gcbe
       |edbfga begcd cbg gc gcadebf fbgde acbgfd abcde gfcbed gfec | fcgedb cgb dgebacf gc
       |fgaebd cg bdaec gdafb agbcfd gdcbef bgcad gfac gcb cdgabef | cg cg fdcagb cbg
@@ -32,7 +30,7 @@ object Day8 {
       |gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce""".stripMargin.splitAndTrimToList
 
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day8.txt").lines.filterNot(_.isEmpty)
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day8.txt").lines.filterNot(_.isEmpty)
 
   @main def d8p1() =
     def solve(seq: LazyList[String]): Int =
@@ -41,7 +39,7 @@ object Day8 {
       decoded.flatten.count(s => s == '1' || s == '4' || s == '7' || s == '8')
 
 
-    println("Test: " +  solve(testData))
+    println("Test: " + solve(testData))
     println("Actual: " + solve(data))
 
   @main def d8p2() =
@@ -50,17 +48,18 @@ object Day8 {
       decoded.map(_.mkString.toInt).sum
 
 
-    println("Test: " +  solve(testData))
+    println("Test: " + solve(testData))
     println("Actual: " + solve(data))
 
   /**
    * Given a string of test data, return a sequence of the 4 characters (actually digits) to which it resolves. This
    * just splits the line into the 10 digit patterns and the mystery digits, calls workOutDigits to get a map from
    * (set of chars representing switched-on segments) -> resulting digit, then looks up the mystery digits.
+   *
    * @param str
    * @return
    */
-  def decode(str: String): Seq[Char] =
+  private def decode(str: String): Seq[Char] =
     val halves = str.split('|').map(_.trim)
 
     // The set of 10 patterns; they're unordered in the line, so might as well use a set
@@ -76,7 +75,7 @@ object Day8 {
 
   // Segment names: t, tl, tr, m, bl, br, b
 
-  def workOutDigits(patterns: Set[String]): Map[Set[Char], Char] =
+  private def workOutDigits(patterns: Set[String]): Map[Set[Char], Char] =
 
     // First, work out the unambiguous ones e.g. the set of segments representing '1' will have length 2.
 

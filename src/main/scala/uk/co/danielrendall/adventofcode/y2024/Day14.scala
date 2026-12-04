@@ -10,7 +10,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day14 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """p=0,4 v=3,-3
       |p=6,3 v=-1,-3
       |p=10,3 v=-1,2
@@ -25,7 +25,7 @@ object Day14 {
       |p=9,5 v=-3,-3
       |""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day14.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day14.txt").lines
 
   @main def d14p1(): Unit = {
     def solve(list: LazyList[String], width: Int, height: Int) =
@@ -49,37 +49,38 @@ object Day14 {
 
       // Generate files for inspection; the robots form into a horizontalish line at count 76 + 103t and a verticalish
       // line at 2 + 101t
-//      def recurse(currentRobots: Seq[Robot], time: Int): Unit =
-//        if (time < 1000) {
-//          val grid = ArrayUtils.buildEmptyArray(width, height, _ => ' ', ' ')
-//          currentRobots.foreach(r => grid.set(r.pos, '#'))
-//          val outFile = new File("/home/daniel/Ramdisk/" + time + ".txt")
-//          Files.write(outFile.toPath, grid.toString("").getBytes(StandardCharsets.UTF_8), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING)
-//          recurse(currentRobots.map(_.after(1, width, height)), time + 1)
-//        }
-//
+      //      def recurse(currentRobots: Seq[Robot], time: Int): Unit =
+      //        if (time < 1000) {
+      //          val grid = ArrayUtils.buildEmptyArray(width, height, _ => ' ', ' ')
+      //          currentRobots.foreach(r => grid.set(r.pos, '#'))
+      //          val outFile = new File("/home/daniel/Ramdisk/" + time + ".txt")
+      //          Files.write(outFile.toPath, grid.toString("").getBytes(StandardCharsets.UTF_8), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING)
+      //          recurse(currentRobots.map(_.after(1, width, height)), time + 1)
+      //        }
+      //
 
       // 76 + 103x = 2 + 101y
       // 103x - 101y = -74
       // 103x = 101y - 74
       // x = (101y - 74) / 103
-//      def findX(y: Int): (Int, Int) =
-//        val thing = (101 * y - 74)
-//        if (thing % 103 == 0) {
-//          val x = thing / 103
-//          (x, y)
-//        } else findX(y+1)
-//
-//      val (x, y) = findX(0)
-//      val tx = 76 + 103 * x
-//      val ty = 2 + 101 * y
-//      assert(tx == ty)
-//
-//      val grid = ArrayUtils.buildEmptyArray(width, height, _ => ' ', ' ')
-//      val newRobots = robots.map(_.after(tx, width, height))
-//      newRobots.foreach(r => grid.set(r.pos, '#'))
-//      println(grid.toString(""))
+      //      def findX(y: Int): (Int, Int) =
+      //        val thing = (101 * y - 74)
+      //        if (thing % 103 == 0) {
+      //          val x = thing / 103
+      //          (x, y)
+      //        } else findX(y+1)
+      //
+      //      val (x, y) = findX(0)
+      //      val tx = 76 + 103 * x
+      //      val ty = 2 + 101 * y
+      //      assert(tx == ty)
+      //
+      //      val grid = ArrayUtils.buildEmptyArray(width, height, _ => ' ', ' ')
+      //      val newRobots = robots.map(_.after(tx, width, height))
+      //      newRobots.foreach(r => grid.set(r.pos, '#'))
+      //      println(grid.toString(""))
       val numberOfRobots = robots.size
+
       def findAnswerWithUniquePositions(current: Seq[Robot], time: Int): Int =
         if ((current.map(_.pos).distinct).size == numberOfRobots) time
         else findAnswerWithUniquePositions(current.map(_.after(1, width, height)), time + 1)
@@ -90,7 +91,7 @@ object Day14 {
     println("Actual: " + solve(numbers, 101, 103))
   }
 
-  case class Robot(px: Int, py: Int, vx: Int, vy: Int) {
+  private case class Robot(px: Int, py: Int, vx: Int, vy: Int) {
 
     def pos = Loc(px, py)
 
@@ -102,12 +103,12 @@ object Day14 {
 
   }
 
-  def positiveMod(num: Int, mod: Int) = {
+  private def positiveMod(num: Int, mod: Int) = {
     val result = num % mod
     if (result >= 0) result else result + mod
   }
 
-  object Robot {
+  private object Robot {
 
     private val regex = "p=(-?[0-9]+),(-?[0-9]+) v=(-?[0-9]+),(-?[0-9]+)".r
 

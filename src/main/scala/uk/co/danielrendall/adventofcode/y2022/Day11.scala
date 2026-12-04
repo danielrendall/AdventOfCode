@@ -11,7 +11,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day11 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """Monkey 0:
       |  Starting items: 79, 98
       |  Operation: new = old * 19
@@ -40,7 +40,7 @@ object Day11 {
       |    If true: throw to monkey 0
       |    If false: throw to monkey 1""".stripMargin.splitAndTrimToList.filterNot(_.isEmpty)
 
-  val realData: LazyList[String] = this.getClass.getResourceAsStream("/2022/day11.txt").lines.map(_.trim).filterNot(_.isEmpty)
+  private val realData: LazyList[String] = this.getClass.getResourceAsStream("/2022/day11.txt").lines.map(_.trim).filterNot(_.isEmpty)
 
   @main def d11p1(): Unit =
     def solve(list: LazyList[String]) =
@@ -68,7 +68,7 @@ object Day11 {
     println("Actual: " + solve(realData))
 
 
-  def parseMonkeys(lines: Seq[String], divideByThree: Boolean): List[Monkey] = {
+  private def parseMonkeys(lines: Seq[String], divideByThree: Boolean): List[Monkey] = {
 
     @tailrec
     def parse(remaining: Seq[String], accum: List[Monkey]): List[Monkey] = {
@@ -81,7 +81,7 @@ object Day11 {
     parse(lines, List.empty)
   }
 
-  def parseMonkey(lines: Seq[String], divideByThree: Boolean): Try[ParseResult[String, Monkey]] =
+  private def parseMonkey(lines: Seq[String], divideByThree: Boolean): Try[ParseResult[String, Monkey]] =
     for {
       mh <- lines.parse(monkeyHeader)
       si <- mh.parse(s => parseFrom(s, "Starting items: ").map(_.split(',').map(_.trim.toLong).toSeq))
@@ -91,20 +91,20 @@ object Day11 {
       fl <- to.parse(s => parseFrom(s, "If false: throw to monkey ").map(_.toInt))
     } yield ParseResult(new Monkey(mh(), op(), ts(), to(), fl(), divideByThree, new MonkeyState(si())), fl.rest)
 
-  val MonkeyHeader: Regex = "Monkey (\\d+):".r
+  private val MonkeyHeader: Regex = "Monkey (\\d+):".r
 
-  def monkeyHeader(s: String): Try[Int] = Try {
+  private def monkeyHeader(s: String): Try[Int] = Try {
     s match
       case MonkeyHeader(n) => n.toInt
       case _ => throw new IllegalArgumentException("Not a header")
   }
 
-  def parseFrom(s: String, initial: String) = Try {
+  private def parseFrom(s: String, initial: String) = Try {
     if (s.startsWith(initial)) s.substring(initial.length)
     else throw new IllegalArgumentException(s"Didn't start with '$initial'")
   }
 
-  def parseOperation(s: String): Try[MonkeyFunction] = Try {
+  private def parseOperation(s: String): Try[MonkeyFunction] = Try {
     // There are only 3 types of operation: add static, multiply static, or square
     if (s == "* old") {
       squaring(_: Long)
@@ -118,13 +118,13 @@ object Day11 {
 
   }
 
-  class Monkey(val num: Int,
-               operation: MonkeyFunction,
-               val test: Long,
-               trueDest: Int,
-               falseDest: Int,
-               divideByThree: Boolean,
-               state: MonkeyState) {
+  private class Monkey(val num: Int,
+                       operation: MonkeyFunction,
+                       val test: Long,
+                       trueDest: Int,
+                       falseDest: Int,
+                       divideByThree: Boolean,
+                       state: MonkeyState) {
 
     def processQueue(allMonkeys: Array[Monkey], modulo: Long): Unit = {
       @tailrec
@@ -148,7 +148,7 @@ object Day11 {
   }
 
   // Mutable
-  class MonkeyState(initial: Seq[Long]) {
+  private class MonkeyState(initial: Seq[Long]) {
     private val queue: FifoQueue[Long] = new FifoQueue[Long]()
     private val handled: AtomicLong = new AtomicLong(0)
 
@@ -165,11 +165,11 @@ object Day11 {
 
   }
 
-  type MonkeyFunction = Long => Long
+  private type MonkeyFunction = Long => Long
 
-  def staticAddition(x: Long)(old: Long): Long = old + x
+  private def staticAddition(x: Long)(old: Long): Long = old + x
 
-  def staticMultiplication(x: Long)(old: Long): Long = old * x
+  private def staticMultiplication(x: Long)(old: Long): Long = old * x
 
-  def squaring(old: Long): Long = old * old
+  private def squaring(old: Long): Long = old * old
 }

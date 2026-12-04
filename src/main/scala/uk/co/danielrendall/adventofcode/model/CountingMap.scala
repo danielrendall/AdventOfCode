@@ -18,6 +18,7 @@ case class CountingMap[T, N](map: Map[T, N])
 
   /**
    * Add a single T to the map, returning a new map.
+   *
    * @param t The T to be added
    * @return New map with updated counts
    */
@@ -25,7 +26,8 @@ case class CountingMap[T, N](map: Map[T, N])
 
   /**
    * Add a specific number of Ts to the map
-   * @param t The T to be added
+   *
+   * @param t       The T to be added
    * @param howMany How many of the Ts to be added to the map
    * @return New map with updated counts
    */
@@ -41,7 +43,7 @@ case class CountingMap[T, N](map: Map[T, N])
    * @return New map with updated counts
    */
   def add(iterable: Iterable[T]): CountingMap[T, N] =
-    iterable.foldLeft(this) { case (cMap, item) => cMap.add(item)}
+    iterable.foldLeft(this) { case (cMap, item) => cMap.add(item) }
 
   /**
    * Add all the counts from another map of the same type

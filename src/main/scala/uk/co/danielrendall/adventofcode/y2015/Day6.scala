@@ -6,12 +6,12 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day6 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """turn on 0,0 through 999,999
       |toggle 0,0 through 999,0
       |turn off 499,499 through 500,500""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day6.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day6.txt").lines
 
   @main def d6p1(): Unit = {
     def solve(list: LazyList[String]) =
@@ -37,28 +37,33 @@ object Day6 {
     println("Actual: " + solve(numbers))
   }
 
-  val gridSide = 1000
+  private val gridSide = 1000
 
   sealed abstract class OpType {
     def apply(b: Boolean): Boolean
+
     def apply(i: Int): Int
   }
 
   private case object TurnOn extends OpType {
     override def apply(b: Boolean): Boolean = true
+
     override def apply(i: Int): Int = i + 1
   }
 
-  private case object TurnOff extends OpType{
+  private case object TurnOff extends OpType {
     override def apply(b: Boolean): Boolean = false
+
     override def apply(i: Int): Int = if (i > 0) i - 1 else 0
   }
 
-  private case object Toggle extends OpType{
+  private case object Toggle extends OpType {
     override def apply(b: Boolean): Boolean = !b
+
     override def apply(i: Int): Int = i + 2
   }
-  case class Instruction(opType: OpType, xMin: Int, xMax: Int, yMin: Int, yMax: Int) {
+
+  private case class Instruction(opType: OpType, xMin: Int, xMax: Int, yMin: Int, yMax: Int) {
 
     def updateBool(grid: Array[Boolean]): Unit = for {
       x <- (xMin until xMax)
@@ -74,7 +79,7 @@ object Day6 {
 
   }
 
-  object Instruction {
+  private object Instruction {
 
     private val instructionRegex: Regex = "^((?:turn on)|(?:turn off)|(?:toggle)) ([0-9]+),([0-9]+) through ([0-9]+),([0-9]+)".r
 

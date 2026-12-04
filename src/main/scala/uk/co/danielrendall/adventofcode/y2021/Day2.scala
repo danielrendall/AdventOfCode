@@ -1,12 +1,11 @@
 package uk.co.danielrendall.adventofcode.y2021
 
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day2 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """forward 5
       |down 5
       |forward 8
@@ -14,7 +13,7 @@ object Day2 {
       |down 8
       |forward 2""".stripMargin.splitAndTrimToList
 
-  val instructions: LazyList[Instruction] =
+  private val instructions: LazyList[Instruction] =
     this.getClass.getResourceAsStream("/2021/day2.txt").lines.filterNot(_.isEmpty).map(Instruction.fromString)
 
   @main def d2p1(): Unit =
@@ -28,13 +27,13 @@ object Day2 {
     println(finalPos.h * finalPos.d)
 
 
-  sealed trait Instruction {
+  private sealed trait Instruction {
     def update(position: Position): Position
 
     def update(positionWithAim: PositionWithAim): PositionWithAim
   }
 
-  object Instruction {
+  private object Instruction {
 
     def fromString(s: String): Instruction =
       val bits = s.split(" ")
@@ -52,7 +51,7 @@ object Day2 {
 
   }
 
-  case class Forward(units: Int) extends Instruction {
+  private case class Forward(units: Int) extends Instruction {
     override def update(p: Position): Position =
       Position(p.h + units, p.d)
 
@@ -60,7 +59,7 @@ object Day2 {
       PositionWithAim(p.h + units, p.d + (p.aim * units), p.aim)
   }
 
-  case class Down(units: Int) extends Instruction {
+  private case class Down(units: Int) extends Instruction {
     override def update(p: Position): Position =
       Position(p.h, p.d + units)
 
@@ -68,7 +67,7 @@ object Day2 {
       PositionWithAim(p.h, p.d, p.aim + units)
   }
 
-  case class Up(units: Int) extends Instruction {
+  private case class Up(units: Int) extends Instruction {
     override def update(p: Position): Position =
       Position(p.h, p.d - units)
 
@@ -76,15 +75,15 @@ object Day2 {
       PositionWithAim(p.h, p.d, p.aim - units)
   }
 
-  case class Position(h: Int, d: Int)
+  private case class Position(h: Int, d: Int)
 
-  object Position {
+  private object Position {
     val start: Position = Position(0, 0)
   }
 
-  case class PositionWithAim(h: Int, d: Int, aim: Int)
+  private case class PositionWithAim(h: Int, d: Int, aim: Int)
 
-  object PositionWithAim {
+  private object PositionWithAim {
     val start: PositionWithAim = PositionWithAim(0, 0, 0)
   }
 }

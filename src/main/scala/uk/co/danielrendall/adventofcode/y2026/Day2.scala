@@ -5,7 +5,7 @@ import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 
 object Day2 {
 
-  val numbers: String = this.getClass.getResourceAsStream("/2026/day2.txt").lines.head.trim
+  private val numbers: String = this.getClass.getResourceAsStream("/2026/day2.txt").lines.head.trim
 
   @main def d2p1(): Unit = {
     def solve(list: String): Int = prepare(list).foldLeft(0) { case (curPos, next) =>
@@ -22,7 +22,7 @@ object Day2 {
 
   @main def d2p2(): Unit = {
     def solve(list: String) = {
-      val grouped = list.groupBy(identity).map { case (l, s) => l -> s.length}
+      val grouped = list.groupBy(identity).map { case (l, s) => l -> s.length }
       val base = grouped.values.sum * 6
 
       @tailrec
@@ -47,7 +47,7 @@ object Day2 {
     println("Actual: " + solve(numbers))
   }
 
-  def prepare(string: String): Seq[Int] = string.map {
+  private def prepare(string: String): Seq[Int] = string.map {
     case 'r' => 0
     case 'o' => 1
     case 'y' => 2

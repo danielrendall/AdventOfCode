@@ -6,13 +6,13 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day3 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """987654321111111
       |811111111111119
       |234234234234278
       |818181911112111""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2025/day3.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2025/day3.txt").lines
 
   @main def d3p1(): Unit = {
     def solve(list: LazyList[String]): Int = list.map { s =>
@@ -26,7 +26,7 @@ object Day3 {
   }
 
   @main def d3p2(): Unit = {
-    def solve(list: LazyList[String]) = list.map {s =>
+    def solve(list: LazyList[String]) = list.map { s =>
       @tailrec
       def recurse(chars: List[Char], remaining: Int, lastIndex: Int): BigInt = {
         if (remaining == 0) {
@@ -37,6 +37,7 @@ object Day3 {
           recurse(nextChar :: chars, remaining - 1, nextIdx + 1)
         }
       }
+
       recurse(List.empty, 12, 0)
     }.sum
 
@@ -44,9 +45,9 @@ object Day3 {
     println("Actual: " + solve(numbers))
   }
 
-  def findMaxBetween(s: String,
-                     start: Int,
-                     end: Int): (Int, Char) = {
+  private def findMaxBetween(s: String,
+                             start: Int,
+                             end: Int): (Int, Char) = {
     @tailrec
     def recurse(idx: Int, bestIdx: Int, bestValue: Char): (Int, Char) =
       if (idx == end) (bestIdx, bestValue) else {
@@ -57,6 +58,7 @@ object Day3 {
           recurse(idx + 1, bestIdx, bestValue)
         }
       }
+
     recurse(start, -1, '0')
   }
 }

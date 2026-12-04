@@ -3,22 +3,21 @@ package uk.co.danielrendall.adventofcode.y2023
 import scala.collection.mutable
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-import uk.co.danielrendall.adventofcode.y2023.Day7.Hand.{FIVE_OF_A_KIND, FOUR_OF_A_KIND, FULL_HOUSE, HIGH_CARD, ONE_PAIR, THREE_OF_A_KIND, TWO_PAIRS}
 
 object Day7 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """32T3K 765
       |T55J5 684
       |KK677 28
       |KTJJT 220
       |QQQJA 483""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day7.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day7.txt").lines
 
   @main def d7p1(): Unit = {
     def solve(list: LazyList[String]) = {
-      parse(list).sorted(using Hand.orderingPart1).zipWithIndex.map { case (card, idx) => card.score * (idx + 1)}.sum
+      parse(list).sorted(using Hand.orderingPart1).zipWithIndex.map { case (card, idx) => card.score * (idx + 1) }.sum
     }
 
     println("Test: " + solve(testData))
@@ -28,7 +27,7 @@ object Day7 {
   @main def d7p2(): Unit = {
 
     def solve(list: LazyList[String]) = {
-      parse(list).sorted(using Hand.orderingPart2).zipWithIndex.map { case (card, idx) => card.score * (idx + 1)}.sum
+      parse(list).sorted(using Hand.orderingPart2).zipWithIndex.map { case (card, idx) => card.score * (idx + 1) }.sum
     }
 
     println("Test: " + solve(testData))
@@ -42,7 +41,7 @@ object Day7 {
     }
   }.toList
 
-  case class Hand(cards: String, score: Int) {
+  private case class Hand(cards: String, score: Int) {
 
     lazy val part1ScoredCards: Seq[Int] = cards.map {
       case 'A' => 0
@@ -77,17 +76,18 @@ object Day7 {
     }
 
     lazy val part1HandType: Int = {
+      import Hand.*
       val cardsAndCounts = getCardsAndCounts
       cardsAndCounts.size match {
         case 1 => FIVE_OF_A_KIND
         case 2 =>
-          if (cardsAndCounts.exists { case (c, i) => i == 4}) {
+          if (cardsAndCounts.exists { case (c, i) => i == 4 }) {
             FOUR_OF_A_KIND
           } else {
             FULL_HOUSE
           }
         case 3 =>
-          if (cardsAndCounts.exists { case (c, i) => i == 3}) {
+          if (cardsAndCounts.exists { case (c, i) => i == 3 }) {
             THREE_OF_A_KIND
           } else {
             TWO_PAIRS
@@ -100,6 +100,7 @@ object Day7 {
     }
 
     lazy val part2HandType: Int = {
+      import Hand.*
       val cardsAndCounts = getCardsAndCounts
       cardsAndCounts.size match {
         case 1 =>
@@ -107,7 +108,7 @@ object Day7 {
         case 2 =>
           cardsAndCounts.getOrElse('J', 0) match {
             case 0 =>
-              if (cardsAndCounts.exists { case (c, i) => i == 4}) {
+              if (cardsAndCounts.exists { case (c, i) => i == 4 }) {
                 FOUR_OF_A_KIND
               } else {
                 FULL_HOUSE
@@ -118,7 +119,7 @@ object Day7 {
         case 3 =>
           cardsAndCounts.getOrElse('J', 0) match {
             case 0 =>
-              if (cardsAndCounts.exists { case (c, i) => i == 3}) {
+              if (cardsAndCounts.exists { case (c, i) => i == 3 }) {
                 THREE_OF_A_KIND
               } else {
                 TWO_PAIRS
@@ -168,7 +169,7 @@ object Day7 {
     }
   }
 
-  object Hand {
+  private object Hand {
 
     val FIVE_OF_A_KIND = 0
     val FOUR_OF_A_KIND = 1

@@ -1,13 +1,11 @@
 package uk.co.danielrendall.adventofcode.y2021
 
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day18 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """[[[0,[5,8]],[[1,7],[9,6]]],[[4,[1,2]],[[1,4],2]]]
       |[[[5,[2,8]],4],[5,[[9,9],0]]]
       |[6,[[[6,2],[5,6]],[[7,6],[4,7]]]]
@@ -19,7 +17,7 @@ object Day18 {
       |[[2,[[7,7],7]],[[5,8],[[9,3],[0,2]]]]
       |[[[[5,2],5],[8,[3,7]]],[[5,[7,5]],[4,4]]]""".stripMargin.splitAndTrimToList
 
-  val explodeTestData: Seq[(String, String)] =
+  private val explodeTestData: Seq[(String, String)] =
     Seq(
       ("[[[[[9,8],1],2],3],4]", "[[[[0,9],2],3],4]"),
       ("[7,[6,[5,[4,[3,2]]]]]", "[7,[6,[5,[7,0]]]]"),
@@ -28,11 +26,11 @@ object Day18 {
       ("[[3,[2,[8,0]]],[9,[5,[4,[3,2]]]]]", "[[3,[2,[8,0]]],[9,[5,[7,0]]]]")
     )
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day18.txt").lines.filterNot(_.isEmpty)
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day18.txt").lines.filterNot(_.isEmpty)
 
   @main def d18p1() =
     def solve(seq: Seq[String]): Unit =
-      val result: ImmutableBranch = seq.map(ImmutableTree.apply).reduceLeft { case (b1, b2) => add(b1, b2)}
+      val result: ImmutableBranch = seq.map(ImmutableTree.apply).reduceLeft { case (b1, b2) => add(b1, b2) }
       println(result)
       println(result.magnitude)
 
@@ -58,10 +56,10 @@ object Day18 {
     solve(data)
 
 
-  def add(left: ImmutableBranch, right: ImmutableBranch): ImmutableBranch =
+  private def add(left: ImmutableBranch, right: ImmutableBranch): ImmutableBranch =
     reduce(ImmutableBranch(left, right))
 
-  def reduce(tree: ImmutableBranch): ImmutableBranch =
+  private def reduce(tree: ImmutableBranch): ImmutableBranch =
     val mutable = tree.toMutable
 
     val list = LazyList.unfold(mutable) { current =>
@@ -74,40 +72,40 @@ object Day18 {
               Some((split, split))
             case None =>
               None
-        }
+          }
       }
     }
     list.lastOption.map(_.toImmutable).getOrElse(tree)
 
 
-  def explode(mutable: MutableBranch): Option[MutableBranch] = {
+  private def explode(mutable: MutableBranch): Option[MutableBranch] = {
     mutable.firstExplodableOpt.map { explodable =>
-        // We're assured this will always work...
-        val leftValue = explodable.left.getValue
-        val rightValue = explodable.right.getValue
+      // We're assured this will always work...
+      val leftValue = explodable.left.getValue
+      val rightValue = explodable.right.getValue
 
-        val leafToLeft = explodable.firstLeafToLeftOpt
-        val leafToRight = explodable.firstLeafToRightOpt
+      val leafToLeft = explodable.firstLeafToLeftOpt
+      val leafToRight = explodable.firstLeafToRightOpt
 
-        leafToLeft.foreach { leaf =>
-          leaf.value = leaf.value + leftValue
+      leafToLeft.foreach { leaf =>
+        leaf.value = leaf.value + leftValue
+      }
+
+      leafToRight.foreach { leaf =>
+        leaf.value = leaf.value + rightValue
+      }
+
+      explodable.parentOpt.foreach { parentDetails =>
+        parentDetails.side match {
+          case LeftSide => parentDetails.mutableBranch.left = new MutableLeaf(0, explodable.depth, parentDetails)
+          case RightSide => parentDetails.mutableBranch.right = new MutableLeaf(0, explodable.depth, parentDetails)
         }
-
-        leafToRight.foreach { leaf =>
-          leaf.value = leaf.value + rightValue
-        }
-
-        explodable.parentOpt.foreach { parentDetails =>
-          parentDetails.side match {
-            case LeftSide => parentDetails.mutableBranch.left = new MutableLeaf(0, explodable.depth, parentDetails)
-            case RightSide => parentDetails.mutableBranch.right = new MutableLeaf(0, explodable.depth, parentDetails)
-          }
-        }
-        mutable
+      }
+      mutable
     }
   }
 
-  def split(mutable: MutableBranch): Option[MutableBranch] = {
+  private def split(mutable: MutableBranch): Option[MutableBranch] = {
     mutable.firstSplittableOpt.map { splittable =>
       val (l, r) = splittable.value match {
         case n if (n % 2 == 0) => (n / 2, n / 2)
@@ -126,7 +124,7 @@ object Day18 {
   }
 
   // The thing into which we build the initial tree
-  sealed trait ImmutableTree {
+  private sealed trait ImmutableTree {
 
     def toMutable(depth: Int, parentOpt: Option[ParentDetails]): MutableTree
 
@@ -134,7 +132,7 @@ object Day18 {
 
   }
 
-  object ImmutableTree {
+  private object ImmutableTree {
 
     def apply(string: String): ImmutableBranch = apply(ListWrapper(string.to(LazyList))).asInstanceOf[ImmutableBranch]
 
@@ -155,7 +153,7 @@ object Day18 {
 
   }
 
-  case class ImmutableLeaf(value: Int) extends ImmutableTree {
+  private case class ImmutableLeaf(value: Int) extends ImmutableTree {
     override def toString: String = value.toString
 
     override def toMutable(depth: Int, parentOpt: Option[ParentDetails]): MutableTree =
@@ -164,7 +162,7 @@ object Day18 {
     override def magnitude: Int = value
   }
 
-  case class ImmutableBranch(left: ImmutableTree, right: ImmutableTree) extends ImmutableTree {
+  private case class ImmutableBranch(left: ImmutableTree, right: ImmutableTree) extends ImmutableTree {
     override def toString: String = s"[$left,$right]"
 
     def toMutable: MutableBranch = toMutable(0, None).asInstanceOf[MutableBranch]
@@ -182,24 +180,30 @@ object Day18 {
   }
 
   // Nasty mutability!
-  sealed trait Side
-  case object LeftSide extends Side {
+  private sealed trait Side
+
+  private case object LeftSide extends Side {
     override def toString: String = "L"
   }
-  case object RightSide extends Side {
+
+  private case object RightSide extends Side {
     override def toString: String = "R"
   }
 
-  sealed trait TraversalState {
+  private sealed trait TraversalState {
     def currentNode: MutableTree
   }
-  case class Down(currentNode: MutableTree) extends TraversalState
-  case class UpFromRight(currentNode: MutableBranch) extends TraversalState
-  case class UpFromLeft(currentNode: MutableBranch) extends TraversalState
+
+  private case class Down(currentNode: MutableTree) extends TraversalState
+
+  private case class UpFromRight(currentNode: MutableBranch) extends TraversalState
+
+  private case class UpFromLeft(currentNode: MutableBranch) extends TraversalState
 
 
-  sealed trait MutableTree {
+  private sealed trait MutableTree {
     def depth: Int
+
     def parentOpt: Option[ParentDetails]
 
     def getValue: Int = throw new UnsupportedOperationException("Can't get value")
@@ -214,11 +218,11 @@ object Day18 {
 
     def treeNodesToLeft: LazyList[MutableTree] =
       val startBranchOpt: Option[MutableBranch] = this match {
-        case ml:MutableLeaf =>
+        case ml: MutableLeaf =>
           // If we're a leaf, we need to find the first branch on the path to the root where we're coming up from the right hand side
           ml.parentDetailsPathToRoot.find(_.side == RightSide).map(_.mutableBranch)
 
-        case mb:MutableBranch => Some(mb)
+        case mb: MutableBranch => Some(mb)
       }
       startBranchOpt.map { startBranch =>
         // We pretend we've hit this start node from the right...
@@ -228,9 +232,9 @@ object Day18 {
               case ml: MutableLeaf =>
                 val nextBranch = ml.parent.mutableBranch
                 ml.parent.side match {
-                case LeftSide => (nextBranch, UpFromLeft(nextBranch))
-                case RightSide => (nextBranch, UpFromRight(nextBranch))
-              }
+                  case LeftSide => (nextBranch, UpFromLeft(nextBranch))
+                  case RightSide => (nextBranch, UpFromRight(nextBranch))
+                }
               case mb: MutableBranch =>
                 (mb.right, Down(mb.right))
             })
@@ -249,14 +253,13 @@ object Day18 {
       }.getOrElse(LazyList.empty)
 
 
-
     def treeNodesToRight: LazyList[MutableTree] =
       val startBranchOpt: Option[MutableBranch] = this match {
-        case ml:MutableLeaf =>
+        case ml: MutableLeaf =>
           // If we're a leaf, we need to find the first branch on the path to the root where we're coming up from the left hand side
           ml.parentDetailsPathToRoot.find(_.side == LeftSide).map(_.mutableBranch)
 
-        case mb:MutableBranch => Some(mb)
+        case mb: MutableBranch => Some(mb)
       }
       startBranchOpt.map { startBranch =>
         // We pretend we've hit this start node from the left...
@@ -291,9 +294,9 @@ object Day18 {
 
   }
 
-  class MutableLeaf(var value: Int,
-                    var depth: Int,
-                    var parent: ParentDetails) extends MutableTree {
+  private class MutableLeaf(var value: Int,
+                            var depth: Int,
+                            var parent: ParentDetails) extends MutableTree {
     override def parentOpt: Option[ParentDetails] = Some(parent)
 
     override def toString: String = s"${parent.side}$depth:$value"
@@ -309,10 +312,10 @@ object Day18 {
     override def getValue: Int = value
   }
 
-  class MutableBranch(var left: MutableTree,
-                      var right: MutableTree,
-                      var depth: Int,
-                      var parentOpt: Option[ParentDetails]) extends MutableTree {
+  private class MutableBranch(var left: MutableTree,
+                              var right: MutableTree,
+                              var depth: Int,
+                              var parentOpt: Option[ParentDetails]) extends MutableTree {
     override def toString: String = s"[${parentOpt.map(_.side.toString).getOrElse("")}$depth:$left,$right]"
 
     def toImmutable: ImmutableBranch = ImmutableBranch(left.toImmutable, right.toImmutable)
@@ -341,12 +344,11 @@ object Day18 {
   }
 
   // A MutableTree's parent, and which of the two branches it is for that parent
-  case class ParentDetails(mutableBranch: MutableBranch, side: Side)
-
+  private case class ParentDetails(mutableBranch: MutableBranch, side: Side)
 
 
   // Mutable
-  class ListWrapper(initial: LazyList[Char]) {
+  private class ListWrapper(initial: LazyList[Char]) {
     var current: LazyList[Char] = initial
 
     def read: Char =
@@ -358,7 +360,7 @@ object Day18 {
       }
   }
 
-  object ListWrapper {
+  private object ListWrapper {
     def apply(initial: LazyList[Char]) = new ListWrapper(initial)
   }
 

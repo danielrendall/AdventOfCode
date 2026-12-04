@@ -1,27 +1,29 @@
 package uk.co.danielrendall.adventofcode.y2024
 
+import scala.annotation.tailrec
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day17 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """Register A: 729
       |Register B: 0
       |Register C: 0
       |
       |Program: 0,1,5,4,3,0""".stripMargin.splitAndTrimToList
 
-  val testData1: LazyList[String] =
+  private val testData1: LazyList[String] =
     s"""Register A: ${(66 << 24) + (33 << 16) + (16 << 8) + 136}
-      |Register B: 0
-      |Register C: 0
-      |
-      |Program: 2,4,1,2,7,5,4,5,0,3,1,7,5,5,3,0""".stripMargin.splitAndTrimToList
+       |Register B: 0
+       |Register C: 0
+       |
+       |Program: 2,4,1,2,7,5,4,5,0,3,1,7,5,5,3,0""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day17.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day17.txt").lines
 
-  def findTarget(computer: Computer, targets: List[Int], numberToMatch: Int, startingValue: BigInt): BigInt =
+  @tailrec
+  private def findTarget(computer: Computer, targets: List[Int], numberToMatch: Int, startingValue: BigInt): BigInt =
     if (numberToMatch <= targets.size) {
       val shiftedStart = startingValue << 3
       (0 until 8).find(i =>
@@ -36,7 +38,7 @@ object Day17 {
     } else startingValue
 
 
-  def runComputer(computer: Computer, initialState: State): List[Int] =
+  private def runComputer(computer: Computer, initialState: State): List[Int] =
     LazyList.unfold(initialState)(s => computer.run(s)).toList.flatten.map(_.toInt)
 
   @main def d17p1(): Unit = {
@@ -63,15 +65,15 @@ object Day17 {
     println("Actual: " + solve(numbers))
   }
 
-  case class State(a: BigInt, b: BigInt, c: BigInt, ip: Int)
+  private case class State(a: BigInt, b: BigInt, c: BigInt, ip: Int)
 
-  object State {
+  private object State {
 
     val empty: State = State(0, 0, 0, 0)
 
   }
 
-  case class Computer(program: Array[Int]) {
+  private case class Computer(program: Array[Int]) {
 
     def run(state: State): Option[(Option[BigInt], State)] = {
 
@@ -118,7 +120,7 @@ object Day17 {
     }
   }
 
-  def build(list: Seq[String]): (Computer, State) = {
+  private def build(list: Seq[String]): (Computer, State) = {
     assert(list.length == 5)
 
     val ra = BigInt(list(0).substring(12))

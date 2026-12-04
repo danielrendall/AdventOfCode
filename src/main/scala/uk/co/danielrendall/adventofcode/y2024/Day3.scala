@@ -5,14 +5,13 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day3 {
 
-  val testData1: LazyList[String] =
+  private val testData1: LazyList[String] =
     """xmul(2,4)%&mul[3,7]!@^do_not_mul(5,5)+mul(32,64]then(mul(11,8)mul(8,5))""".stripMargin.splitAndTrimToList
 
-  val testData2: LazyList[String] =
+  private val testData2: LazyList[String] =
     """xmul(2,4)&mul[3,7]!^don't()_mul(5,5)+mul(32,64](mul(11,8)undo()?mul(8,5))""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day3.txt").lines
-
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day3.txt").lines
 
 
   private val mulRegex = "mul\\(([0-9]+),([0-9]+)\\)".r

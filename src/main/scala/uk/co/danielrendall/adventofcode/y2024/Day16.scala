@@ -7,14 +7,14 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day16 {
 
-  val testData0: LazyList[String] =
+  private val testData0: LazyList[String] =
     """######
       |#S..##
       |#.#.##
       |#...E#
       |######""".stripMargin.splitAndTrimToList
 
-  val testData1: LazyList[String] =
+  private val testData1: LazyList[String] =
     """###############
       |#.......#....E#
       |#.#.###.#.###.#
@@ -31,7 +31,7 @@ object Day16 {
       |#S..#.....#...#
       |###############""".stripMargin.splitAndTrimToList
 
-  val testData2: LazyList[String] =
+  private val testData2: LazyList[String] =
     """#################
       |#...#...#...#..E#
       |#.#.#.#.#.#.#.#.#
@@ -50,9 +50,9 @@ object Day16 {
       |#S#.............#
       |#################""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day16.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day16.txt").lines
 
-  def findBestPaths(maze: Array2D[Char]): (Map[LocDir, Int], Map[LocDir, Set[List[LocDirScore]]]) = {
+  private def findBestPaths(maze: Array2D[Char]): (Map[LocDir, Int], Map[LocDir, Set[List[LocDirScore]]]) = {
 
     def search(pathsToExplore: Vector[List[LocDirScore]],
                bestScoreForLocDir: Map[LocDir, Int],
@@ -117,6 +117,7 @@ object Day16 {
         (bestScoreForLocDir, bestPathsToLocDir)
       }
     }
+
     val start = maze.findLocs(_ == 'S').head
 
     val initialState = LocDir(start, LinearDirection.Right)
@@ -142,7 +143,7 @@ object Day16 {
       val maze = ArrayUtils.buildBorderedArray(list, identity, ' ')
       val end = maze.findLocs(_ == 'E').head
       val paths: Iterable[List[LocDirScore]] = findBestPaths(maze)._2.filter { case (ld, s) => ld.loc == end }.values.flatten
-      val minScore =paths.map(_.head.score).min
+      val minScore = paths.map(_.head.score).min
       val goodPaths = paths.filter(_.head.score == minScore)
 
       goodPaths.foreach(_.foreach(lds => maze.set(lds.locDir.loc, 'O')))
@@ -154,8 +155,8 @@ object Day16 {
     println("Actual: " + solve(numbers))
   }
 
-  case class LocDirScore(locDir: LocDir,
-                         score: Int) {
+  private case class LocDirScore(locDir: LocDir,
+                                 score: Int) {
 
     def nextPossibles: Seq[LocDirScore] = Seq(
       LocDirScore(locDir.next, score + 1),
@@ -164,5 +165,5 @@ object Day16 {
     )
 
   }
-  
+
 }

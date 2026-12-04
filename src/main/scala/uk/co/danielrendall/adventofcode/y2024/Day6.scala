@@ -8,7 +8,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day6 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """....#.....
       |.........#
       |..........
@@ -20,9 +20,9 @@ object Day6 {
       |#.........
       |......#...""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day6.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day6.txt").lines
 
-  def traverse(current: LocDir, grid: Array2D[Char], visited: List[LocDir], visitSet: Set[LocDir]): List[LocDir] =
+  private def traverse(current: LocDir, grid: Array2D[Char], visited: List[LocDir], visitSet: Set[LocDir]): List[LocDir] =
     val next = current.next
     if (visitSet.contains(next)) {
       throw LoopException
@@ -67,16 +67,17 @@ object Day6 {
         ret
       }
       positions.size
+
     println("Test: " + solve(testData))
     println("Actual: " + solve(numbers))
   }
 
-  case class LocDir(loc: Loc, dir: LinearDirection) {
+  private case class LocDir(loc: Loc, dir: LinearDirection) {
     def next: LocDir = LocDir(loc(dir.move), dir)
 
     def rotated: LocDir = LocDir(loc, dir.right)
   }
 
-  case object LoopException extends Exception
+  private case object LoopException extends Exception
 }
 

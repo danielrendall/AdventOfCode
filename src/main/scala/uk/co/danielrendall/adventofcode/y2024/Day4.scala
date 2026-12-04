@@ -8,7 +8,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day4 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """MMMSXXMASM
       |MSAMXMSMSA
       |AMXSXMAAMM
@@ -20,13 +20,13 @@ object Day4 {
       |MAMMMXMMMM
       |MXMXAXMASX""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day4.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day4.txt").lines
 
   @tailrec
-  def has(array: Array2D[Char],
-          loc: Loc,
-          word: List[Char],
-          dir: CompassDirection): Boolean = {
+  private def has(array: Array2D[Char],
+                  loc: Loc,
+                  word: List[Char],
+                  dir: CompassDirection): Boolean = {
     word match
       case head :: tail =>
         if (array.contains(loc) && loc.get(array) == head) {
@@ -58,12 +58,12 @@ object Day4 {
 
     def solve(list: LazyList[String]) =
       val array: Array2D[Char] = buildBorderedArray(list, identity, ' ')
-        array.locs.map { loc =>
-          // MAS
-          val directionsOfMa: Seq[CompassDirection] =
-            CompassDirection.diagonal.filter(d => has(array, loc, am, d) && has(array, loc, as, d.opposite))
-          CompassDirection.diagonal.count(d => directionsOfMa.contains(d) && directionsOfMa.contains(d.right))
-        }.sum
+      array.locs.map { loc =>
+        // MAS
+        val directionsOfMa: Seq[CompassDirection] =
+          CompassDirection.diagonal.filter(d => has(array, loc, am, d) && has(array, loc, as, d.opposite))
+        CompassDirection.diagonal.count(d => directionsOfMa.contains(d) && directionsOfMa.contains(d.right))
+      }.sum
 
 
     println("Test: " + solve(testData))

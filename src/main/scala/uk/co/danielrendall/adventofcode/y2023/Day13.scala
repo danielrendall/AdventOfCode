@@ -7,7 +7,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day13 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """#.##..##.
       |..#.##.#.
       |##......#
@@ -24,7 +24,7 @@ object Day13 {
       |..##..###
       |#....#..#""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day13.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day13.txt").lines
 
   @main def d13p1(): Unit = {
     // Not 39240

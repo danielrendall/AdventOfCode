@@ -3,12 +3,10 @@ package uk.co.danielrendall.adventofcode.y2023
 import scala.annotation.tailrec
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-import uk.co.danielrendall.adventofcode.y2023.Day12.CharString.{DotString, HashString, QuestionString}
-import uk.co.danielrendall.adventofcode.y2023.Day12.TemplateRegion.{Certain, Forbidden, Uncertain}
 
 object Day12 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """???.### 1,1,3
       |.??..??...?##. 1,1,3
       |?#?#?#?#?#?#?#? 1,3,1,6
@@ -16,7 +14,7 @@ object Day12 {
       |????.######..#####. 1,6,5
       |?###???????? 3,2,1""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day12.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day12.txt").lines
 
   @main def d12p1(): Unit = {
 
@@ -50,7 +48,7 @@ object Day12 {
     (bits(0), bits(1).split(',').map(_.toInt).toList)
   }
 
-  def solvePart1(template: String, groups: List[Int]): Long = {
+  private def solvePart1(template: String, groups: List[Int]): Long = {
     val unknownIndexes = template.zipWithIndex.filter(_._1 == '?').map(_._2)
     val indexMap = unknownIndexes.zipWithIndex.map { case (stringIndex, indexOfIndex) => indexOfIndex -> stringIndex }.toMap
     val unknownHashCount = groups.sum - template.count(_ == '#')
@@ -76,7 +74,7 @@ object Day12 {
     }
   }
 
-  def check(initialString: String, allGroups: List[Int]): Boolean = {
+  private def check(initialString: String, allGroups: List[Int]): Boolean = {
 
     @tailrec
     def recurse(string: String, groups: List[Int]): Boolean = {
@@ -104,7 +102,7 @@ object Day12 {
 
   }
 
-  def solvePart2(template: String, groups: List[Int]): Long = {
+  private def solvePart2(template: String, groups: List[Int]): Long = {
     val indexed: List[IndexedGroup] = groupsToIndexed(groups)
     val regions: List[TemplateRegion] = (toCharStrings andThen toRegions)(template)
     solveForGroupsAndRegions(indexed, regions)
@@ -135,8 +133,8 @@ object Day12 {
     def process(remaining: List[(Char, Int)],
                 hashesSoFar: Int,
                 nonDotSoFar: Int,
-                accum: List[CharString]): List[CharString] =
-
+                accum: List[CharString]): List[CharString] = {
+      import CharString.*
       remaining match {
         case head :: rest =>
           val continuation = rest.takeWhile(_._1 == head._1)
@@ -154,12 +152,16 @@ object Day12 {
         case _ =>
           accum.reverse
       }
+    }
 
     process(template.toList.zipWithIndex, 0, 0, List.empty)
   }
 
   private def toRegions(charStrings: List[CharString]): List[TemplateRegion] = {
+    import CharString.*
+    import TemplateRegion.*
 
+    @tailrec
     def process(remaining: List[CharString],
                 lastOpt: Option[CharString],
                 accum: List[TemplateRegion]): List[TemplateRegion] = {
@@ -206,6 +208,7 @@ object Day12 {
 
   private def solveForGroupsAndRegions(allGroups: List[IndexedGroup],
                                        allRegions: List[TemplateRegion]): Long = {
+    import TemplateRegion.*
 
     @tailrec
     def process(groups: List[IndexedGroup],
@@ -253,10 +256,10 @@ object Day12 {
    * @param hashesBefore The number of hashes that must appear somehow before this group
    * @param hashesAfter  The number of hashes that must appear somehow after this group
    */
-  case class IndexedGroup(index: Int,
-                          groupLength: Int,
-                          hashesBefore: Int,
-                          hashesAfter: Int)
+  private[y2023] case class IndexedGroup(index: Int,
+                                         groupLength: Int,
+                                         hashesBefore: Int,
+                                         hashesAfter: Int)
 
   /**
    * A span having particular characteristics
@@ -268,12 +271,12 @@ object Day12 {
    * @param minimumHashesAfter  The minimum number of hashes that can possibly appear after this
    * @param maximumHashesAfter  The maximum number of hashes that could appear after this
    */
-  case class Span(startIndex: Int,
-                  endIndex: Int,
-                  minimumHashesBefore: Int,
-                  maximumHashesBefore: Int,
-                  minimumHashesAfter: Int,
-                  maximumHashesAfter: Int) {
+  private[y2023] case class Span(startIndex: Int,
+                                 endIndex: Int,
+                                 minimumHashesBefore: Int,
+                                 maximumHashesBefore: Int,
+                                 minimumHashesAfter: Int,
+                                 maximumHashesAfter: Int) {
     def length: Int = endIndex - startIndex
 
     def +(other: Span) = {
@@ -282,11 +285,13 @@ object Day12 {
     }
   }
 
-  sealed trait TemplateRegion {
+  private[y2023] sealed trait TemplateRegion {
     def span: Span
   }
 
-  object TemplateRegion {
+  private[y2023] object TemplateRegion {
+
+    import CharString.*
 
     /**
      * A region of the template which can't contain any hashes
@@ -334,9 +339,9 @@ object Day12 {
         strings.headOption match {
           case Some(head) =>
             head match
-              case h:HashString =>
+              case h: HashString =>
                 getMatchingOptions(h, strings.tail, true, groups)
-              case q:QuestionString =>
+              case q: QuestionString =>
                 getMatchingOptions(q, strings.tail, true, groups)
               case _ =>
                 throw new IllegalStateException("Head should have been a hash or a question string")
@@ -361,11 +366,11 @@ object Day12 {
     }
   }
 
-  sealed trait CharString {
+  private[y2023] sealed trait CharString {
     def span: Span
   }
 
-  object CharString {
+  private[y2023] object CharString {
     case class DotString(span: Span) extends CharString
 
     case class HashString(span: Span) extends CharString
@@ -373,6 +378,6 @@ object Day12 {
     case class QuestionString(span: Span) extends CharString
   }
 
-  case class PossibleUncertainMatch(remainingGroups: List[IndexedGroup])
+  private case class PossibleUncertainMatch(remainingGroups: List[IndexedGroup])
 }
 

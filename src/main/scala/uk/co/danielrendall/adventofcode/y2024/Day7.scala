@@ -6,7 +6,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day7 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """190: 10 19
       |3267: 81 40 27
       |83: 17 5
@@ -17,7 +17,7 @@ object Day7 {
       |21037: 9 7 18 13
       |292: 11 6 16 20""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day7.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day7.txt").lines
 
   @tailrec
   private def solvable(toTry: LazyList[Equation], operations: List[CombineOp]): Boolean =
@@ -58,7 +58,7 @@ object Day7 {
     println("Actual: " + solve(numbers))
   }
 
-  case class Equation(target: Long, accum: Long, remaining: List[Long]) {
+  private case class Equation(target: Long, accum: Long, remaining: List[Long]) {
 
     def initial: LazyList[Equation] = remaining match
       case head :: rest => LazyList(Equation(target, head, rest))
@@ -86,7 +86,7 @@ object Day7 {
   private val multiplication: CombineOp = (l1: Long, l2: Long) => l1 * l2
   private val concatenation: CombineOp = (l1: Long, l2: Long) => (l1.toString + l2.toString).toLong
 
-  object Equation {
+  private object Equation {
 
     def apply(line: String): Equation = {
       val bits = line.split(':')

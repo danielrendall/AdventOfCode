@@ -7,14 +7,14 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day8 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """LLR
       |
       |AAA = (BBB, BBB)
       |BBB = (AAA, ZZZ)
       |ZZZ = (ZZZ, ZZZ)""".stripMargin.splitAndTrimToList
 
-  val testData2: LazyList[String] =
+  private val testData2: LazyList[String] =
     """LR
       |
       |11A = (11B, XXX)
@@ -26,7 +26,7 @@ object Day8 {
       |22Z = (22B, 22B)
       |XXX = (XXX, XXX)""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day8.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day8.txt").lines
 
   @main def d8p1(): Unit = {
     def solve(list: LazyList[String]): Int = {
@@ -44,14 +44,14 @@ object Day8 {
     def solve(list: LazyList[String]) = {
       val data = parse(list)
       val result = data.transitions.keys.filter(_.endsWith("A")).toList.sorted.map(start => countSteps(data, start, _.endsWith("Z")))
-      result.map(r => PrimeFactorSet((r))).reduce { case (pf1, pf2) => pf1.lcm(pf2)}.asBigInt
+      result.map(r => PrimeFactorSet((r))).reduce { case (pf1, pf2) => pf1.lcm(pf2) }.asBigInt
     }
 
     println("Test: " + solve(testData2))
     println("Actual: " + solve(numbers))
   }
 
-  def parse(lines: Seq[String]): Data = {
+  private def parse(lines: Seq[String]): Data = {
     val list = lines.head
     val transitions = lines.drop(2).map { line =>
       val start = line.substring(0, 3)
@@ -62,7 +62,7 @@ object Day8 {
     Data(list, transitions)
   }
 
-  def countSteps(data: Data, startNode: String, endTest: String => Boolean): Int = {
+  private def countSteps(data: Data, startNode: String, endTest: String => Boolean): Int = {
 
     @tailrec
     def step(remaining: List[Char], node: String, index: Int, looped: Int): Int =
@@ -87,6 +87,6 @@ object Day8 {
     step(data.list.toList, startNode, 0, 0)
   }
 
-  case class Data(list: String, transitions: Map[String, (String, String)])
+  private case class Data(list: String, transitions: Map[String, (String, String)])
 }
 

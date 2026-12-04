@@ -7,7 +7,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day4 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """..@@.@@@@.
       |@@@.@.@.@@
       |@@@@@.@.@@
@@ -19,7 +19,7 @@ object Day4 {
       |.@@@@@@@@.
       |@.@.@@@.@.""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2025/day4.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2025/day4.txt").lines
 
   @main def d4p1(): Unit = {
     def solve(list: LazyList[String]) = {

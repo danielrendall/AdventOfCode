@@ -1,14 +1,12 @@
 package uk.co.danielrendall.adventofcode.y2021
 
 import scala.annotation.tailrec
-import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
-import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day10 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """[({(<(())[]>[[{[]{<()<>>
       |[(()[<>])]({[<{<<[]>>(
       |{([(<{}[<>[]}>{[]{[(<()>
@@ -20,7 +18,7 @@ object Day10 {
       |<{([([[(<>()){}]>(<<{{
       |<{([{{}}[<[[[<>{}]]]>[]]""".stripMargin.splitAndTrimToList
 
-  val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day10.txt").lines.filterNot(_.isEmpty)
+  private val data: LazyList[String] = this.getClass.getResourceAsStream("/2021/day10.txt").lines.filterNot(_.isEmpty)
 
   @main def d10p1(): Unit =
     def solve(seq: LazyList[String]): Unit =
@@ -29,6 +27,7 @@ object Day10 {
       }.map(_.score1).sum
 
       println(score)
+
     solve(testData)
     solve(data)
 
@@ -37,19 +36,19 @@ object Day10 {
       val completions = seq.map(parseLine).collect {
         case Right(completion) if completion.nonEmpty => completion
       }
-      val scoresSorted = completions.map( completion =>
+      val scoresSorted = completions.map(completion =>
         completion.foldLeft(BigInt(0)) { case (score, pair) => score * 5 + pair.score2 }).sorted
 
-      val mid = scoresSorted((scoresSorted.length - 1)/2)
+      val mid = scoresSorted((scoresSorted.length - 1) / 2)
       println(mid)
 
     solve(testData)
     solve(data)
 
 
-  def parseLine(line: String): Either[CharPair, List[CharPair]] =
+  private def parseLine(line: String): Either[CharPair, List[CharPair]] =
     @tailrec
-    def check(reminingInput: List[Char], stack: List[CharPair]): Either[CharPair, List[CharPair]]  =
+    def check(reminingInput: List[Char], stack: List[CharPair]): Either[CharPair, List[CharPair]] =
       reminingInput match {
         case char :: restOfInput =>
           CharPair.openMap.get(char) match {
@@ -70,22 +69,25 @@ object Day10 {
           }
         case _ => Right(stack)
       }
+
     check(line.toCharArray.toList, List.empty)
 
 
+  private sealed abstract class CharPair(val open: Char, val close: Char, val score1: Int, val score2: Int)
 
-
-  sealed abstract class CharPair(val open: Char, val close: Char, val score1: Int, val score2: Int)
-
-  object CharPair {
+  private object CharPair {
     lazy val all: Seq[CharPair] = Seq(PAREN, SQUARE, CURLY, ANGLE)
 
     val openMap: Map[Char, CharPair] = all.map(x => x.open -> x).toMap
     val closeMap: Map[Char, CharPair] = all.map(x => x.close -> x).toMap
   }
-  case object PAREN extends CharPair('(', ')', 3, 1)
-  case object SQUARE extends CharPair('[', ']', 57,2)
-  case object CURLY extends CharPair('{', '}', 1197, 3)
-  case object ANGLE extends CharPair('<', '>', 25137, 4)
+
+  private case object PAREN extends CharPair('(', ')', 3, 1)
+
+  private case object SQUARE extends CharPair('[', ']', 57, 2)
+
+  private case object CURLY extends CharPair('{', '}', 1197, 3)
+
+  private case object ANGLE extends CharPair('<', '>', 25137, 4)
 
 }

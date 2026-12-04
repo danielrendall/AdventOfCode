@@ -5,7 +5,7 @@ import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 
 object Day16 {
 
-  val data: String = this.getClass.getResourceAsStream("/2021/day16.txt").lines.filterNot(_.isEmpty).head
+  private val data: String = this.getClass.getResourceAsStream("/2021/day16.txt").lines.filterNot(_.isEmpty).head
 
   private val hex2bin: Map[Char, String] = Map(
     '0' -> "0000",
@@ -58,7 +58,7 @@ object Day16 {
     solve(data)
 
 
-  def readPacket(implicit listWrapper: ListWrapper): Packet =
+  private def readPacket(implicit listWrapper: ListWrapper): Packet =
     val version: Read[BigInt] = listWrapper.read(3).map(_.parseBinary)
     val packetType: Read[BigInt] = listWrapper.read(3).map(_.parseBinary)
     packetType.value match {
@@ -68,8 +68,8 @@ object Day16 {
         readOperator(version, packetType)
     }
 
-  def readLiteral(version: Read[BigInt], packetType: Read[BigInt])
-                 (implicit listWrapper: ListWrapper): LiteralPacket =
+  private def readLiteral(version: Read[BigInt], packetType: Read[BigInt])
+                         (implicit listWrapper: ListWrapper): LiteralPacket =
     @tailrec
     def readValue(charsRead: Int, accum: List[String]): LiteralPacket =
       val thisOne: Read[String] = listWrapper.read(5)
@@ -83,11 +83,12 @@ object Day16 {
           // more groups to come
           readValue(charsRead + 5, thisOne.value.tail :: accum)
       }
+
     readValue(0, List.empty)
 
 
-  def readOperator(version: Read[BigInt], packetType: Read[BigInt])
-                  (implicit listWrapper: ListWrapper): OperatorPacket =
+  private def readOperator(version: Read[BigInt], packetType: Read[BigInt])
+                          (implicit listWrapper: ListWrapper): OperatorPacket =
     val lengthType: Read[String] = listWrapper.read(1)
 
     lengthType.value match {
@@ -102,12 +103,12 @@ object Day16 {
         throw new Exception("Bad length type " + lengthType.value)
     }
 
-  def readPacketsForNBits(version: Read[BigInt], packetType: Read[BigInt], lengthType: Read[String], bitLength: Read[BigInt])
-                         (implicit listWrapper: ListWrapper): OperatorPacket =
-//    println(s"Reading ${bitLength.value} bits")
+  private def readPacketsForNBits(version: Read[BigInt], packetType: Read[BigInt], lengthType: Read[String], bitLength: Read[BigInt])
+                                 (implicit listWrapper: ListWrapper): OperatorPacket =
+    //    println(s"Reading ${bitLength.value} bits")
     @tailrec
     def read(bitsToRead: BigInt, accum: List[Packet]): OperatorPacket =
-//      println(s"Got $bitsToRead of ${bitLength.value} bits to read")
+      //      println(s"Got $bitsToRead of ${bitLength.value} bits to read")
       if (bitsToRead < 0) {
         throw new Exception("Read too many bits!")
       } else if (bitsToRead == 0) {
@@ -116,14 +117,15 @@ object Day16 {
         val next = readPacket
         read(bitsToRead - next.bitLength, next :: accum)
       }
+
     read(bitLength.value, List.empty)
 
-  def readNPackets(version: Read[BigInt], packetType: Read[BigInt], lengthType: Read[String], numberOfPackets: Read[BigInt])
-                         (implicit listWrapper: ListWrapper): OperatorPacket =
-//    println(s"Reading ${numberOfPackets.value} packets")
+  private def readNPackets(version: Read[BigInt], packetType: Read[BigInt], lengthType: Read[String], numberOfPackets: Read[BigInt])
+                          (implicit listWrapper: ListWrapper): OperatorPacket =
+    //    println(s"Reading ${numberOfPackets.value} packets")
     @tailrec
     def read(packetsRemaining: BigInt, accum: List[Packet]): OperatorPacket =
-//      println(s"Got $packetsRemaining of ${numberOfPackets.value} packets to read")
+      //      println(s"Got $packetsRemaining of ${numberOfPackets.value} packets to read")
       if (packetsRemaining < 0) {
         throw new Exception("Read too many packets!")
       } else if (packetsRemaining == 0) {
@@ -132,13 +134,12 @@ object Day16 {
         val next = readPacket
         read(packetsRemaining - 1, next :: accum)
       }
+
     read(numberOfPackets.value, List.empty)
 
 
-
-
   // Mutable
-  class ListWrapper(initial: LazyList[Char]) {
+  private class ListWrapper(initial: LazyList[Char]) {
     var current: LazyList[Char] = initial
 
     def read(bits: BigInt): Read[String] =
@@ -154,34 +155,43 @@ object Day16 {
             case _ => throw new Exception("Ran out of elements trying to read " + bits)
           }
         }
+
       doRead(bits, List.empty)
   }
 
-  object ListWrapper {
+  private object ListWrapper {
     def apply(initial: LazyList[Char]) = new ListWrapper(initial)
   }
 
 
-  def hexToBinary(str: String): LazyList[Char] =
+  private def hexToBinary(str: String): LazyList[Char] =
     str.to(LazyList).flatMap(c => hex2bin(c))
 
-  sealed trait Packet {
+  private sealed trait Packet {
     def bitLength: BigInt
+
     def version: BigInt
+
     def packetType: BigInt
+
     def versionSum: BigInt
+
     def finalValue: BigInt
   }
 
-  case class LiteralPacket(bitLength: BigInt, version: BigInt, packetType: BigInt, value: BigInt) extends Packet {
+  private case class LiteralPacket(bitLength: BigInt, version: BigInt, packetType: BigInt, value: BigInt) extends Packet {
     assert(packetType == 4, "Not a literal packet")
+
     override def toString: String = s"LITERAL v$version ($value)"
+
     def versionSum: BigInt = version
+
     def finalValue: BigInt = value
   }
 
-  case class OperatorPacket(bitLength: BigInt, version: BigInt, packetType: BigInt, contents: Seq[Packet]) extends Packet {
+  private case class OperatorPacket(bitLength: BigInt, version: BigInt, packetType: BigInt, contents: Seq[Packet]) extends Packet {
     override def toString: String = s"OPERATOR v$version t$packetType {${contents.mkString(", ")}"
+
     def versionSum: BigInt = version + contents.map(_.versionSum).sum
 
     override def finalValue: BigInt = packetType.toInt match {
@@ -204,11 +214,11 @@ object Day16 {
     }
   }
 
-  case class Read[+T](bitLength: BigInt, value: T) {
+  private case class Read[+T](bitLength: BigInt, value: T) {
     def map[W](fn: T => W): Read[W] = Read(bitLength, fn(value))
   }
 
-  object Read {
+  private object Read {
     def seq[T](reads: Seq[Read[T]]): Read[Seq[T]] =
       Read(reads.map(_.bitLength).sum, reads.map(_.value))
   }

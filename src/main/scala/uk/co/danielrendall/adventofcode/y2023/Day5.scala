@@ -8,7 +8,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day5 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """seeds: 79 14 55 13
       |
       |seed-to-soil map:
@@ -43,9 +43,9 @@ object Day5 {
       |60 56 37
       |56 93 4""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day5.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day5.txt").lines
 
-  def readInput(lines: List[String]): Data = {
+  private def readInput(lines: List[String]): Data = {
     val seeds = lines.head.split(':')(1).trim.split(' ').map(_.toLong)
 
     @tailrec
@@ -71,10 +71,11 @@ object Day5 {
   }
 
   @tailrec
-  def find(startType: String, wantType: String, value: Long, data: Data): Long = {
+  private def find(startType: String, wantType: String, value: Long, data: Data): Long = {
     data.maps.get(startType) match {
       case Some(map) =>
         def mapped = map.map(value)
+
         if (map.to == wantType) {
           mapped
         } else {
@@ -87,7 +88,7 @@ object Day5 {
   }
 
   @tailrec
-  def findWithRanges(startType: String, wantType: String, currentRanges: List[Range], data: Data): List[Range] = {
+  private def findWithRanges(startType: String, wantType: String, currentRanges: List[Range], data: Data): List[Range] = {
     data.maps.get(startType) match {
       case Some(map) =>
         val newRanges = currentRanges.flatMap(r => map.mapRange(r))
@@ -124,11 +125,11 @@ object Day5 {
     println("Actual: " + solve(numbers))
   }
 
-  case class Data(seeds: Seq[Long], maps: Map[String, RangeBasedMap]) {
+  private case class Data(seeds: Seq[Long], maps: Map[String, RangeBasedMap]) {
     val seedsAsRanges: List[Range] = seeds.grouped(2).map(s => Range(s(0), s(1))).toList
   }
 
-  case class RangeBasedMap(from: String, to: String, ranges: SortedSet[MapRange]) {
+  private case class RangeBasedMap(from: String, to: String, ranges: SortedSet[MapRange]) {
     def map(value: Long): Long = {
       find(ranges, value)._1
     }
@@ -193,7 +194,7 @@ object Day5 {
 
   }
 
-  case class MapRange(target: Long, source: Long, length: Long) {
+  private case class MapRange(target: Long, source: Long, length: Long) {
     def map(value: Long): Option[Long] = {
       if (value >= source) {
         val diff = value - source
@@ -202,10 +203,10 @@ object Day5 {
     }
   }
 
-  object MapRange {
+  private object MapRange {
     implicit val ord: Ordering[MapRange] = Ordering.by[MapRange, Long](_.source)
   }
 
-  case class Range(start: Long, length: Long)
+  private case class Range(start: Long, length: Long)
 }
 

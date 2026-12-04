@@ -9,7 +9,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 object Day7 {
 
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """$ cd /
       |$ ls
       |dir a
@@ -34,7 +34,7 @@ object Day7 {
       |5626152 d.ext
       |7214296 k""".stripMargin.splitAndTrimToList
 
-  val games: LazyList[String] = this.getClass.getResourceAsStream("/2022/day7.txt").lines.filterNot(_.isEmpty)
+  private val games: LazyList[String] = this.getClass.getResourceAsStream("/2022/day7.txt").lines.filterNot(_.isEmpty)
 
   @main def d7p1(): Unit =
     def solve(list: LazyList[String]) =
@@ -53,7 +53,7 @@ object Day7 {
       val required = 30000000L
       val used = root.totalSize
       val free: Long = diskSpace - used
-      assert (free < required)
+      assert(free < required)
       val needToFind = required - free
 
       val dir = root.find(_.totalSize > needToFind).minBy(_.totalSize)
@@ -95,7 +95,7 @@ object Day7 {
     root
 
 
-  class DirNode(val name: String, val parent: DirNode) {
+  private class DirNode(val name: String, val parent: DirNode) {
 
     private val childDirs: mutable.Map[String, DirNode] = new mutable.HashMap()
     private val files: mutable.Map[String, Long] = new mutable.HashMap()
@@ -110,7 +110,7 @@ object Day7 {
 
     def addChild(name: String): Unit = {
       reset()
-      childDirs.put(name, new DirNode(name,this))
+      childDirs.put(name, new DirNode(name, this))
     }
 
     def addFile(name: String, size: Long): Unit = {

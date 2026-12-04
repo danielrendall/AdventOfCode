@@ -9,14 +9,14 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day10 {
 
-  val testData1: LazyList[String] =
+  private val testData1: LazyList[String] =
     """7-F7-
       |.FJ|7
       |SJLL7
       ||F--J
       |LJ.LJ""".stripMargin.splitAndTrimToList
 
-  val testData2: LazyList[String] =
+  private val testData2: LazyList[String] =
     """.F----7F7F7F7F-7....
       |.|F--7||||||||FJ....
       |.||.FJ||||||||L7....
@@ -28,7 +28,7 @@ object Day10 {
       |....FJL-7.||.||||...
       |....L---J.LJ.LJLJ...""".stripMargin.splitAndTrimToList
 
-  val testData3: LazyList[String] =
+  private val testData3: LazyList[String] =
     """FF7FSF7F7F7F7F7F---7
       |L|LJ||||||||||||F--J
       |FL-7LJLJ||||||LJL-77
@@ -40,9 +40,9 @@ object Day10 {
       |L.L7LFJ|||||FJL7||LJ
       |L7JLJL-JLJLJL--JLJ.L""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day10.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2023/day10.txt").lines
 
-  val directionMap: Map[Char, Map[Move, Move]] = Map(
+  private val directionMap: Map[Char, Map[Move, Move]] = Map(
     '|' -> Map(up -> up, down -> down),
     '-' -> Map(right -> right, left -> left),
     'L' -> Map(down -> right, left -> up),
@@ -83,7 +83,7 @@ object Day10 {
           val (moves, locs) = getPath(array, start, firstMove)
           // We need to turn the initial 'S' into the actual pipe section
           val lastMove = moves.last // The move that took us back to the start
-          directionMap.find { case (_, map) => map.get(lastMove).contains(firstMove)}.foreach { case (char, _) =>
+          directionMap.find { case (_, map) => map.get(lastMove).contains(firstMove) }.foreach { case (char, _) =>
             array.set(start, char)
           }
 

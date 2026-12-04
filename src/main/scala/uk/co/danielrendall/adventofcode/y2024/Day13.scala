@@ -6,7 +6,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day13 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """Button A: X+94, Y+34
       |Button B: X+22, Y+67
       |Prize: X=8400, Y=5400
@@ -23,9 +23,9 @@ object Day13 {
       |Button B: X+27, Y+71
       |Prize: X=18641, Y=10279""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day13.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day13.txt").lines
 
-  def solvePuzzle(p: Puzzle): Option[Long] = {
+  private def solvePuzzle(p: Puzzle): Option[Long] = {
     // mA + nB = C
     // m*a_x + n*b_x = c_x
     // m*a_y + n*b_y = c_y
@@ -64,7 +64,7 @@ object Day13 {
 
   @main def d13p2(): Unit = {
     def solve(list: LazyList[String]) =
-      val puzzles = list.grouped(4).map(Puzzle.apply).map(p => p.copy(cx=p.cx+10000000000000L, cy=p.cy+10000000000000L))
+      val puzzles = list.grouped(4).map(Puzzle.apply).map(p => p.copy(cx = p.cx + 10000000000000L, cy = p.cy + 10000000000000L))
       puzzles.flatMap(solvePuzzle).sum
 
 
@@ -72,9 +72,9 @@ object Day13 {
     println("Actual: " + solve(numbers))
   }
 
-  case class Puzzle(ax: Long, ay: Long, bx: Long, by: Long, cx: Long, cy: Long)
+  private case class Puzzle(ax: Long, ay: Long, bx: Long, by: Long, cx: Long, cy: Long)
 
-  object Puzzle {
+  private object Puzzle {
 
     private val buttonRegex: Regex = "^Button [AB]: X\\+([0-9]+), Y\\+([0-9]+)$".r
     private val prizeRegex: Regex = "^Prize: X=([0-9]+), Y=([0-9]+)".r

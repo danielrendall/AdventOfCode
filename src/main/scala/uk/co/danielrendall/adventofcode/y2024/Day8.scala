@@ -8,7 +8,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day8 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """............
       |........0...
       |.....0......
@@ -22,10 +22,10 @@ object Day8 {
       |............
       |............""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day8.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day8.txt").lines
 
   @tailrec
-  def buildAntennaeTypeList(list: List[(Loc, Char)], accum: Map[Char, Set[Loc]]): Map[Char, Set[Loc]] =
+  private def buildAntennaeTypeList(list: List[(Loc, Char)], accum: Map[Char, Set[Loc]]): Map[Char, Set[Loc]] =
     list match
       case head :: rest =>
         if (head._2 != '.') {
@@ -40,7 +40,7 @@ object Day8 {
       case _ =>
         accum
 
-  def getAntinodesPart1(set: Set[Loc]): Set[Loc] =
+  private def getAntinodesPart1(set: Set[Loc]): Set[Loc] =
     for {
       loc1 <- set
       loc2 <- set
@@ -51,7 +51,7 @@ object Day8 {
       loc2.right(xDisp).down(yDisp)
     }
 
-  def getAntinodesPart2(grid: Array2D[Char], set: Set[Loc]) =
+  private def getAntinodesPart2(grid: Array2D[Char], set: Set[Loc]) =
     for {
       loc1 <- set
       loc2 <- set

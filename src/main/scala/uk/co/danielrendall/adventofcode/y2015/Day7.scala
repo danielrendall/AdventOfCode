@@ -7,7 +7,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day7 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """123 -> x
       |456 -> y
       |x AND y -> d
@@ -17,7 +17,7 @@ object Day7 {
       |NOT x -> h
       |NOT y -> i""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day7.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day7.txt").lines
 
   @main def d7p1(): Unit = {
     def solve(list: LazyList[String], which: String) =
@@ -39,11 +39,11 @@ object Day7 {
     println("Actual: " + solve(numbers, "a"))
   }
 
-  val mask: Int = 0x0000ffff
-  
+  private val mask: Int = 0x0000ffff
+
   sealed trait Operand
 
-  object Operand {
+  private object Operand {
     def apply(string: String): Operand = if (string.forall(_.isDigit)) Value(string.toInt) else Ref(string)
   }
 
@@ -51,7 +51,7 @@ object Day7 {
 
   private case class Ref(r: String) extends Operand
 
-  class OperationSet(val operations: Set[Operation]) {
+  private class OperationSet(val operations: Set[Operation]) {
 
     val orderedByOut: Map[String, Operation] = operations.map(op => op.out -> op).toMap
 
@@ -86,7 +86,7 @@ object Day7 {
 
   }
 
-  sealed trait Operation {
+  private sealed trait Operation {
     def out: String
   }
 
@@ -102,7 +102,7 @@ object Day7 {
 
   private case class RShift(in: Operand, amount: Byte, out: String) extends Operation
 
-  object Operation {
+  private object Operation {
 
     val load: Regex = "^([0-9a-z]+) -> ([a-z]+)$".r
     val and: Regex = "^([0-9a-z]+) AND ([0-9a-z]+) -> ([a-z]+)$".r

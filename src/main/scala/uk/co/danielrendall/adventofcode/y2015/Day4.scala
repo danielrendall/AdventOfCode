@@ -7,14 +7,14 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day4 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """abcdef""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day4.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day4.txt").lines
 
-  val digest: MessageDigest = MessageDigest.getInstance("MD5")
+  private val digest: MessageDigest = MessageDigest.getInstance("MD5")
 
-  def md5(str: String): Array[Byte] =
+  private def md5(str: String): Array[Byte] =
     digest.reset()
     digest.digest(str.getBytes(StandardCharsets.UTF_8))
 
@@ -22,7 +22,7 @@ object Day4 {
     def solve(list: LazyList[String]) =
       LazyList.from(1).find { i =>
         val bytes = md5(list.head + i)
-        bytes(0) == 0 && bytes(1) == 0 && (bytes(2) >=0 && bytes(2) < 16)
+        bytes(0) == 0 && bytes(1) == 0 && (bytes(2) >= 0 && bytes(2) < 16)
       }.get
 
     println("Test: " + solve(testData))

@@ -9,14 +9,14 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day12 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """Sabqponm
       |abcryxxl
       |accszExk
       |acctuvwj
       |abdefghi""".stripMargin.splitAndTrimToList
 
-  val games: LazyList[String] = this.getClass.getResourceAsStream("/2022/day12.txt").lines.filterNot(_.isEmpty)
+  private val games: LazyList[String] = this.getClass.getResourceAsStream("/2022/day12.txt").lines.filterNot(_.isEmpty)
 
   @main def d12p1(): Unit =
     def solve(list: LazyList[String]) =
@@ -25,7 +25,7 @@ object Day12 {
       val start = grid.findLocs(_ == 'S').headOption.getOrElse(Loc(1, 1))
       val end = grid.findLocs(_ == 'E').head
 
-      val best =  computeShortestPath(grid, start, end)
+      val best = computeShortestPath(grid, start, end)
 
       val path = plot(grid.width, grid.height, best.reverse)
       println(path.toString(""))
@@ -55,12 +55,12 @@ object Day12 {
 
 
   /**
-   * @param grid The grid of characters
+   * @param grid      The grid of characters
    * @param bestPaths A grid of the best known paths to each point on the grid from the starting point
-   * @param start Where to start the path
-   * @param end The end point
+   * @param start     Where to start the path
+   * @param end       The end point
    */
-  def computeShortestPath(grid: Array2D[Char], start: Loc, end: Loc): List[Loc] = {
+  private def computeShortestPath(grid: Array2D[Char], start: Loc, end: Loc): List[Loc] = {
     val bestPaths: Array2D[List[Loc]] = Array2D.fill(grid.width, grid.height)(List.empty[Loc])
 
     @tailrec
@@ -98,14 +98,14 @@ object Day12 {
     bestPaths.get(end)
   }
 
-  def canVisit(current: Char, dest: Char): Boolean = {
+  private def canVisit(current: Char, dest: Char): Boolean = {
     if (dest == 'S') false
     else if (current == 'S') dest == 'a'
     else if (dest == 'E') current == 'z'
     else (dest.toInt - current.toInt) <= 1
   }
 
-  def plot(width: Int, height: Int, locs: List[Loc]): Array2D[Char] = {
+  private def plot(width: Int, height: Int, locs: List[Loc]): Array2D[Char] = {
     val grid: Array2D[Char] = Array2D.fill(width, height)('.')
 
     @tailrec

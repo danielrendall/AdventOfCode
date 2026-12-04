@@ -7,16 +7,16 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day9 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """2333133121414131402""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day9.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day9.txt").lines
 
-  def applyDiskMap(disk: Array[Int],
-                   remainingMap: List[Int],
-                   pointer: Int,
-                   fileId: Int,
-                   isFile: Boolean): Int = remainingMap match
+  private def applyDiskMap(disk: Array[Int],
+                           remainingMap: List[Int],
+                           pointer: Int,
+                           fileId: Int,
+                           isFile: Boolean): Int = remainingMap match
     case head :: rest =>
       if (isFile) {
         (0 until head).foreach(offset => disk(pointer + offset) = fileId)
@@ -30,7 +30,7 @@ object Day9 {
       pointer
 
   @tailrec
-  def compact(disk: Array[Int], emptySpacePointer: Int, fileToCopyPointer: Int): Unit =
+  private def compact(disk: Array[Int], emptySpacePointer: Int, fileToCopyPointer: Int): Unit =
     if (fileToCopyPointer < emptySpacePointer) () else {
       if (disk(emptySpacePointer) != -1) {
         compact(disk, emptySpacePointer + 1, fileToCopyPointer)
@@ -43,10 +43,11 @@ object Day9 {
       }
     }
 
-  def buildAndLinkDisk(remaining: List[Int],
-                       last: DiskPart,
-                       fileId: Int,
-                       isFile: Boolean): Unit =
+  @tailrec
+  private def buildAndLinkDisk(remaining: List[Int],
+                               last: DiskPart,
+                               fileId: Int,
+                               isFile: Boolean): Unit =
     remaining match
       case head :: rest =>
         if (isFile) {
@@ -62,8 +63,8 @@ object Day9 {
         }
       case _ => ()
 
-
-  def compact(head: DiskPart, file: File): Unit =
+  @tailrec
+  private def compact(head: DiskPart, file: File): Unit =
     val size = file.size
     // Find the previous file now, before we start moving things...
     var previousFile: DiskPart = file.previous
@@ -116,7 +117,7 @@ object Day9 {
       }
     }
 
-  def computeChecksum(head: Head): Long = {
+  private def computeChecksum(head: Head): Long = {
 
     @tailrec
     def compute(part: DiskPart, pos: Int, accum: Long): Long =
@@ -164,10 +165,12 @@ object Day9 {
     println("Actual: " + solve(numbers))
   }
 
-  sealed abstract class DiskPart {
+  private sealed abstract class DiskPart {
     var previous: DiskPart = null
     var next: DiskPart = null
+
     def getDesc: String
+
     def toDiskMap: String = {
       val sb = new StringBuilder()
       var diskPart = this
@@ -179,19 +182,19 @@ object Day9 {
     }
   }
 
-  class Head extends DiskPart {
+  private class Head extends DiskPart {
     override def getDesc = ""
 
     override def toString: String = "HEAD"
   }
 
-  class File(val id: Int, val size: Int) extends DiskPart {
+  private class File(val id: Int, val size: Int) extends DiskPart {
     override def getDesc: String = s"$id" * size
 
     override def toString: String = s"F($id, $size)"
   }
 
-  class Space(val size: Int) extends DiskPart {
+  private class Space(val size: Int) extends DiskPart {
     override def getDesc: String = "." * size
 
     override def toString: String = s"S($size)"

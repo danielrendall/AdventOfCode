@@ -6,7 +6,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day12 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """[1,2,3]
       |{"a":2,"b":4}
       |[[[3]]]
@@ -16,10 +16,10 @@ object Day12 {
       |[]
       |{}""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day12.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2015/day12.txt").lines
 
   // Horrible approach!
-  def sumNumbers(remaining: List[Char], currentNum: String, accum: Int): Int =
+  private def sumNumbers(remaining: List[Char], currentNum: String, accum: Int): Int =
     remaining match
       case head :: rest =>
         if (head.isDigit || head == '-') {
@@ -46,14 +46,14 @@ object Day12 {
           accum
         }
 
-  def computeSumPart1(value: JsValue): Int =
+  private def computeSumPart1(value: JsValue): Int =
     value match
       case JsString(value) => 0
       case JsNumber(value) => value
       case JsArray(values) => values.map(computeSumPart1).sum
       case JsObj(map) => map.values.map(computeSumPart1).sum
 
-  def computeSumPart2(value: JsValue): Int =
+  private def computeSumPart2(value: JsValue): Int =
     value match
       case JsString(value) => 0
       case JsNumber(value) => value
@@ -77,16 +77,20 @@ object Day12 {
     println("Actual: " + solve(numbers))
   }
 
-  sealed trait JsValue
-  case class JsString(value: String) extends JsValue
-  case class JsNumber(value: Int) extends JsValue
-  case class JsArray(values: Seq[JsValue]) extends JsValue
-  case class JsObj(map: Map[String, JsValue]) extends JsValue
+  private sealed trait JsValue
 
-  def parse(string: String): JsValue =
+  private case class JsString(value: String) extends JsValue
+
+  private case class JsNumber(value: Int) extends JsValue
+
+  private case class JsArray(values: Seq[JsValue]) extends JsValue
+
+  private case class JsObj(map: Map[String, JsValue]) extends JsValue
+
+  private def parse(string: String): JsValue =
     new Parser(string.toCharArray).parseJsValue
 
-  class Parser(source: Array[Char]) {
+  private class Parser(source: Array[Char]) {
 
     var pos: Int = 0
 
@@ -101,6 +105,7 @@ object Day12 {
     // There are no spaces
     private def parseJsObj: JsObj = {
       expect('{')
+
       @tailrec
       def readMap(accum: Map[String, JsValue]): JsObj = {
         peek match
@@ -116,11 +121,13 @@ object Day12 {
             skip
             readMap(accum)
       }
+
       readMap(Map.empty)
     }
 
     private def parseJsArray: JsArray = {
       expect('[')
+
       @tailrec
       def readArray(accum: List[JsValue]): JsArray = {
         peek match
@@ -133,11 +140,13 @@ object Day12 {
           case _ =>
             readArray(parseJsValue :: accum)
       }
+
       readArray(List.empty)
     }
 
     private def parseJsString: JsString = {
       expect('"')
+
       @tailrec
       def readString(accum: String): JsString = {
         peek match
@@ -148,6 +157,7 @@ object Day12 {
             skip
             readString(accum + x)
       }
+
       readString("")
     }
 

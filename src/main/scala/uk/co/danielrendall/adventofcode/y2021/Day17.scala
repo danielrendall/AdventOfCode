@@ -5,9 +5,9 @@ import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 
 object Day17 {
 
-  val testData: String = "target area: x=20..30, y=-10..-5"
+  private val testData: String = "target area: x=20..30, y=-10..-5"
 
-  val data: String = this.getClass.getResourceAsStream("/2021/day17.txt").lines.filterNot(_.isEmpty).head
+  private val data: String = this.getClass.getResourceAsStream("/2021/day17.txt").lines.filterNot(_.isEmpty).head
 
   @main def d17p1() =
     def solve(string: String): Unit =
@@ -42,7 +42,7 @@ object Day17 {
     solve(data)
 
 
-  def getAllOptions(target: Target): Seq[(Int, Int)] =
+  private def getAllOptions(target: Target): Seq[(Int, Int)] =
     // X trajectories; all initial X velocities the result in hits in the target
     val xTrajectories: Seq[XTrajectory] = (1 to target.xMax).flatMap { initialX =>
       getXTrajectory(XTrajectory(initialX)).filter(_.isInBounds(target)).toList
@@ -91,16 +91,16 @@ object Day17 {
           x <- xTrajectoryOptions
           y <- yTrajectoryOptions
         } yield (x, y)
-      ).getOrElse(Seq.empty).map { case (xTraj, yTraj) => (xTraj.initialVel, yTraj.initialVel) }
+        ).getOrElse(Seq.empty).map { case (xTraj, yTraj) => (xTraj.initialVel, yTraj.initialVel) }
     }
 
 
-  def getXTrajectory(initial: XTrajectory): LazyList[XTrajectory] =
+  private def getXTrajectory(initial: XTrajectory): LazyList[XTrajectory] =
     LazyList.unfold(initial) { current =>
       current.next.map(n => (n, n))
     }
 
-  def getYTrajectory(initial: YTrajectory, yMin: Int): LazyList[YTrajectory] =
+  private def getYTrajectory(initial: YTrajectory, yMin: Int): LazyList[YTrajectory] =
     LazyList.unfold(initial) { current =>
       val next = current.next
       if (next.pos >= yMin) {
@@ -110,28 +110,31 @@ object Day17 {
       }
     }
 
-  case class Target(xMin: Int, xMax: Int, yMin: Int, yMax: Int)
+  private case class Target(xMin: Int, xMax: Int, yMin: Int, yMax: Int)
 
-  case class XTrajectory(initialVel: Int, currentVel: Int, pos: Int, step: Int) {
+  private case class XTrajectory(initialVel: Int, currentVel: Int, pos: Int, step: Int) {
     def next: Option[XTrajectory] = if (currentVel > 0) Some(XTrajectory(initialVel, currentVel - 1, pos + currentVel, step + 1)) else None
+
     def isInBounds(target: Target): Boolean = pos >= target.xMin && pos <= target.xMax
   }
 
-  object XTrajectory {
+  private object XTrajectory {
     def apply(initialVelocity: Int): XTrajectory = XTrajectory(initialVelocity, initialVelocity, 0, 0)
   }
 
-  case class YTrajectory(initialVel: Int, currentVel: Int, pos: Int, step: Int) {
+  private case class YTrajectory(initialVel: Int, currentVel: Int, pos: Int, step: Int) {
     def next: YTrajectory = YTrajectory(initialVel, currentVel - 1, pos + currentVel, step + 1)
+
     def isInBounds(target: Target): Boolean = pos >= target.yMin && pos <= target.yMax
+
     def hasFallenOutOfBounds(target: Target): Boolean = pos < target.yMin
   }
 
-  object YTrajectory {
+  private object YTrajectory {
     def apply(initialVelocity: Int): YTrajectory = YTrajectory(initialVelocity, initialVelocity, 0, 0)
   }
 
-  object Target {
+  private object Target {
 
     private val TargetRegex = "target area: x=(?<x1>-?[0-9]+)\\.\\.(?<x2>-?[0-9]+), y=(?<y1>-?[0-9]+)\\.\\.(?<y2>-?[0-9]+)".r
 

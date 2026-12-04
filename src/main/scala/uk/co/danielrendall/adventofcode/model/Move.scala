@@ -10,6 +10,7 @@ object Move {
 
   sealed trait MoveCompanion {
     def unit: Move
+
     def apply(distance: Int): Move
   }
 
@@ -22,7 +23,7 @@ object Move {
     override def inverse: Move = downBy(distance)
   }
 
-  object Up extends MoveCompanion  {
+  object Up extends MoveCompanion {
     override val unit: Move = Up(1)
   }
 
@@ -34,7 +35,7 @@ object Move {
     override def inverse: Move = downRightBy(distance)
   }
 
-  object UpLeft extends MoveCompanion  {
+  object UpLeft extends MoveCompanion {
     override val unit: Move = UpLeft(1)
   }
 

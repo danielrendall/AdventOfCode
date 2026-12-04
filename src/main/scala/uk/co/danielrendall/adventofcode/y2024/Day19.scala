@@ -6,7 +6,7 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day19 {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """r, wr, b, g, bwu, rb, gb, br
       |
       |brwrr
@@ -18,19 +18,21 @@ object Day19 {
       |brgr
       |bbrgwb""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day19.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day19.txt").lines
 
-  def solvePart1(design: String, availableTowels: List[String]): Boolean = {
+  private def solvePart1(design: String, availableTowels: List[String]): Boolean = {
     def possible(currentTowel: String): Boolean = {
       (currentTowel.isBlank) || (availableTowels.exists { design =>
         currentTowel.startsWith(design) && possible(currentTowel.substring(design.length))
       })
     }
+
     possible(design)
   }
 
-  def solvePart2(design: String, allTowels: List[String], unusedsolutionsCache: mutable.Map[(String, String), BigInt]): BigInt = {
+  private def solvePart2(design: String, allTowels: List[String], unusedsolutionsCache: mutable.Map[(String, String), BigInt]): BigInt = {
     val solutionsCache = new mutable.HashMap[(String, String), BigInt]()
+
     def solve(target: String, towels: List[String], indexOfFrom: Int, accum: BigInt): BigInt = {
       towels match
         case towel :: remainingTowels =>
@@ -42,7 +44,7 @@ object Day19 {
               // We can place this towel at x, so now we have to fill 0...x with towels, and (x + towel.length) with towels
               val firstBit = target.substring(0, x)
               assert(x + towel.length <= target.length)
-              val lastBit = target.substring(x+towel.length, target.length)
+              val lastBit = target.substring(x + towel.length, target.length)
               // We know that this towel doesn't exist in first bit, but it might appear in lastbit
               val countForFirstBit = if (firstBit.nonEmpty) {
                 remainingTowels.headOption match {
@@ -64,7 +66,7 @@ object Day19 {
     solve(design, allTowels, -1, 0L)
   }
 
-  def getTowels(line: String): List[String] = line.split(',').map(_.trim).groupBy(_.length).toList.sortBy(_._1).reverse.flatMap { case (l, arr) => arr.toList.sorted}
+  private def getTowels(line: String): List[String] = line.split(',').map(_.trim).groupBy(_.length).toList.sortBy(_._1).reverse.flatMap { case (l, arr) => arr.toList.sorted }
 
   @main def d19p1(): Unit = {
     def solve(list: LazyList[String]) =
