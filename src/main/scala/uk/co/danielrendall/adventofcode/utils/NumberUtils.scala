@@ -69,6 +69,7 @@ object NumberUtils {
 
   case class PrimeFactorSet(counts: SortedMap[Int, Int]) {
     def asBigInt: BigInt = {
+      @tailrec
       def mult(factors: List[(Int, Int)], accum: BigInt): BigInt = {
         factors match
           case head :: rest =>
@@ -76,7 +77,7 @@ object NumberUtils {
             if (head._2 == 1) {
               mult(rest, newAccum)
             } else {
-              mult((head._1 -> (head._2 - 1) :: rest), newAccum)
+              mult(head._1 -> (head._2 - 1) :: rest, newAccum)
             }
 
           case Nil =>

@@ -11,7 +11,7 @@ object ArrayUtils {
     // Add a border
     val width = seq.head.length
     val firstAndLast = Array.fill[T](width + 2)(borderValue)
-    val middle = seq.map(_.toCharArray.map(charToT)).map(a => (borderValue +: a :+ borderValue))
+    val middle = seq.map(_.toCharArray.map(charToT)).map(a => borderValue +: a :+ borderValue)
     val array = firstAndLast +: middle.toArray :+ firstAndLast
     val height = array.length - 2
     Array2D(array, width, height)
@@ -26,7 +26,7 @@ object ArrayUtils {
     val middle: Array[Array[T]] =
       (0 until height)
         .map(y => (0 until width)
-          .map(x => initialValue(Loc(x + 1, y + 1))).toArray).map(a => (borderValue +: a :+ borderValue)).toArray
+          .map(x => initialValue(Loc(x + 1, y + 1))).toArray).map(a => borderValue +: a :+ borderValue).toArray
     val array = firstAndLast +: middle :+ firstAndLast
     Array2D(array, width, height)
 
@@ -59,7 +59,7 @@ object ArrayUtils {
       } yield {
         (borderValue +: (for {
           x <- 1 to width
-        } yield (fn(Loc(x, y)))) :+ borderValue).toArray[T]
+        } yield fn(Loc(x, y))) :+ borderValue).toArray[T]
       }).toArray[Array[T]]
       val newArray: Array[Array[T]] = borderLine +: middle :+ borderLine
       Array2D(newArray, width, height)
@@ -74,7 +74,7 @@ object ArrayUtils {
       } yield {
         (newBorder +: (for {
           x <- 1 to width
-        } yield (fn(get(Loc(x, y))))) :+ newBorder).toArray[U]
+        } yield fn(get(Loc(x, y)))) :+ newBorder).toArray[U]
       }).toArray[Array[U]]
       val newArray: Array[Array[U]] = newBorderLine +: middle :+ newBorderLine
       Array2D(newArray, width, height)
@@ -89,7 +89,7 @@ object ArrayUtils {
       } yield {
         (borderValue +: (for {
           x <- 1 to width
-        } yield (fn(Loc(x, y)))) :+ borderValue).toArray[W]
+        } yield fn(Loc(x, y))) :+ borderValue).toArray[W]
       }).toArray[Array[W]]
       val newArray: Array[Array[W]] = firstAndLast +: middle :+ firstAndLast
       Array2D(newArray, width, height)
@@ -145,7 +145,7 @@ object ArrayUtils {
 
     def rowIteratorRL: LazyList[LazyList[Loc]] = {
       for (y <- numList(1, height)) yield {
-        for (x <- numList(1, width)) yield Loc((width - x + 1), y)
+        for (x <- numList(1, width)) yield Loc(width - x + 1, y)
       }
     }
 
@@ -157,7 +157,7 @@ object ArrayUtils {
 
     def columnIteratorDT: LazyList[LazyList[Loc]] = {
       for (x <- numList(1, width)) yield {
-        for (y <- numList(1, height)) yield Loc(x, (height - y + 1))
+        for (y <- numList(1, height)) yield Loc(x, height - y + 1)
       }
     }
 
@@ -225,13 +225,13 @@ object ArrayUtils {
     implicit def Array2DIsNumeric[T: Numeric](implicit classTag: ClassTag[T]): Numeric[Array2D[T]] = new Numeric[Array2D[T]] {
       val numericForT: Numeric[T] = implicitly[Numeric[T]]
 
-      override def plus(x: Array2D[T], y: Array2D[T]): Array2D[T] = ???
+      override def plus(x: Array2D[T], y: Array2D[T]): Array2D[T] = x.zip(y).mapValues((x, y) => numericForT.plus(x, y))
 
-      override def minus(x: Array2D[T], y: Array2D[T]): Array2D[T] = ???
+      override def minus(x: Array2D[T], y: Array2D[T]): Array2D[T] = x.zip(y).mapValues((x, y) => numericForT.minus(x, y))
 
       override def times(x: Array2D[T], y: Array2D[T]): Array2D[T] = x.zip(y).mapValues((x, y) => numericForT.times(x, y))
 
-      override def negate(x: Array2D[T]): Array2D[T] = ???
+      override def negate(x: Array2D[T]): Array2D[T] = x.mapValues(x => numericForT.negate(x))
 
       override def fromInt(x: Int): Array2D[T] = ???
 
@@ -305,7 +305,7 @@ object ArrayUtils {
     def uptoManhattanDistance(d: Int): Seq[Loc] = (for {
       dx <- 0 to d
       dy <- 0 to d
-      if (dx + dy <= d)
+      if dx + dy <= d
     } yield Seq(right(dx).up(dy), left(dx).up(dy), right(dx).down(dy), left(dx).down(dy))).flatten.distinct
 
     def atManhattanDistance(d: Int): Seq[Loc] = (for {
