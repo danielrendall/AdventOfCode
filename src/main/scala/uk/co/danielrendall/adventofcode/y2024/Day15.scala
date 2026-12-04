@@ -2,11 +2,11 @@ package uk.co.danielrendall.adventofcode.y2024
 
 import scala.annotation.targetName
 import scala.collection.SortedSet
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.LinearDirection.*
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.{Array2D, LinearDirection, Loc}
+import uk.co.danielrendall.adventofcode.model.{Array2D, LinearDirection, Move, Loc}
+import uk.co.danielrendall.adventofcode.model.LinearDirection.*
+import uk.co.danielrendall.adventofcode.utils.ArrayUtils
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-import uk.co.danielrendall.adventofcode.utils.{ArrayUtils, Move}
 import uk.co.danielrendall.adventofcode.y2024.Day15.Box.getMoveability
 
 object Day15 {
@@ -37,7 +37,7 @@ object Day15 {
   val numbers: LazyList[String] = this.getClass.getResourceAsStream("/2024/day15.txt").lines
 
   def findNextDotInLine(grid: Array2D[Char],
-                        cur: ArrayUtils.Loc,
+                        cur: Loc,
                         dir: LinearDirection): Option[Loc] = {
     val next = dir(cur)
     grid.get(next) match

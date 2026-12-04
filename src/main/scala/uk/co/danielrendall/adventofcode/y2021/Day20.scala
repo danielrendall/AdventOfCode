@@ -1,5 +1,6 @@
 package uk.co.danielrendall.adventofcode.y2021
 
+import uk.co.danielrendall.adventofcode.model.Array2D
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils.*
 import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
 import uk.co.danielrendall.adventofcode.utils.OrderingUtils.*

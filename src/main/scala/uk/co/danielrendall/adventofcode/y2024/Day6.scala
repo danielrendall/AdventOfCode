@@ -1,8 +1,8 @@
 package uk.co.danielrendall.adventofcode.y2024
 
+import uk.co.danielrendall.adventofcode.model.{Array2D, LinearDirection, Loc}
+import uk.co.danielrendall.adventofcode.model.LinearDirection.*
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.LinearDirection.*
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.{Array2D, LinearDirection, Loc}
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 

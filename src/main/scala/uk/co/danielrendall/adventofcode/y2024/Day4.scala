@@ -1,6 +1,7 @@
 package uk.co.danielrendall.adventofcode.y2024
 
 import scala.annotation.tailrec
+import uk.co.danielrendall.adventofcode.model.{Array2D, CompassDirection, Loc}
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*

@@ -1,8 +1,8 @@
 package uk.co.danielrendall.adventofcode.y2024
 
 import scala.annotation.tailrec
+import uk.co.danielrendall.adventofcode.model.{Array2D, Loc}
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.{Array2D, Loc}
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
@@ -71,7 +71,7 @@ object Day8 {
 
   @main def d8p1(): Unit = {
     def solve(list: LazyList[String]) =
-      val grid: ArrayUtils.Array2D[Char] = ArrayUtils.buildBorderedArray(list, identity, ' ')
+      val grid: Array2D[Char] = ArrayUtils.buildBorderedArray(list, identity, ' ')
       val map = buildAntennaeTypeList(grid.locsAndValues.toList, Map.empty)
       val antinodeLocs: Iterable[Loc] = map.values.map(getAntinodesPart1).flatMap(_.filter(grid.contains)).toSet
       antinodeLocs.size

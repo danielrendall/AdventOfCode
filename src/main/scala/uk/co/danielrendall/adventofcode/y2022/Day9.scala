@@ -2,7 +2,7 @@ package uk.co.danielrendall.adventofcode.y2022
 
 import scala.annotation.tailrec
 import scala.util.matching.Regex
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.Loc
+import uk.co.danielrendall.adventofcode.model.Loc
 import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*

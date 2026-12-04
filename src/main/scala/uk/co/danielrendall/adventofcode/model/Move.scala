@@ -1,4 +1,4 @@
-package uk.co.danielrendall.adventofcode.utils
+package uk.co.danielrendall.adventofcode.model
 
 sealed trait Move {
   def distance: Int

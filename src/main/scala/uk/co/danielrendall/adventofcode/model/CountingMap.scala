@@ -1,4 +1,4 @@
-package uk.co.danielrendall.adventofcode.utils
+package uk.co.danielrendall.adventofcode.model
 
 /**
  * A counting map keeps track of the number of occurrences of objects of type T, using any form of number N for which

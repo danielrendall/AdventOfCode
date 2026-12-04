@@ -2,8 +2,8 @@ package uk.co.danielrendall.adventofcode.y2024
 
 import scala.annotation.tailrec
 import scala.util.Try
+import uk.co.danielrendall.adventofcode.model.{Array2D, LinearDirection, Loc}
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.{Array2D, LinearDirection, Loc}
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 

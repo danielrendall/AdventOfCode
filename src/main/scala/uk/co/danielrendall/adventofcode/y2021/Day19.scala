@@ -3,7 +3,7 @@ package uk.co.danielrendall.adventofcode.y2021
 import java.util.UUID
 import scala.annotation.tailrec
 import scala.util.matching.Regex
-import uk.co.danielrendall.adventofcode.utils.CountingMap
+import uk.co.danielrendall.adventofcode.model.CountingMap
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 

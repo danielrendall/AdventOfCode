@@ -2,8 +2,8 @@ package uk.co.danielrendall.adventofcode.y2024
 
 import scala.annotation.tailrec
 import scala.collection.mutable
+import uk.co.danielrendall.adventofcode.model.{Array2D, LinearDirection, Loc}
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.{Array2D, LinearDirection, Loc}
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
@@ -24,8 +24,8 @@ object Day10 {
   val digits: List[Char] = "9876543210".toList
   val pairs: List[(Char, Char)] = digits.zip(digits.tail)
 
-  def solvePart1(array: ArrayUtils.Array2D[Char],
-                 locArray: ArrayUtils.Array2D[mutable.Set[ArrayUtils.Loc]]): Int = {
+  def solvePart1(array: Array2D[Char],
+                 locArray: Array2D[mutable.Set[Loc]]): Int = {
     val ends = array.findLocs(_ == '9')
     ends.foreach(loc => locArray.get(loc).add(loc))
     @tailrec
@@ -52,8 +52,8 @@ object Day10 {
     starts.map(loc => locArray.get(loc).size).sum
   }
 
-  def solvePart2(array: ArrayUtils.Array2D[Char],
-                 countArray: ArrayUtils.Array2D[Int]): Int = {
+  def solvePart2(array: Array2D[Char],
+                 countArray: Array2D[Int]): Int = {
 
     def inc(loc: Loc, amount: Int): Unit =
       countArray.set(loc, countArray.get(loc) + amount)

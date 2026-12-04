@@ -1,6 +1,7 @@
 package uk.co.danielrendall.adventofcode.y2021
 
 import scala.annotation.tailrec
+import uk.co.danielrendall.adventofcode.model.Array2D
 import uk.co.danielrendall.adventofcode.utils.AnyUtils.*
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils.*

@@ -1,4 +1,4 @@
-package uk.co.danielrendall.adventofcode.utils
+package uk.co.danielrendall.adventofcode.model
 
 import java.util.concurrent.atomic.{AtomicInteger, AtomicReference}
 import scala.reflect.ClassTag

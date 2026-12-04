@@ -3,6 +3,7 @@ package uk.co.danielrendall.adventofcode.utils
 import scala.annotation.tailrec
 import scala.reflect.ClassTag
 import scala.util.{Failure, Try}
+import uk.co.danielrendall.adventofcode.model.Array2D
 
 object LazyListUtils {
 
@@ -82,7 +83,7 @@ object LazyListUtils {
 
     def toBorderedArray[T](fn: Char => T, borderValue: T)
                           (implicit ct: ClassTag[T],
-                          ev: A =:= String): ArrayUtils.Array2D[T] =
+                          ev: A =:= String): Array2D[T] =
       ArrayUtils.buildBorderedArray(list.asInstanceOf[Seq[String]], fn, borderValue)
 
     def parse[T](fn: A => Try[T]): Try[ParseResult[A, T]] =

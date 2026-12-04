@@ -1,11 +1,11 @@
 package uk.co.danielrendall.adventofcode.y2023
 
 import scala.annotation.tailrec
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.Loc
-import uk.co.danielrendall.adventofcode.utils.Move.*
+import uk.co.danielrendall.adventofcode.model.{Array2D, Move, Loc}
+import uk.co.danielrendall.adventofcode.model.Move.*
+import uk.co.danielrendall.adventofcode.utils.ArrayUtils
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
-import uk.co.danielrendall.adventofcode.utils.{ArrayUtils, Move}
 
 object Day10 {
 
@@ -118,7 +118,7 @@ object Day10 {
     println("Actual: " + solve(numbers))
   }
 
-  private def getPath(array: ArrayUtils.Array2D[Char], start: Loc, firstMove: Move): (List[Move], List[Loc]) = {
+  private def getPath(array: Array2D[Char], start: Loc, firstMove: Move): (List[Move], List[Loc]) = {
 
     @tailrec
     def tracePath(current: Loc, moves: List[Move], locs: List[Loc]): (List[Move], List[Loc]) =

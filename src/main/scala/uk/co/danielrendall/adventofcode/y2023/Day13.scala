@@ -1,7 +1,7 @@
 package uk.co.danielrendall.adventofcode.y2023
 
+import uk.co.danielrendall.adventofcode.model.Array2D
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.Array2D
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 

@@ -4,8 +4,8 @@ import java.util.concurrent.atomic.{AtomicInteger, AtomicLong}
 import scala.annotation.tailrec
 import scala.util.Try
 import scala.util.matching.Regex
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.Loc
-import uk.co.danielrendall.adventofcode.utils.FifoQueue
+import uk.co.danielrendall.adventofcode.model.Loc
+import uk.co.danielrendall.adventofcode.model.FifoQueue
 import uk.co.danielrendall.adventofcode.utils.LazyListUtils.*
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*

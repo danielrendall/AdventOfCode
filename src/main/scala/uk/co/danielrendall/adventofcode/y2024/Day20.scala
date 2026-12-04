@@ -1,8 +1,8 @@
 package uk.co.danielrendall.adventofcode.y2024
 
 import scala.annotation.tailrec
+import uk.co.danielrendall.adventofcode.model.{Array2D, LinearDirection, Loc}
 import uk.co.danielrendall.adventofcode.utils.ArrayUtils
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.{Array2D, LinearDirection, Loc}
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
@@ -57,7 +57,7 @@ object Day20 {
     // Spend a lot of time thinking that cheats had to involve moving solely on the '#' region, turns out that it's much
     // simpler than that
 
-    def findCheatsFrom(start: ArrayUtils.Loc): Set[LocAndDistanceAndValue] = {
+    def findCheatsFrom(start: Loc): Set[LocAndDistanceAndValue] = {
       val timeAtStart = timeGrid.get(start)
       start.uptoManhattanDistance(maxPath).filter(l => grid.contains(l) && (grid.get(l) != '#')).map { possible =>
         val timeSaving = timeGrid.get(possible) - timeAtStart

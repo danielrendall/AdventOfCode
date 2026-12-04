@@ -1,6 +1,6 @@
 package uk.co.danielrendall.adventofcode.y2015
 
-import uk.co.danielrendall.adventofcode.utils.ArrayUtils.Loc
+import uk.co.danielrendall.adventofcode.model.Loc
 import uk.co.danielrendall.adventofcode.utils.StreamUtils.*
 import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
