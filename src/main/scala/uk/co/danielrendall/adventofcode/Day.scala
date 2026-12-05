@@ -5,10 +5,10 @@ import uk.co.danielrendall.adventofcode.utils.StringUtils.*
 
 object Day {
 
-  val testData: LazyList[String] =
+  private val testData: LazyList[String] =
     """""".stripMargin.splitAndTrimToList
 
-  val numbers: LazyList[String] = this.getClass.getResourceAsStream("/202x/day.txt").lines
+  private val numbers: LazyList[String] = this.getClass.getResourceAsStream("/202x/day.txt").lines
 
   @main def dxp1(): Unit = {
     def solve(list: LazyList[String]) = ""
