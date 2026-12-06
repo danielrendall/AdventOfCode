@@ -1,6 +1,7 @@
 package uk.co.danielrendall.adventofcode.model
 
 import scala.reflect.ClassTag
+import uk.co.danielrendall.adventofcode.utils.ArrayUtils
 
 // Width and Height don't include the border
 case class Array2D[T](array: Array[Array[T]], width: Int, height: Int)
@@ -159,6 +160,33 @@ case class Array2D[T](array: Array[Array[T]], width: Int, height: Int)
         get(loc.left)
     }
   }
+
+  /**
+   * Return a shallow copy of this array
+   *
+   * @return
+   */
+  def duplicate: Array2D[T] = ArrayUtils.buildEmptyArray(height, width, l => get(l), borderValue)
+
+  /**
+   * Return a new array, rotated 90 degrees clockwise
+   */
+  def rot90Clockwise: Array2D[T] = ArrayUtils.buildEmptyArray(height, width, l => get(Loc(l.y, height + 1 - l.x)), borderValue)
+
+  /**
+   * Return a new array, rotated 90 degrees anticlockwise
+   */
+  def rot90AntiClockwise: Array2D[T] = ArrayUtils.buildEmptyArray(height, width, l => get(Loc( width + 1 - l.y, l.x)), borderValue)
+
+  /**
+   * Return a new array, flipped about a horizontal axis
+   */
+  def flipHorizontal: Array2D[T] = ArrayUtils.buildEmptyArray(width, height, l => get(Loc(l.x, height + 1 - l.y)), borderValue)
+
+  /**
+   * Return a new array, flipped about a vertical axis
+   */
+  def flipVertical: Array2D[T] = ArrayUtils.buildEmptyArray(width, height, l => get(Loc(width + 1 - l.x, l.y)), borderValue)
 
 
   private def numList(start: Int, inclusiveEnd: Int): LazyList[Int] =
